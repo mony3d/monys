@@ -1,7 +1,7 @@
 /* খাবার ও স্বাস্থ্য: অফলাইনে খোলার জন্য সার্ভিস ওয়ার্কার।
    অ্যাপের নিজের ফাইলগুলো ফোনে জমা রাখে, তবে ইন্টারনেট থাকলে সবসময় নতুনটা আনে; লগইন আর ডাটাবেসের অনুরোধ (Google, Firebase) সবসময় ইন্টারনেট দিয়ে যায়।
    নতুন সংস্করণ তুললে নিচের VERSION বদলান। */
-const VERSION = 'khabar-2026-11-21-2';
+const VERSION = 'khabar-r51-b8a84f84';
 const SHELL = ['./', 'index.html', 'account.js', 'firebase-config.js', 'privacy.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
