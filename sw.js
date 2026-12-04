@@ -1,12 +1,16 @@
 /* খাবার ও স্বাস্থ্য: অফলাইনে খোলার জন্য সার্ভিস ওয়ার্কার।
    অ্যাপের নিজের ফাইলগুলো ফোনে জমা রাখে, তবে ইন্টারনেট থাকলে সবসময় নতুনটা আনে; লগইন আর ডাটাবেসের অনুরোধ (Google, Firebase) সবসময় ইন্টারনেট দিয়ে যায়।
    নতুন সংস্করণ তুললে নিচের VERSION বদলান। */
-const VERSION = 'khabar-r54-1bb35fcf';
+const VERSION = 'khabar-r55-9f1c2f56';
+const PACK = 'langpack.js?v=1d39e017'; // the Italian language pack: not in SHELL (Bengali users never need it); kept offline only for people who already used it
 const SHELL = ['./', 'index.html', 'account.js', 'firebase-config.js', 'privacy.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)
+    .then(() => caches.match('langpack.js', { ignoreSearch: true }))
+    .then(had => had ? c.add(PACK).catch(() => {}) : null))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
