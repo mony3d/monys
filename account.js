@@ -35,6 +35,8 @@ const errText = e => ERR[e && e.code] || ERR[e && e.code && e.code.replace('fire
 const card = inner => { box.innerHTML = '<h3>অ্যাকাউন্ট</h3>' + inner; };
 
 const configured = firebaseConfig && typeof firebaseConfig.apiKey === 'string' && firebaseConfig.apiKey && !/^PASTE|এখানে/.test(firebaseConfig.apiKey);
+// কমিউনিটি-রেসিপির জন্য জায়গা ধরে রাখা: SDK লোড হলে নিচে ভরা হয়; লোড না হলে ready:false থেকে যায়।
+if (FH && configured) FH.cm = { ready: false };
 if (!box || !FH) {
   // কিছু করার নেই
 } else if (!configured) {
@@ -59,6 +61,61 @@ async function start() {
   const ref = uid => S.doc(db, 'users', uid);
 
   let user = null, rev = 0, dirty = false, busy = false, timer = 0, lastOk = null, offline = false;
+
+  // ---------- community recipes ("আমি বানিয়েছি"): সবাই পড়তে পারে; পোস্ট করতে লগইন; দেখানোর আগে মালিকের অনুমোদন ----------
+  const cm = FH.cm;
+  const CMT = 15000;
+  const withT = p => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('timeout'), { code: 'timeout' })), CMT))]);
+  const rec = d => Object.assign({ id: d.id }, d.data());
+  const secs = r => (r.at && r.at.seconds) || 4e9; // সার্ভারের সময় না আসা পর্যন্ত সবচেয়ে নতুন ধরা
+  const newest = (a, b) => secs(b) - secs(a);
+  const colR = S.collection(db, 'recipes');
+  const colP = S.collection(db, 'reports');
+  let admin = null;
+  const pull1 = async q => (await withT(S.getDocs(q))).docs.map(rec).sort(newest);
+  const checkAdmin = async () => {
+    admin = false;
+    if (!user) return false;
+    try { admin = (await withT(S.getDoc(S.doc(db, 'admins', user.uid)))).exists(); } catch (e) { admin = false; }
+    return admin;
+  };
+  const changed = () => { try { window.dispatchEvent(new Event('fh-cm')); } catch (e) { /* কিছু না */ } };
+  const cmAuth = () => { admin = null; changed(); checkAdmin().then(changed); };
+  Object.assign(cm, {
+    ready: true,
+    uid: () => (user ? user.uid : null),
+    admin: () => admin === true,
+    list: dish => pull1(S.query(colR, S.where('dish', '==', dish), S.where('status', '==', 'approved'), S.limit(50))),
+    count: async dish => (await withT(S.getCountFromServer(S.query(colR, S.where('dish', '==', dish), S.where('status', '==', 'approved'))))).data().count,
+    latest: () => pull1(S.query(colR, S.where('status', '==', 'approved'), S.limit(40))),
+    mine: async () => (user ? pull1(S.query(colR, S.where('uid', '==', user.uid), S.limit(100))) : []),
+    get: async id => { const d = await withT(S.getDoc(S.doc(db, 'recipes', id))); return d.exists() ? rec(d) : null; },
+    pending: async () => (user && admin ? pull1(S.query(colR, S.where('status', '==', 'pending'), S.limit(100))) : []),
+    reports: async () => (user && admin ? pull1(S.query(colP, S.limit(100))) : []),
+    submit: async o => {
+      if (!user) throw Object.assign(new Error('auth'), { code: 'auth' });
+      const id = user.uid + '_' + o.dish;
+      const data = { dish: o.dish, nick: o.nick, serv: o.serv, ing: o.ing, steps: o.steps, uid: user.uid, status: 'pending', at: S.serverTimestamp() };
+      if (o.note) data.note = o.note;
+      await withT(S.setDoc(S.doc(db, 'recipes', id), data));
+      return id;
+    },
+    setStatus: (id, st) => withT(S.updateDoc(S.doc(db, 'recipes', id), { status: st })),
+    remove: id => withT(S.deleteDoc(S.doc(db, 'recipes', id))),
+    report: async (rid, why) => {
+      if (!user) throw Object.assign(new Error('auth'), { code: 'auth' });
+      await withT(S.setDoc(S.doc(db, 'reports', rid + '_' + user.uid), { rid, why: String(why || '').slice(0, 200), uid: user.uid, at: S.serverTimestamp() }));
+    },
+    clearReport: id => withT(S.deleteDoc(S.doc(db, 'reports', id))),
+    // অ্যাকাউন্ট মোছার সময়: নিজের সব রেসিপি ও রিপোর্ট মুছে ফেলা
+    wipe: async () => {
+      if (!user) return;
+      for (const [col, f] of [[colR, 'uid'], [colP, 'uid']]) {
+        const q = await withT(S.getDocs(S.query(col, S.where(f, '==', user.uid), S.limit(500))));
+        for (const d of q.docs) await withT(S.deleteDoc(d.ref));
+      }
+    }
+  });
 
   // ---------- drawing ----------
   const drawOut = () => {
@@ -194,6 +251,7 @@ async function start() {
         if (!(Date.now() - t < 4 * 60 * 1000)) { say('নিরাপত্তার জন্য আগে “বের হন” চেপে আবার ঢুকুন, তারপর ৪ মিনিটের মধ্যে মুছুন। কিছুই মোছা হয়নি।', true); delete b.dataset.arm; b.textContent = 'অ্যাকাউন্ট ও সব তথ্য মুছুন'; return; }
         say('মোছা হচ্ছে…');
         FH.onSave = null; clearTimeout(timer); dirty = false;
+        await cm.wipe();
         await S.deleteDoc(ref(user.uid));
         await A.deleteUser(user);
         ls(CONS, null);
@@ -216,8 +274,10 @@ async function start() {
   addEventListener('pagehide', () => { if (dirty) push(false); });
 
   try { await A.getRedirectResult(auth); } catch (e) { say(errText(e), true); }
+  changed();
   A.onAuthStateChanged(auth, u => {
     const was = user; user = u;
+    cmAuth();
     if (u && (!was || was.uid !== u.uid)) afterSignIn();
     else if (!u) { FH.onSave = null; rev = 0; lastOk = null; dirty = false; drawOut(); }
   });

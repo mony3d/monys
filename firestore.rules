@@ -1,8 +1,37 @@
 rules_version = '2';
-// প্রত্যেক ব্যবহারকারী শুধু নিজের তথ্য পড়তে, লিখতে আর মুছতে পারবেন।
-// অন্য কারও তথ্য কেউ দেখতে পারবে না। এর বাইরে ডাটাবেসে আর কিছু রাখা যাবে না।
+// ১) users/{uid}: প্রত্যেকে শুধু নিজের তথ্য পড়তে, লিখতে আর মুছতে পারেন (প্রোফাইল, খাতা)।
+// ২) recipes: "আমি বানিয়েছি" রেসিপি। অনুমোদিত (approved) রেসিপি যে কেউ পড়তে পারে; লগইন করা ব্যবহারকারী
+//    নিজের রেসিপি পাঠাতে/বদলাতে/মুছতে পারেন (সবসময় pending হয়ে ঢোকে); শুধু অ্যাডমিন অনুমোদন (approved)
+//    বা বাতিল (rejected) করতে এবং যেকোনো রেসিপি মুছতে পারেন।
+// ৩) admins: অ্যাডমিনের তালিকা। অ্যাপ থেকে লেখা যায় না; মালিক Firebase কনসোলে নিজের ইউজার-আইডি দিয়ে
+//    একটি ডকুমেন্ট (admins/<ইউজার-আইডি>) হাতে বানান।
+// ৪) reports: "রিপোর্ট করুন" বোতামের তথ্য; শুধু অ্যাডমিন ও যিনি পাঠিয়েছেন তিনি পড়তে পারেন।
+// এর বাইরে ডাটাবেসে আর কিছু রাখা যাবে না।
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // লেখকের পাঠানো রেসিপি: ডকুমেন্টের আইডি = ইউজার-আইডি + "_" + খাবারের আইডি (প্রতি খাবারে একজনের একটি)
+    function okRecipe(id) {
+      let d = request.resource.data;
+      return signedIn()
+        && d.keys().hasAll(['dish', 'nick', 'serv', 'ing', 'steps', 'uid', 'status', 'at'])
+        && d.keys().hasOnly(['dish', 'nick', 'serv', 'ing', 'steps', 'note', 'uid', 'status', 'at'])
+        && d.uid == request.auth.uid
+        && d.dish is string && d.dish.size() >= 2 && d.dish.size() <= 30
+        && id == request.auth.uid + '_' + d.dish
+        && d.status == 'pending'
+        && d.at == request.time
+        && d.nick is string && d.nick.size() >= 1 && d.nick.size() <= 30
+        && d.serv is int && d.serv >= 1 && d.serv <= 50
+        && d.ing is string && d.ing.size() >= 5 && d.ing.size() <= 1500
+        && d.steps is string && d.steps.size() >= 5 && d.steps.size() <= 3000
+        && (!('note' in d) || (d.note is string && d.note.size() <= 300));
+    }
+
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
@@ -10,6 +39,35 @@ service cloud.firestore {
         && request.resource.data.pp is string && request.resource.data.pp.size() < 200000
         && request.resource.data.shop is string && request.resource.data.shop.size() < 100000;
     }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /recipes/{id} {
+      allow read: if resource.data.status == 'approved'
+        || (signedIn() && resource.data.uid == request.auth.uid)
+        || isAdmin();
+      allow create: if okRecipe(id);
+      allow update: if (signedIn() && resource.data.uid == request.auth.uid && okRecipe(id))
+        || (isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+            && request.resource.data.status in ['approved', 'rejected']);
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    match /reports/{id} {
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['rid', 'why', 'uid', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.rid is string && request.resource.data.rid.size() <= 80
+        && id == request.resource.data.rid + '_' + request.auth.uid
+        && request.resource.data.why is string && request.resource.data.why.size() <= 200
+        && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
