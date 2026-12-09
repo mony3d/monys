@@ -101,8 +101,10 @@ const specks=Array.from({length:260},(_,i)=>{const r=rng(i*977+13);r();r();retur
 function build(seed){
   const r=rng(seed),n=lanesOf(stage),w=Wd(stage),L=goalM(stage)*10,lane=i=>-w/2+w*(i+.5)/n;
   traffic=[];pick=[];scn=[];
-  const add=(d,li)=>{const q=r(),ty=q<.3?'riks':q<.55?'auto':q<.8?'car':q<.9?'bus':'truck';
-    traffic.push({d,u:lane(li),ty,c:CC[r()*CC.length|0],v:VT[ty].v,w:VT[ty].w,l:VT[ty].l})};
+  const last=Array(n).fill(-1e9),lv=li=>100+Math.round(li*130/Math.max(1,n-1));
+  const add=(d,li)=>{const q=r(),ty=li===0?(q<.55?'riks':'auto'):li===n-1?(q<.7?'car':'bus'):(q<.4?'auto':q<.75?'car':'truck');
+    const sp=VT[ty];d=Math.max(d,last[li]);last[li]=d+sp.l+60;
+    traffic.push({d,u:lane(li),ty,c:CC[r()*CC.length|0],v:lv(li),w:sp.w,l:sp.l})};
   for(let d=700;d<L+1500;d+=Math.max(170,300-stage*9)+r()*110){
     const li=r()*n|0;add(d,li);
     if(n>=3&&stage>=5&&r()<.25)add(d+r()*60-30,(li+1+(r()*(n-1)|0))%n);
