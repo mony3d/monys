@@ -165,11 +165,21 @@ function makePeer(id,ready,taken){
   return true;
 }
 function listen(){peer.on('connection',c=>{if(conn&&conn.open){c.close();return}wire(c)})}
-$('moni').onclick=()=>{
-  beep(500,.05);isHost=true;say('entering');
-  makePeer(PREFIX+'moni',()=>{say('inMoni');listen()},
-    ()=>{isHost=false;say('joining');makePeer(null,()=>wire(peer.connect(PREFIX+'moni')))});
-};
+function moniTry(round){
+  if(round>8){say('connfail','timeout');return}
+  isHost=true;say('entering');
+  makePeer(PREFIX+'moni',()=>{say('inMoni');listen()},()=>{
+    isHost=false;say('joining');
+    const retry=()=>setTimeout(()=>{if(!(conn&&conn.open)&&!running)moniTry(round+1)},500+Math.random()*1500);
+    makePeer(null,()=>{
+      const c=peer.connect(PREFIX+'moni',{reliable:true});wire(c);
+      setTimeout(()=>{if(!c.open&&!running){try{peer.destroy()}catch(e){}retry()}},7000);
+    });
+    peer.on('error',e=>{if(e.type==='peer-unavailable')retry()});
+  });
+}
+$('moni').onclick=()=>{beep(500,.05);moniTry(0)};
+addEventListener('pagehide',()=>{try{peer&&peer.destroy()}catch(e){}});
 $('host').onclick=()=>{
   beep(500,.05);isHost=true;const code=String(1000+Math.random()*9000|0);say('creating');
   makePeer(PREFIX+code,()=>{say('roomcode',code);listen()});
