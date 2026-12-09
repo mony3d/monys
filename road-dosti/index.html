@@ -42,6 +42,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <button id="solo" data-t="solo"></button>
 </div>
 <div id="credit"></div>
+<script>function ld(u,n){var s=document.createElement('script');s.src=u;s.onerror=function(){if(n.length)ld(n[0],n.slice(1))};document.head.appendChild(s)}ld('https://unpkg.com/mqtt/dist/mqtt.min.js',['https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js'])</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
@@ -50,6 +51,81 @@ const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l
  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]};
+/* ---------- MQTT relay (replaces the unreliable free PeerJS cloud) ---------- */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
+class Ev{constructor(){this.h={}}on(k,f){(this.h[k]=this.h[k]||[]).push(f);return this}emit(k,v){(this.h[k]||[]).slice().forEach(f=>{try{f(v)}catch(e){console.error(e)}})}}
+class MConn extends Ev{
+  constructor(peer,cid,room){super();this.peer=peer;this.cid=cid;this.room=room;this.open=false;this.seen=Date.now()}
+  send(d){const P=this.peer,b=P.base(this.room);P._pub(P.isHost?b+'/to/'+this.cid:b+'/toHost',{t:'d',cid:P.cid,d})}
+  close(){if(this.open){this.open=false;const P=this.peer;if(!P.isHost)P._pub(P.base(this.room)+'/toHost',{t:'bye',cid:P.cid});clearInterval(this.pi);clearInterval(this.wi);this.emit('close')}}
+}
+class MqttPeer extends Ev{
+  constructor(id){super();this.cid='c'+Math.random().toString(36).slice(2,10);this.room=id;this.isHost=false;this.cs={};this.dead=false;this.bi=0;this.up=false;this.lastHost=undefined;this._go()}
+  base(r){return'roaddosti3d/v1/'+r}
+  _pub(t,o,retain){try{if(this.m&&!this.dead)this.m.publish(t,JSON.stringify(o),{qos:0,retain:!!retain})}catch(e){}}
+  _go(){
+    if(this.dead)return;
+    if(this.bi>=BROKERS.length){this.emit('error',{type:'network'});return}
+    const url=BROKERS[this.bi];let ok=false;
+    const m=this.m=mqtt.connect(url,{clientId:this.cid,clean:true,connectTimeout:6000,reconnectPeriod:2000,keepalive:20});
+    const fail=()=>{if(ok||this.dead||this.m!==m)return;try{m.end(true)}catch(e){}this.bi++;this._go()};
+    const ft=setTimeout(fail,6500);
+    m.on('error',()=>{});
+    m.on('close',()=>{if(!ok){clearTimeout(ft);fail()}else{this.up=false;this.emit('disconnected')}});
+    m.on('connect',()=>{
+      this.up=true;
+      if(!ok){ok=true;clearTimeout(ft);m.on('message',(t,p)=>this._msg(t,p.toString()));if(this.room!=null)this._claim();else this.emit('open',this.cid)}
+    });
+  }
+  _claim(){
+    const b=this.base(this.room);let hb=false,rec;
+    this.m.subscribe(b+'/host');this.m.subscribe(b+'/hb');
+    this._hbSeen=()=>{hb=true};
+    setTimeout(()=>{
+      if(this.dead)return;
+      rec=this.lastHost;
+      const go=()=>{
+        if(this.dead)return;
+        this._pub(b+'/host',{cid:this.cid},true);this.m.subscribe(b+'/toHost');this.isHost=true;
+        this.hbT=setInterval(()=>this._pub(b+'/hb',{cid:this.cid}),2000);
+        this.ct=setInterval(()=>{const n=Date.now();for(const k in this.cs){const c=this.cs[k];if(c.open&&n-c.seen>12000){c.open=false;c.emit('close');delete this.cs[k]}}},3000);
+        setTimeout(()=>{if(this.dead)return;if(this.lastHost&&this.lastHost!==this.cid){clearInterval(this.hbT);clearInterval(this.ct);this.isHost=false;this.emit('error',{type:'unavailable-id'})}else this.emit('open',this.room)},900);
+      };
+      if(rec&&rec!==this.cid){setTimeout(()=>{if(this.dead)return;if(hb)this.emit('error',{type:'unavailable-id'});else go()},3500)}else go();
+    },1500);
+  }
+  _msg(topic,str){
+    let o;try{o=str?JSON.parse(str):null}catch(e){return}
+    const b=this.base(this.room||this._room||''),tail=topic.slice(topic.lastIndexOf('/')+1);
+    if(topic.endsWith('/host')){this.lastHost=o&&o.cid||'';return}
+    if(topic.endsWith('/hb')){if(this._hbSeen)this._hbSeen();this.hbAt=Date.now();return}
+    if(!o)return;
+    if(this.isHost&&topic.endsWith('/toHost')){
+      if(o.t==='join'){const old=this.cs[o.cid];if(old&&old.open){old.open=false;old.emit('close')}
+        const c=this.cs[o.cid]=new MConn(this,o.cid,this.room);this.emit('connection',c);
+        this._pub(this.base(this.room)+'/to/'+o.cid,{t:'ack'});c.open=true;c.emit('open')}
+      else{const c=this.cs[o.cid];if(!c)return;c.seen=Date.now();
+        if(o.t==='d')c.emit('data',o.d);else if(o.t==='bye'){c.open=false;c.emit('close');delete this.cs[o.cid]}}
+      return;
+    }
+    if(!this.isHost&&this.gc&&topic.endsWith('/to/'+this.cid)){
+      const c=this.gc;
+      if(o.t==='ack'&&!c.open){clearTimeout(this.at);c.open=true;this.hbAt=Date.now();
+        c.pi=setInterval(()=>this._pub(this.base(c.room)+'/toHost',{t:'ping',cid:this.cid}),3000);
+        c.wi=setInterval(()=>{if(Date.now()-this.hbAt>10000)c.close()},3000);c.emit('open')}
+      else if(o.t==='d')c.emit('data',o.d);
+    }
+  }
+  connect(room){
+    const c=this.gc=new MConn(this,room,room),b=this.base(room);this._room=room;
+    this.m.subscribe(b+'/to/'+this.cid);this.m.subscribe(b+'/hb');
+    setTimeout(()=>this._pub(b+'/toHost',{t:'join',cid:this.cid}),300);
+    this.at=setTimeout(()=>{if(!c.open)this.emit('error',{type:'peer-unavailable'})},5000);
+    return c;
+  }
+  reconnect(){}
+  destroy(){this.dead=true;clearInterval(this.hbT);clearInterval(this.ct);clearTimeout(this.at);if(this.gc){clearInterval(this.gc.pi);clearInterval(this.gc.wi)}try{this.m&&this.m.end(true)}catch(e){}}
+}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 
@@ -163,9 +239,10 @@ function wire(c){
   c.on('close',()=>{online=false;if(running)end('lost');else say('lost')});
 }
 function makePeer(id,ready,taken){
-  if(!window.Peer){say('noload');return false}
+  if(!window.mqtt&&!window.Peer){say('noload');return false}
   if(peer){try{peer.destroy()}catch(e){}}
-  peer=id?new Peer(id,{config:ICE}):new Peer({config:ICE});
+  const PC=window.mqtt?MqttPeer:Peer;
+  peer=id?new PC(id,{config:ICE}):new PC(null,{config:ICE});
   peer.on('open',id=>{dbg('server ok: '+id);ready(id)});
   peer.on('disconnected',()=>{dbg('server lost, reconnecting');try{peer.reconnect()}catch(e){}});
   peer.on('error',e=>{dbg('error: '+e.type);if(e.type==='unavailable-id'&&taken)taken();else say('connfail',e.type)});
