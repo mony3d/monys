@@ -33,6 +33,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <h2 style="margin:0">Road Dosti 🏁</h2>
 <b id="stg"></b>
 <div id="msg"></div>
+<div id="dbg" style="font-size:11px;opacity:.7;max-width:340px;min-height:14px"></div>
 <button id="next" class="hide" data-t="next"></button>
 <button id="moni" data-t="moni"></button>
 <button id="host" data-t="host"></button>
@@ -141,12 +142,15 @@ function end(...m){
   if(!running)return;running=false;engineSet(0,false);camD=0;
   build(1+Math.random()*1e9|0);showMenu();say(...m);
 }
+function dbg(x){const e=$('dbg');if(e)e.textContent=x}
 function send(o){if(conn&&conn.open)conn.send(o)}
 function newRace(){const seed=1+Math.random()*1e9|0;send({type:'start',seed,stage});start(seed)}
 function advance(){if(running)setStage(stage%TOTAL+1)}
 function wire(c){
-  conn=c;
-  c.on('open',()=>{online=true;if(isHost)newRace()});
+  conn=c;dbg('connecting...');
+  c.on('error',e=>dbg('conn error: '+(e.type||e)));
+  try{const w=()=>{const pc=c.peerConnection;if(pc)pc.addEventListener('iceconnectionstatechange',()=>dbg('ice: '+pc.iceConnectionState));else setTimeout(w,300)};w()}catch(e){}
+  c.on('open',()=>{dbg('connected');online=true;if(isHost)newRace()});
   c.on('data',m=>{
     if(m.type==='start'){online=true;setStage(m.stage);start(m.seed)}
     else if(m.type==='again'&&isHost&&!running)newRace();
@@ -160,8 +164,9 @@ function makePeer(id,ready,taken){
   if(!window.Peer){say('noload');return false}
   if(peer){try{peer.destroy()}catch(e){}}
   peer=id?new Peer(id,{config:ICE}):new Peer({config:ICE});
-  peer.on('open',ready);
-  peer.on('error',e=>{if(e.type==='unavailable-id'&&taken)taken();else say('connfail',e.type)});
+  peer.on('open',id=>{dbg('server ok: '+id);ready(id)});
+  peer.on('disconnected',()=>{dbg('server lost, reconnecting');try{peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{dbg('error: '+e.type);if(e.type==='unavailable-id'&&taken)taken();else say('connfail',e.type)});
   return true;
 }
 function listen(){peer.on('connection',c=>{if(conn&&conn.open){c.close();return}wire(c)})}
@@ -179,7 +184,6 @@ function moniTry(round){
   });
 }
 $('moni').onclick=()=>{beep(500,.05);moniTry(0)};
-addEventListener('pagehide',()=>{try{peer&&peer.destroy()}catch(e){}});
 $('host').onclick=()=>{
   beep(500,.05);isHost=true;const code=String(1000+Math.random()*9000|0);say('creating');
   makePeer(PREFIX+code,()=>{say('roomcode',code);listen()});
