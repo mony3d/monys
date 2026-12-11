@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b1d12">
 <title>দাবা · Chess</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="দাবা">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -129,6 +134,7 @@ i.rk{top:2px;left:3px}i.fl{bottom:1px;right:3px}
  <button class="mode" id="mOnline"><span class="ic">🌐</span><span><b data-i="mOnline"></b><span class="mut" data-i="mOnlineD"></span></span></button>
  <button class="mode" id="mCpu"><span class="ic">🤖</span><span><b data-i="mCpu"></b><span class="mut" data-i="mCpuD"></span></span></button>
  <button class="mode" id="mLocal"><span class="ic">👫</span><span><b data-i="mLocal"></b><span class="mut" data-i="mLocalD"></span></span></button>
+ <div class="card hidden" id="h2h"><h2 data-i="h2hT"></h2><div id="h2hList"></div></div>
  <div class="card"><div class="mut" style="text-align:center;margin-bottom:8px" data-i="pickTheme"></div><div class="sw" id="swatches"></div></div>
 </section>
 <!-- ONLINE -->
@@ -210,7 +216,7 @@ ST.lang=ST.lang||'bn'; ST.theme=ST.theme||'wood'; if(ST.sound===undefined)ST.sou
 
 /* ---------- i18n ---------- */
 var L={
-bn:{brand:'দাবা',home:'হোম',theme:'রঙ বদলাও',sound:'শব্দ',yourName:'তোমার নাম',mOnline:'অনলাইনে দুজন',mOnlineD:'আলাদা ফোনে বসে, কোড বা লিংক দিয়ে',mCpu:'কম্পিউটারের সাথে',mCpuD:'একা একা খেলো, ৪ রকম কঠিনতা',mLocal:'একই ফোনে দুজন',mLocalD:'পাশাপাশি বসে পালা করে',pickTheme:'বোর্ডের রঙ বেছে নাও',
+bn:{h2hT:'সব সময়ের হিসাব',h2hRow:'{0} {1} · {2} {3} · ড্র {4}',brand:'দাবা',home:'হোম',theme:'রঙ বদলাও',sound:'শব্দ',yourName:'তোমার নাম',mOnline:'অনলাইনে দুজন',mOnlineD:'আলাদা ফোনে বসে, কোড বা লিংক দিয়ে',mCpu:'কম্পিউটারের সাথে',mCpuD:'একা একা খেলো, ৪ রকম কঠিনতা',mLocal:'একই ফোনে দুজন',mLocalD:'পাশাপাশি বসে পালা করে',pickTheme:'বোর্ডের রঙ বেছে নাও',
 hostT:'নতুন ঘর খোলো',yourColor:'তোমার রঙ',white:'সাদা',black:'কালো',random:'যেকোনো',timeC:'সময়',noLimit:'সময়ের সীমা নেই',min:'{0} মিনিট',openRoom:'ঘর খুলি',shareT:'ঘরের কোড',shareD:'এই কোড বা লিংক অপরজনকে পাঠাও। সে খুললেই খেলা শুরু।',shareLink:'লিংক পাঠাও',copyCode:'লিংক কপি',waiting:'অপরজনের জন্য অপেক্ষা করছি…',joinT:'ঘরে ঢোকো',joinBtn:'যোগ দিই',joining:'জুড়ছি…',
 level:'কঠিনতা',l1:'সহজ',l2:'মাঝারি',l3:'কঠিন',l4:'মাস্টার',start:'খেলা শুরু',p1:'সাদার খেলোয়াড়',p2:'কালোর খেলোয়াড়',autoFlip:'প্রতি চালে বোর্ড ঘুরবে',
 movesT:'চালের তালিকা',chatT:'কথাবার্তা',chatPh:'কিছু লেখো…',
@@ -227,7 +233,7 @@ drawOffer:'{0} ড্র চাইছে। রাজি?',drawSent:'ড্র�
 connLost:'সংযোগ ছিঁড়ে গেছে… আবার জোড়ার চেষ্টা চলছে',connBack:'আবার জুড়েছে ✔',noNet:'ইন্টারনেট বা অনলাইন লাইব্রেরি পাওয়া যায়নি',netErr:'সংযোগে সমস্যা',noRoom:'এই কোডে কোনো ঘর পাওয়া যায়নি',copied:'কপি হয়েছে',
 score:'জিত {0} · হার {1} · ড্র {2}',joined:'{0} যোগ দিয়েছে',
 q1:'👏',q2:'😍',q3:'😂',q4:'😭',q5:'🤝',q6:'⏳ তাড়াতাড়ি!',shareText:'এসো দাবা খেলি! এই লিংকে ঢুকলেই খেলা শুরু:'},
-en:{brand:'Chess',home:'Home',theme:'Change colours',sound:'Sound',yourName:'Your name',mOnline:'Two players online',mOnlineD:'On separate phones, with a code or link',mCpu:'Play the computer',mCpuD:'Solo play, 4 difficulty levels',mLocal:'Two on one phone',mLocalD:'Sit side by side and take turns',pickTheme:'Pick a board style',
+en:{h2hT:'All-time record',h2hRow:'{0} {1} · {2} {3} · Draws {4}',brand:'Chess',home:'Home',theme:'Change colours',sound:'Sound',yourName:'Your name',mOnline:'Two players online',mOnlineD:'On separate phones, with a code or link',mCpu:'Play the computer',mCpuD:'Solo play, 4 difficulty levels',mLocal:'Two on one phone',mLocalD:'Sit side by side and take turns',pickTheme:'Pick a board style',
 hostT:'Open a new room',yourColor:'Your colour',white:'White',black:'Black',random:'Random',timeC:'Time',noLimit:'No time limit',min:'{0} min',openRoom:'Open room',shareT:'Room code',shareD:'Send this code or link to the other player. The game starts when they open it.',shareLink:'Send link',copyCode:'Copy link',waiting:'Waiting for the other player…',joinT:'Join a room',joinBtn:'Join',joining:'Connecting…',
 level:'Difficulty',l1:'Easy',l2:'Medium',l3:'Hard',l4:'Master',start:'Start game',p1:'White player',p2:'Black player',autoFlip:'Flip the board every move',
 movesT:'Moves',chatT:'Chat',chatPh:'Type something…',
@@ -252,7 +258,7 @@ function applyLang(){
   document.querySelectorAll('[data-ip]').forEach(function(e){e.placeholder=T(e.getAttribute('data-ip'))});
   document.querySelectorAll('[data-it]').forEach(function(e){e.title=T(e.getAttribute('data-it'))});
   $('bLang').textContent=ST.lang==='bn'?'EN':'বাং';
-  fillTimes(); buildReact();
+  fillTimes(); buildReact(); if(typeof renderH2H==='function'&&$('h2h'))renderH2H();
   if(G){updateAll();buildCtl();}
 }
 function fillTimes(){
@@ -493,7 +499,8 @@ function endGame(res){
     if(G.mode!=='local'){if(iWon)G.score.me++;else G.score.opp++;if(res.type==='checkmate'||res.type==='resign'||res.type==='timeout'){title=iWon?T('youWon'):T('youLost')}}
     else{G.score[w===1?'me':'opp']++}
   }else G.score.draw++;
-  if(G.mode==='local'){}
+  if(G.mode==='online')recH2H(G.names[G.my],G.names[-G.my],w?(w===G.my?'w':'l'):'d');
+  else if(G.mode==='local')recH2H(G.names[1],G.names[-1],w?(w===1?'w':'l'):'d');
   SFX[sfx]();updateAll();
   var btns=[];
   if(G.mode==='online'){btns.push({label:T('rematch'),keep:true,fn:function(b){requestRematch(b)}})}
@@ -502,6 +509,19 @@ function endGame(res){
   setTimeout(function(){if(G&&G.over)modal({title:title,body:sub,buttons:btns})},700);
 }
 
+/* ---------- all-time record ---------- */
+function recH2H(a,b,res){
+  if(!a||!b||a===b)return;
+  var sw=a.toLowerCase()>b.toLowerCase(),x=sw?b:a,y=sw?a:b,key=x.toLowerCase()+'|'+y.toLowerCase();
+  ST.h2h=ST.h2h||{};var r=ST.h2h[key]||(ST.h2h[key]={x:x,y:y,wx:0,wy:0,d:0});
+  var xWon=(res==='w'&&!sw)||(res==='l'&&sw),yWon=(res==='w'&&sw)||(res==='l'&&!sw);
+  if(xWon)r.wx++;else if(yWon)r.wy++;else r.d++;save();renderH2H();
+}
+function renderH2H(){
+  var rows=Object.keys(ST.h2h||{}).map(function(k){return ST.h2h[k]}).sort(function(a,b){return (b.wx+b.wy+b.d)-(a.wx+a.wy+a.d)}).slice(0,4);
+  $('h2h').classList.toggle('hidden',!rows.length);
+  $('h2hList').innerHTML=rows.map(function(r){return '<div style="padding:4px 0;font-weight:600">'+esc(T('h2hRow',r.x,r.wx,r.y,r.wy,r.d))+'</div>'}).join('');
+}
 /* ---------- clock ---------- */
 setInterval(function(){
   if(!G||G.over||!G.tc||$('game').classList.contains('hidden'))return;
@@ -673,9 +693,10 @@ $('bLocalGo').onclick=function(){
 };
 
 /* ---------- init ---------- */
-setTheme(ST.theme);$('bSound').textContent=ST.sound?'🔊':'🔇';applyLang();
+renderH2H();setTheme(ST.theme);$('bSound').textContent=ST.sound?'🔊':'🔇';applyLang();
 var q=new URLSearchParams(location.search).get('room');
 if(q){show('online');$('joinCode').value=q.toUpperCase();setTimeout(function(){startJoin(q)},300)}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}
 window.__chess={get G(){return G},C:C};
 })();
 </script>
