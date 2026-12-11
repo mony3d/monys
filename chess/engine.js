@@ -177,6 +177,13 @@ Pos.prototype.unmake = function () {
   if (u.pc * us === K) this.ks[us > 0 ? 0 : 1] = f;
   this.castle = u.castle; this.ep = u.ep; this.half = u.half;
 };
+Pos.prototype.makeNull = function () { this.hist.push({ nullEp: this.ep, half: this.half }); this.ep = -1; this.turn = -this.turn; this.half++; };
+Pos.prototype.unmakeNull = function () { var u = this.hist.pop(); this.turn = -this.turn; this.ep = u.nullEp; this.half = u.half; };
+Pos.prototype.hasPieces = function () {
+  var us = this.turn, sq, v;
+  for (sq = 0; sq < 128; sq++) { if (sq & 0x88) { sq += 7; continue; } v = this.b[sq] * us; if (v > 1 && v < 6) return true; }
+  return false;
+};
 Pos.prototype.legalMoves = function (capOnly) {
   var ms = this.gen(capOnly), out = [], us = this.turn, ci = us > 0 ? 0 : 1;
   for (var i = 0; i < ms.length; i++) {
@@ -283,13 +290,19 @@ function evaluate(pos) {
   score += tbl[pidx(pos.ks[0], 1)] - tbl[pidx(pos.ks[1], -1)];
   return pos.turn * score;
 }
-function orderMoves(pos, ms, pvm) {
-  var b = pos.b;
+function orderMoves(pos, ms, pvm, S, ply) {
+  var b = pos.b, k1 = null, k2 = null;
+  if (S && S.killers[ply]) { k1 = S.killers[ply][0]; k2 = S.killers[ply][1]; }
   for (var i = 0; i < ms.length; i++) {
     var m = ms[i], s = 0;
     if (pvm && m.from === pvm.from && m.to === pvm.to && m.promo === pvm.promo) s = 1e7;
     else {
       if (m.cap) { var vic = m.ep ? P : Math.abs(b[m.to]); s = 10000 + 10 * PV[vic] - PV[Math.abs(b[m.from])] / 10; }
+      else if (S) {
+        if (k1 && k1.from === m.from && k1.to === m.to) s = 9000;
+        else if (k2 && k2.from === m.from && k2.to === m.to) s = 8900;
+        else s = S.hist[(m.from << 7) | m.to] / 100;
+      }
       if (m.promo) s += PV[m.promo] * 10;
     }
     m._s = s;
@@ -304,7 +317,7 @@ function qs(pos, alpha, beta, qd, S) {
   if (stand >= beta) return stand;
   if (stand > alpha) alpha = stand;
   var ms = pos.legalMoves(true);
-  orderMoves(pos, ms, null);
+  orderMoves(pos, ms, null, null, 0);
   for (var i = 0; i < ms.length; i++) {
     pos.make(ms[i]);
     var sc = -qs(pos, -beta, -alpha, qd + 1, S);
@@ -315,36 +328,54 @@ function qs(pos, alpha, beta, qd, S) {
   }
   return alpha;
 }
-function nm(pos, depth, alpha, beta, ply, S) {
+function nm(pos, depth, alpha, beta, ply, S, noNull) {
   if ((++S.nodes & 2047) === 0 && Date.now() > S.deadline) S.stop = true;
   if (S.stop) return 0;
   var inChk = pos.inCheck();
   if (inChk && ply < 14) depth++;
   if (depth <= 0) return qs(pos, alpha, beta, 0, S);
   if (ply > 0 && pos.half >= 100) return 0;
+  if (!inChk && !noNull && depth >= 3 && ply > 0 && beta < MATE - 200 && pos.hasPieces()) {
+    pos.makeNull();
+    var ns = -nm(pos, depth - 3, -beta, -beta + 1, ply + 1, S, true);
+    pos.unmakeNull();
+    if (S.stop) return 0;
+    if (ns >= beta) return beta;
+  }
   var ms = pos.legalMoves();
   if (!ms.length) return inChk ? -MATE + ply : 0;
-  orderMoves(pos, ms, ply === 0 ? S.rootPV : null);
+  orderMoves(pos, ms, ply === 0 ? S.rootPV : null, S, ply);
   var best = -INF;
   for (var i = 0; i < ms.length; i++) {
-    pos.make(ms[i]);
-    var sc = -nm(pos, depth - 1, -beta, -alpha, ply + 1, S);
+    var m = ms[i], quiet = !m.cap && !m.promo, sc;
+    pos.make(m);
+    if (i >= 4 && depth >= 3 && quiet && !inChk) {
+      sc = -nm(pos, depth - 2, -alpha - 1, -alpha, ply + 1, S);
+      if (sc > alpha) sc = -nm(pos, depth - 1, -beta, -alpha, ply + 1, S);
+    } else sc = -nm(pos, depth - 1, -beta, -alpha, ply + 1, S);
     pos.unmake();
     if (S.stop) return 0;
-    if (sc > best) { best = sc; if (ply === 0) S.best = ms[i]; }
+    if (sc > best) { best = sc; if (ply === 0) S.best = m; }
     if (sc > alpha) alpha = sc;
-    if (alpha >= beta) break;
+    if (alpha >= beta) {
+      if (quiet) {
+        var kk = S.killers[ply] || (S.killers[ply] = [null, null]);
+        if (!(kk[0] && kk[0].from === m.from && kk[0].to === m.to)) { kk[1] = kk[0]; kk[0] = m; }
+        S.hist[(m.from << 7) | m.to] += depth * depth;
+      }
+      break;
+    }
   }
   return best;
 }
 var CFG = {
   1: { d: 1, t: 500, rand: 150, blunder: 0.25 },
   2: { d: 2, t: 900, rand: 40, blunder: 0 },
-  3: { d: 4, t: 1500, rand: 0, blunder: 0 },
-  4: { d: 7, t: 3000, rand: 0, blunder: 0 }
+  3: { d: 6, t: 2000, rand: 0, blunder: 0 },
+  4: { d: 12, t: 5000, rand: 0, blunder: 0 }
 };
 function search(pos, level) {
-  var cfg = CFG[level] || CFG[2], S = { nodes: 0, stop: false, deadline: Date.now() + cfg.t, best: null, rootPV: null };
+  var cfg = CFG[level] || CFG[2], S = { nodes: 0, stop: false, deadline: Date.now() + cfg.t, best: null, rootPV: null, killers: [], hist: new Int32Array(16384) };
   var rootMoves = pos.legalMoves();
   if (!rootMoves.length) return null;
   if (rootMoves.length === 1) return rootMoves[0];
@@ -376,6 +407,6 @@ function bestFromFEN(fen, level) {
   return m ? { from: m.from, to: m.to, promo: m.promo } : null;
 }
 
-root.Chess = { Pos: Pos, Game: Game, START: START, sqName: sqName, sqFrom: sqFrom, search: search, bestFromFEN: bestFromFEN, evaluate: evaluate, P: P, N: N, B: B, R: R, Q: Q, K: K };
+root.Chess = { Pos: Pos, Game: Game, START: START, sqName: sqName, sqFrom: sqFrom, search: search, CFG: CFG, bestFromFEN: bestFromFEN, evaluate: evaluate, P: P, N: N, B: B, R: R, Q: Q, K: K };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.Chess;
 })(typeof self !== 'undefined' ? self : this);
