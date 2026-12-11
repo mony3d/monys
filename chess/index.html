@@ -409,7 +409,7 @@ function doMove(from,to,promo,o){
   G.game.play(m);clearSel();G.hint=null;G.thinking=false;
   var after=G.game.pos,chk=after.inCheck(),res=G.game.result();
   if(G.tc){G.clocks[mover]=Math.max(0,G.clocks[mover])+G.inc;}
-  if(G.mode==='online'&&!o.remote){net({t:'move',from:from,to:to,promo:m.promo||0,ms:Math.round(G.clocks[mover])})}
+  if(G.mode==='online'&&!o.remote){G.pend={t:'move',n:G.game.moves.length-1,from:from,to:to,promo:m.promo||0,ms:Math.round(G.clocks[mover])||0};G.pendTries=0;net(G.pend);schedResend()}
   if(G.mode==='local'&&G.autoFlip)G.flip=after.turn===-1;
   render(o.noAnim||skip?null:{from:from,to:to});
   if(res.over&&res.type==='checkmate'){}
@@ -451,6 +451,7 @@ function updateAll(){
   else if(G.netDown)s=T('connLost');
   else if(G.thinking)s=T('thinking');
   else{var nm=G.names[pos.turn];s=(G.my!==0&&pos.turn===G.my&&G.mode!=='local')?T('yourTurn'):T('turnOf',nm);if(pos.inCheck()){s+=' · '+T('check');st.className='chk'}}
+  if(G.mode==='online'&&!G.over)s+=(G.netDown?' 🔴':' 🟢');
   st.textContent=s;
   var ms=G.game.sans,h='';
   var cur=(G.view==null?ms.length:G.view)-1;
@@ -495,7 +496,7 @@ function newGame(o){
   G={mode:o.mode,opts:o,game:new C.Game(),my:o.mode==='local'?0:my,names:names,seat:seat,flip:o.mode==='local'?false:my===-1,autoFlip:!!o.autoFlip,
      view:null,sel:-1,targets:[],hint:null,over:false,thinking:false,busy:false,aiId:0,level:o.level||2,tc:tcs.m*60000,inc:tcs.i*1000,clocks:{1:tcs.m*60000,'-1':tcs.m*60000},lastTick:performance.now(),
      score:o.keepScore?prevScore:{me:0,opp:0,draw:0},netDown:false,wantRe:false,oppRe:false};
-  closeModal();show('game');$('chatCard').classList.toggle('hidden',o.mode!=='online');
+  NET.lastRx=Date.now();closeModal();show('game');$('chatCard').classList.toggle('hidden',o.mode!=='online');
   if(o.mode==='online'){$('chatlog').innerHTML=''}
   buildCtl();render();updateAll();
 }
@@ -578,6 +579,14 @@ function hint(){
 }
 
 /* ---------- online ---------- */
+function schedResend(){clearTimeout(G.rsT);var g=G;g.rsT=setTimeout(function(){if(G===g&&g.pend&&g.pendTries<20){g.pendTries++;net(g.pend);schedResend()}},2000)}
+function stateMsg(){return{t:'state',moves:G.game.moves.map(function(m){return[m.from,m.to,m.promo||0]}),clocks:{w:G.clocks[1],b:G.clocks[-1]}}}
+setInterval(function(){
+  if(!G||G.mode!=='online'||G.over)return;
+  net({t:'ping'});
+  var down=Date.now()-(NET.lastRx||Date.now())>12000;
+  if(down!==G.netDown){G.netDown=down;if(!down)toast(T('connBack'));updateAll()}
+},4000);
 var NET={peer:null,conn:null,role:null,code:'',cfg:null,retry:0,retryT:null};
 var PREFIX='monychess-',ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
 function genCode(){var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<5;i++)c+=s[Math.floor(Math.random()*s.length)];return c}
@@ -598,7 +607,7 @@ function startJoin(code,auto){
   code=(code||'').toUpperCase().trim();if(code.length<5){return}
   netClose();NET.role='guest';NET.code=code;$('joinMsg').textContent=T('joining');
   var p=NET.peer=new Peer({config:ICE});
-  p.on('open',function(){var c=p.connect(PREFIX+code,{reliable:true});NET.conn=c;wire(c);
+  p.on('open',function(){var c=p.connect(PREFIX+code,{reliable:true,serialization:'json'});NET.conn=c;wire(c);
     setTimeout(function(){if(NET.conn===c&&!c.open&&NET.role==='guest'&&!G){$('joinMsg').textContent=T('noRoom')}},9000)});
   p.on('error',function(e){if(e.type==='peer-unavailable'){if(G){scheduleRetry()}else $('joinMsg').textContent=T('noRoom')}else if(e.type==='disconnected'||e.type==='network'){if(G)scheduleRetry()}else{$('joinMsg').textContent=T('netErr')+': '+e.type}});
 }
@@ -606,7 +615,7 @@ function scheduleRetry(){if(NET.role!=='guest'||NET.retryT)return;NET.retryT=set
 function startJoinQuiet(code){
   if(!window.Peer)return;NET.role='guest';NET.code=code;
   var p=NET.peer=new Peer({config:ICE});
-  p.on('open',function(){var c=p.connect(PREFIX+code,{reliable:true});NET.conn=c;wire(c)});
+  p.on('open',function(){var c=p.connect(PREFIX+code,{reliable:true,serialization:'json'});NET.conn=c;wire(c)});
   p.on('error',function(){scheduleRetry()});
 }
 function wire(c){
@@ -637,6 +646,8 @@ function sendStart(){
 }
 function onMsg(m){
   if(!m||!m.t)return;
+  NET.lastRx=Date.now();
+  if(G&&G.netDown){G.netDown=false;toast(T('connBack'));updateAll()}
   switch(m.t){
   case 'hello':if(NET.role==='host'){var fresh=!G||G.mode!=='online'||(G.over&&G.game.moves.length===0);hostStart(String(m.name||'').slice(0,16)||'—',fresh);toast(T('joined',String(m.name||'').slice(0,16)))}break;
   case 'start':if(NET.role==='guest'){
@@ -650,9 +661,21 @@ function onMsg(m){
       if(!keep||!m.moves.length)SFX.start();
       var r=G.game.result();if(r.over)G.over=true;
     }break;
-  case 'move':if(G&&G.mode==='online'&&!G.over&&G.game.pos.turn===-G.my){
-      if(doMove(m.from,m.to,m.promo,{remote:true})&&G.tc&&typeof m.ms==='number')G.clocks[-G.my]=m.ms;
-      G.lastTick=performance.now();notify(T('theirMove',G.names[-G.my]))}break;
+  case 'ping':break;
+  case 'ack':if(G&&G.pend&&m.n>G.pend.n){G.pend=null;clearTimeout(G.rsT)}break;
+  case 'need':if(G&&G.mode==='online')net(stateMsg());break;
+  case 'state':if(G&&G.mode==='online'&&!G.over){var got=0;m.moves.slice(G.game.moves.length).forEach(function(x){if(doMove(x[0],x[1],x[2],{remote:true,noAnim:true}))got++});
+      if(got&&m.clocks&&G.tc){G.clocks[1]=m.clocks.w;G.clocks[-1]=m.clocks.b}if(got){G.lastTick=performance.now();notify(T('theirMove',G.names[-G.my]))}
+      net({t:'ack',n:G.game.moves.length})}break;
+  case 'move':if(G&&G.mode==='online'&&!G.over){
+      var len=G.game.moves.length;
+      if(typeof m.n==='number'&&m.n<len){net({t:'ack',n:len});break}
+      if(typeof m.n==='number'&&m.n>len){net({t:'need'});break}
+      if(G.game.pos.turn===-G.my){
+        if(doMove(m.from,m.to,m.promo,{remote:true})){if(G.tc&&typeof m.ms==='number')G.clocks[-G.my]=m.ms;G.lastTick=performance.now();notify(T('theirMove',G.names[-G.my]));net({t:'ack',n:G.game.moves.length})}
+        else net({t:'need'});
+      }else net({t:'need'});
+    }break;
   case 'resign':if(G&&!G.over)endGame({over:true,type:'resign',winner:G.my});break;
   case 'timeout':if(G&&!G.over)endGame({over:true,type:'timeout',winner:G.my});break;
   case 'drawOffer':if(G&&!G.over)modal({title:T('drawT'),body:T('drawOffer',G.names[-G.my]),buttons:[{label:T('yes'),fn:function(){net({t:'drawReply',ok:true});endGame({over:true,type:'agreed',winner:0})}},{label:T('no'),cls:'sec',fn:function(){net({t:'drawReply',ok:false})}}]});break;
