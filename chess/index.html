@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="wood">
 <head>
 <meta charset="utf-8">
+<script>try{var __t=JSON.parse(localStorage.getItem("monychess")||"{}").theme;if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b1d12">
 <title>দাবা · Chess</title>
@@ -15,10 +16,10 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bs:min(96vw,calc(100vh - 340px),600px);--bg:#efe6d8;--card:#fffaf2;--text:#3a2a1a;--mut:#7a6a58;--lt:#f0d9b5;--dk:#b58863;--accA:#8b5a2b;--accB:#c0562f;--line:rgba(0,0,0,.12)}
-body[data-theme=night]{--bg:#0f1526;--card:#18213a;--text:#e8ecf7;--mut:#9aa6c4;--lt:#8ea3c7;--dk:#2f3e63;--accA:#c9a227;--accB:#6f9bff;--line:rgba(255,255,255,.14)}
-body[data-theme=green]{--bg:#e6efdf;--card:#fbfef8;--text:#1f3318;--mut:#5f7556;--lt:#eeeed2;--dk:#769656;--accA:#3f6b2b;--accB:#c77d1a;--line:rgba(0,0,0,.12)}
-body[data-theme=rose]{--bg:#fdeef3;--card:#fff;--text:#4a1f31;--mut:#8a5a6c;--lt:#fbe9ee;--dk:#d98aa6;--accA:#7b4fc9;--accB:#b03a63;--line:rgba(0,0,0,.1)}
-body[data-theme=ice]{--bg:#e6f2fa;--card:#fff;--text:#173247;--mut:#58768c;--lt:#e8f3fb;--dk:#7fb0d6;--accA:#2b6a9b;--accB:#e0703a;--line:rgba(0,0,0,.1)}
+html[data-theme=night]{--bg:#0f1526;--card:#18213a;--text:#e8ecf7;--mut:#9aa6c4;--lt:#8ea3c7;--dk:#2f3e63;--accA:#c9a227;--accB:#6f9bff;--line:rgba(255,255,255,.14)}
+html[data-theme=green]{--bg:#e6efdf;--card:#fbfef8;--text:#1f3318;--mut:#5f7556;--lt:#eeeed2;--dk:#769656;--accA:#3f6b2b;--accB:#c77d1a;--line:rgba(0,0,0,.12)}
+html[data-theme=rose]{--bg:#fdeef3;--card:#fff;--text:#4a1f31;--mut:#8a5a6c;--lt:#fbe9ee;--dk:#d98aa6;--accA:#7b4fc9;--accB:#b03a63;--line:rgba(0,0,0,.1)}
+html[data-theme=ice]{--bg:#e6f2fa;--card:#fff;--text:#173247;--mut:#58768c;--lt:#e8f3fb;--dk:#7fb0d6;--accA:#2b6a9b;--accB:#e0703a;--line:rgba(0,0,0,.1)}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.45;transition:background .3s}
 button{font:inherit;color:inherit;cursor:pointer}
 .hidden{display:none!important}
@@ -119,7 +120,7 @@ i.rk{top:2px;left:3px}i.fl{bottom:1px;right:3px}
 }
 </style>
 </head>
-<body data-theme="wood">
+<body>
 <header class="top">
  <button class="ib hidden" id="bHome" data-it="home" title="">🏠</button>
  <h1>♞ <span data-i="brand"></span></h1>
@@ -303,7 +304,7 @@ var G=null;
 function show(id){['home','online','cpu','local','game'].forEach(function(s){$(s).classList.toggle('hidden',s!==id)});$('bHome').classList.toggle('hidden',id==='home');window.scrollTo(0,0)}
 function myName(def){return ($('myName').value||'').trim()||def||(ST.lang==='bn'?'মনি':'Moni')}
 function guestDef(){return ST.lang==='bn'?'রায়া':'Raya'}
-function setTheme(t){ST.theme=t;document.body.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');var bg=getComputedStyle(document.body).getPropertyValue('--bg').trim();if(m&&bg)m.content=bg;save();document.querySelectorAll('#swatches button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
+function setTheme(t){ST.theme=t;document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');var bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(m&&bg)m.content=bg;save();document.querySelectorAll('#swatches button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
 var THEMES=[['wood','#f0d9b5','#b58863'],['night','#8ea3c7','#2f3e63'],['green','#eeeed2','#769656'],['rose','#fbe9ee','#d98aa6'],['ice','#e8f3fb','#7fb0d6']];
 THEMES.forEach(function(t){var b=document.createElement('button');b.dataset.t=t[0];b.innerHTML='<i style="background:'+t[1]+'"></i><i style="background:'+t[2]+'"></i><i style="background:'+t[2]+'"></i><i style="background:'+t[1]+'"></i>';b.onclick=function(){setTheme(t[0]);SFX.click()};$('swatches').appendChild(b)});
 function seg(id,fn){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');fn&&fn(b.dataset.v)})}
