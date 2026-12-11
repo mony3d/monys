@@ -140,23 +140,34 @@ i.rk{top:2px;left:3px}i.fl{bottom:1px;right:3px}
 </section>
 <!-- ONLINE -->
 <section id="online" class="screen hidden">
- <div class="card" id="hostCard">
-  <h2 data-i="hostT"></h2>
-  <label class="l" data-i="yourColor"></label><div class="seg" id="oColor"><button data-v="w" data-i="white"></button><button data-v="b" data-i="black"></button><button data-v="r" class="on" data-i="random"></button></div>
-  <label class="l" data-i="timeC"></label><select id="oTime"></select>
-  <div style="height:10px"></div><button class="btn" style="width:100%" id="bHost" data-i="openRoom"></button>
+ <div class="card" id="fbAuth">
+  <h2 data-i="signInT"></h2><p class="mut" data-i="signInD"></p>
+  <button class="btn" style="width:100%" id="bSignIn" data-i="signIn"></button>
+  <p class="mut" id="authMsg" style="text-align:center"></p>
  </div>
- <div class="card hidden" id="waitCard">
-  <h2 data-i="shareT"></h2><div class="code" id="roomCode">-----</div>
-  <p class="mut" data-i="shareD"></p>
-  <div class="ctl"><button id="bShare" class="btn" data-i="shareLink"></button><button id="bCopy" class="btn sec" data-i="copyCode"></button></div>
-  <p class="mut" style="text-align:center" id="waitMsg"></p>
- </div>
- <div class="card" id="joinCard">
-  <h2 data-i="joinT"></h2>
-  <input type="text" id="joinCode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE" style="text-transform:uppercase;letter-spacing:6px;text-align:center;font-size:22px">
-  <div style="height:10px"></div><button class="btn" style="width:100%" id="bJoin" data-i="joinBtn"></button>
-  <p class="mut" id="joinMsg" style="text-align:center"></p>
+ <div id="fbMain" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+  <div class="card" style="display:flex;align-items:center;gap:8px"><div style="flex:1"><b id="whoName"></b><div class="mut" id="whoMail"></div></div><button class="btn sec" id="bSignOut" style="padding:8px 12px;font-size:15px" data-i="signOut"></button></div>
+  <div class="card hidden" id="invCard"><h2 data-i="invT"></h2><div id="invList"></div></div>
+  <div class="card hidden" id="mineCard"><h2 data-i="mineT"></h2><div id="mineList"></div></div>
+  <div class="card" id="hostCard">
+   <h2 data-i="hostT"></h2>
+   <label class="l" data-i="inviteW"></label><select id="oInvite"></select>
+   <label class="l" data-i="yourColor"></label><div class="seg" id="oColor"><button data-v="w" data-i="white"></button><button data-v="b" data-i="black"></button><button data-v="r" class="on" data-i="random"></button></div>
+   <label class="l" data-i="timeC"></label><select id="oTime"></select>
+   <div style="height:10px"></div><button class="btn" style="width:100%" id="bHost" data-i="openRoom"></button>
+  </div>
+  <div class="card hidden" id="waitCard">
+   <h2 data-i="shareT"></h2><div class="code" id="roomCode">-----</div>
+   <p class="mut" data-i="shareD"></p>
+   <div class="ctl"><button id="bShare" class="btn" data-i="shareLink"></button><button id="bCopy" class="btn sec" data-i="copyCode"></button></div>
+   <p class="mut" style="text-align:center" id="waitMsg"></p>
+  </div>
+  <div class="card" id="joinCard">
+   <h2 data-i="joinT"></h2>
+   <input type="text" id="joinCode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE" style="text-transform:uppercase;letter-spacing:6px;text-align:center;font-size:22px">
+   <div style="height:10px"></div><button class="btn" style="width:100%" id="bJoin" data-i="joinBtn"></button>
+   <p class="mut" id="joinMsg" style="text-align:center"></p>
+  </div>
  </div>
 </section>
 <!-- CPU -->
@@ -201,7 +212,7 @@ i.rk{top:2px;left:3px}i.fl{bottom:1px;right:3px}
 </main>
 <div id="modal" class="hidden"><div class="box" id="mbox"></div></div>
 <div id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script type="module" src="fb.js?v=1"></script>
 <script src="engine.js?v=2"></script>
 <script>
 (function(){
@@ -217,7 +228,7 @@ ST.lang=ST.lang||'bn'; ST.theme=ST.theme||'wood'; if(ST.sound===undefined)ST.sou
 
 /* ---------- i18n ---------- */
 var L={
-bn:{viewing:'পুরোনো চাল দেখছ — ⏭ চাপলে ফিরবে',theirMove:'{0} চাল দিয়েছে',h2hT:'সব সময়ের হিসাব',h2hRow:'{0} {1} · {2} {3} · ড্র {4}',brand:'দাবা',home:'হোম',theme:'রঙ বদলাও',sound:'শব্দ',yourName:'তোমার নাম',mOnline:'অনলাইনে দুজন',mOnlineD:'আলাদা ফোনে বসে, কোড বা লিংক দিয়ে',mCpu:'কম্পিউটারের সাথে',mCpuD:'একা একা খেলো, ৪ রকম কঠিনতা',mLocal:'একই ফোনে দুজন',mLocalD:'পাশাপাশি বসে পালা করে',pickTheme:'বোর্ডের রঙ বেছে নাও',
+bn:{signInT:'অনলাইনে খেলতে Google দিয়ে ঢোকো',signInD:'একবার ঢুকলেই হবে। এরপর কোড ছাড়াই বন্ধুকে ডাকা যাবে, আর ফোন বন্ধ করলেও খেলা চলতে থাকবে।',signIn:'Google দিয়ে ঢুকি',signOut:'বের হই',invT:'ডাক এসেছে',invRow:'{0} তোমাকে ডাকছে',joinGo:'যোগ দাও',mineT:'চলমান খেলা',resume:'খেলি',waitRow:'অপেক্ষায় · কোড {0}',movesN:'{0} চাল',inviteW:'কাকে ডাকবে',inviteNone:'কাউকে নয়: কোড বা লিংক দিয়ে',fullRoom:'এই ঘরে আগেই দুজন আছে',permErr:'ডাটাবেসের নিয়ম এখনো চালু হয়নি (chess/README দেখো)',authErr:'ঢোকা যায়নি',loading:'লোড হচ্ছে…',needLogin:'ঢুকলেই খেলায় যোগ দেবে',viewing:'পুরোনো চাল দেখছ — ⏭ চাপলে ফিরবে',theirMove:'{0} চাল দিয়েছে',h2hT:'সব সময়ের হিসাব',h2hRow:'{0} {1} · {2} {3} · ড্র {4}',brand:'দাবা',home:'হোম',theme:'রঙ বদলাও',sound:'শব্দ',yourName:'তোমার নাম',mOnline:'অনলাইনে দুজন',mOnlineD:'আলাদা ফোনে বসে, কোড বা লিংক দিয়ে',mCpu:'কম্পিউটারের সাথে',mCpuD:'একা একা খেলো, ৪ রকম কঠিনতা',mLocal:'একই ফোনে দুজন',mLocalD:'পাশাপাশি বসে পালা করে',pickTheme:'বোর্ডের রঙ বেছে নাও',
 hostT:'নতুন ঘর খোলো',yourColor:'তোমার রঙ',white:'সাদা',black:'কালো',random:'যেকোনো',timeC:'সময়',noLimit:'সময়ের সীমা নেই',min:'{0} মিনিট',openRoom:'ঘর খুলি',shareT:'ঘরের কোড',shareD:'এই কোড বা লিংক অপরজনকে পাঠাও। সে খুললেই খেলা শুরু।',shareLink:'লিংক পাঠাও',copyCode:'লিংক কপি',waiting:'অপরজনের জন্য অপেক্ষা করছি…',joinT:'ঘরে ঢোকো',joinBtn:'যোগ দিই',joining:'জুড়ছি…',
 level:'কঠিনতা',l1:'সহজ',l2:'মাঝারি',l3:'কঠিন',l4:'মাস্টার',start:'খেলা শুরু',p1:'সাদার খেলোয়াড়',p2:'কালোর খেলোয়াড়',autoFlip:'প্রতি চালে বোর্ড ঘুরবে',
 movesT:'চালের তালিকা',chatT:'কথাবার্তা',chatPh:'কিছু লেখো…',
@@ -234,7 +245,7 @@ drawOffer:'{0} ড্র চাইছে। রাজি?',drawSent:'ড্র�
 connLost:'সংযোগ ছিঁড়ে গেছে… আবার জোড়ার চেষ্টা চলছে',connBack:'আবার জুড়েছে ✔',noNet:'ইন্টারনেট বা অনলাইন লাইব্রেরি পাওয়া যায়নি',netErr:'সংযোগে সমস্যা',noRoom:'এই কোডে কোনো ঘর পাওয়া যায়নি',copied:'কপি হয়েছে',
 score:'জিত {0} · হার {1} · ড্র {2}',joined:'{0} যোগ দিয়েছে',
 q1:'👏',q2:'😍',q3:'😂',q4:'😭',q5:'🤝',q6:'⏳ তাড়াতাড়ি!',shareText:'এসো দাবা খেলি! এই লিংকে ঢুকলেই খেলা শুরু:'},
-en:{viewing:'Viewing an earlier move — tap ⏭ to return',theirMove:'{0} made a move',h2hT:'All-time record',h2hRow:'{0} {1} · {2} {3} · Draws {4}',brand:'Chess',home:'Home',theme:'Change colours',sound:'Sound',yourName:'Your name',mOnline:'Two players online',mOnlineD:'On separate phones, with a code or link',mCpu:'Play the computer',mCpuD:'Solo play, 4 difficulty levels',mLocal:'Two on one phone',mLocalD:'Sit side by side and take turns',pickTheme:'Pick a board style',
+en:{signInT:'Sign in with Google to play online',signInD:'Sign in once. After that you can invite a friend without codes, and games keep going even if you close the phone.',signIn:'Sign in with Google',signOut:'Sign out',invT:'You are invited',invRow:'{0} is inviting you',joinGo:'Join',mineT:'Your games',resume:'Play',waitRow:'Waiting · code {0}',movesN:'{0} moves',inviteW:'Who to invite',inviteNone:'Nobody: use a code or link',fullRoom:'This room already has two players',permErr:'Database rules are not published yet (see chess/README)',authErr:'Could not sign in',loading:'Loading…',needLogin:'You will join the game after signing in',viewing:'Viewing an earlier move — tap ⏭ to return',theirMove:'{0} made a move',h2hT:'All-time record',h2hRow:'{0} {1} · {2} {3} · Draws {4}',brand:'Chess',home:'Home',theme:'Change colours',sound:'Sound',yourName:'Your name',mOnline:'Two players online',mOnlineD:'On separate phones, with a code or link',mCpu:'Play the computer',mCpuD:'Solo play, 4 difficulty levels',mLocal:'Two on one phone',mLocalD:'Sit side by side and take turns',pickTheme:'Pick a board style',
 hostT:'Open a new room',yourColor:'Your colour',white:'White',black:'Black',random:'Random',timeC:'Time',noLimit:'No time limit',min:'{0} min',openRoom:'Open room',shareT:'Room code',shareD:'Send this code or link to the other player. The game starts when they open it.',shareLink:'Send link',copyCode:'Copy link',waiting:'Waiting for the other player…',joinT:'Join a room',joinBtn:'Join',joining:'Connecting…',
 level:'Difficulty',l1:'Easy',l2:'Medium',l3:'Hard',l4:'Master',start:'Start game',p1:'White player',p2:'Black player',autoFlip:'Flip the board every move',
 movesT:'Moves',chatT:'Chat',chatPh:'Type something…',
@@ -259,7 +270,7 @@ function applyLang(){
   document.querySelectorAll('[data-ip]').forEach(function(e){e.placeholder=T(e.getAttribute('data-ip'))});
   document.querySelectorAll('[data-it]').forEach(function(e){e.title=T(e.getAttribute('data-it'))});
   $('bLang').textContent=ST.lang==='bn'?'EN':'বাং';
-  fillTimes(); buildReact(); if(typeof renderH2H==='function'&&$('h2h'))renderH2H();
+  fillTimes(); buildReact(); if(typeof renderH2H==='function'&&$('h2h'))renderH2H(); if(typeof fillFriends==='function')fillFriends();
   if(G){updateAll();buildCtl();}
 }
 function parseTC(v){var p=String(v||'0').split('+');return{m:+p[0]||0,i:+p[1]||0}}
@@ -410,7 +421,7 @@ function doMove(from,to,promo,o){
   G.game.play(m);clearSel();G.hint=null;G.thinking=false;
   var after=G.game.pos,chk=after.inCheck(),res=G.game.result();
   if(G.tc){G.clocks[mover]=Math.max(0,G.clocks[mover])+G.inc;}
-  if(G.mode==='online'&&!o.remote){G.pend={t:'move',n:G.game.moves.length-1,from:from,to:to,promo:m.promo||0,ms:Math.round(G.clocks[mover])||0};G.pendTries=0;net(G.pend);schedResend()}
+  if(G.mode==='online'&&!o.remote){fbSendMove(res)}
   if(G.mode==='local'&&G.autoFlip)G.flip=after.turn===-1;
   render(o.noAnim||skip?null:{from:from,to:to});
   if(res.over&&res.type==='checkmate'){}
@@ -468,8 +479,8 @@ function buildCtl(){
   if(G.mode!=='online')add(T('undo'),undo);
   if(G.mode==='cpu')add(T('hint'),hint);
   add(T('flip'),function(){G.flip=!G.flip;render();updateAll()});
-  if(G.mode==='online'){add(T('resign'),function(){modal({title:T('resignQ'),buttons:[{label:T('yes'),cls:'red',fn:function(){if(G.over)return;net({t:'resign'});endGame({over:true,type:'resign',winner:-G.my})}},{label:T('no'),cls:'sec'}]})});
-    add(T('draw'),function(){if(G.over)return;net({t:'drawOffer'});toast(T('drawSent'))})}
+  if(G.mode==='online'){add(T('resign'),function(){modal({title:T('resignQ'),buttons:[{label:T('yes'),cls:'red',fn:function(){fbEnd({type:'resign',winner:-G.my})}},{label:T('no'),cls:'sec'}]})});
+    add(T('draw'),function(){if(G.over)return;G.drawMine=true;FB.update(G.gid,{drawOffer:myUid()}).catch(fbErr);toast(T('drawSent'))})}
   else{add(T('resign'),function(){if(G.over)return;var loser=G.mode==='cpu'?G.my:G.game.pos.turn;modal({title:T('resignQ'),buttons:[{label:T('yes'),cls:'red',fn:function(){endGame({over:true,type:'resign',winner:-loser})}},{label:T('no'),cls:'sec'}]})});
     add(T('newg'),restart)}
 }
@@ -497,11 +508,11 @@ function newGame(o){
   G={mode:o.mode,opts:o,game:new C.Game(),my:o.mode==='local'?0:my,names:names,seat:seat,flip:o.mode==='local'?false:my===-1,autoFlip:!!o.autoFlip,
      view:null,sel:-1,targets:[],hint:null,over:false,thinking:false,busy:false,aiId:0,level:o.level||2,tc:tcs.m*60000,inc:tcs.i*1000,clocks:{1:tcs.m*60000,'-1':tcs.m*60000},lastTick:performance.now(),
      score:o.keepScore?prevScore:{me:0,opp:0,draw:0},netDown:false,wantRe:false,oppRe:false};
-  NET.lastRx=Date.now();closeModal();show('game');$('chatCard').classList.toggle('hidden',o.mode!=='online');
+  closeModal();show('game');$('chatCard').classList.toggle('hidden',o.mode!=='online');
   if(o.mode==='online'){$('chatlog').innerHTML=''}
   buildCtl();render();updateAll();
 }
-function endGame(res){
+function endGame(res,quiet){
   if(G.over)return;G.over=true;G.thinking=false;G.aiId++;clearSel();render();updateAll();
   var w=res.winner,title,sub='';
   var wn=w?G.names[w]:'';
@@ -511,17 +522,17 @@ function endGame(res){
   else{title=T('drawT');sub={stalemate:T('dStale'),repetition:T('dRep'),fifty:T('dFifty'),insufficient:T('dInsuf'),agreed:T('dAgree')}[res.type]||''}
   var sfx='draw';
   if(w){var iWon=G.mode==='local'?true:w===G.my;sfx=iWon?'win':'lose';
-    if(G.mode!=='local'){if(iWon)G.score.me++;else G.score.opp++;if(res.type==='checkmate'||res.type==='resign'||res.type==='timeout'){title=iWon?T('youWon'):T('youLost')}}
+    if(G.mode!=='local'){if(G.mode!=='online'){if(iWon)G.score.me++;else G.score.opp++}if(res.type==='checkmate'||res.type==='resign'||res.type==='timeout'){title=iWon?T('youWon'):T('youLost')}}
     else{G.score[w===1?'me':'opp']++}
-  }else G.score.draw++;
-  if(G.mode==='online')recH2H(G.names[G.my],G.names[-G.my],w?(w===G.my?'w':'l'):'d');
+  }else if(G.mode!=='online')G.score.draw++;
+  if(G.mode==='online'&&!quiet)recH2H(G.names[G.my],G.names[-G.my],w?(w===G.my?'w':'l'):'d');
   else if(G.mode==='local')recH2H(G.names[1],G.names[-1],w?(w===1?'w':'l'):'d');
-  SFX[sfx]();updateAll();
+  if(!quiet)SFX[sfx]();updateAll();
   var btns=[];
   if(G.mode==='online'){btns.push({label:T('rematch'),keep:true,fn:function(b){requestRematch(b)}})}
   else btns.push({label:T('rematch'),fn:restart});
   btns.push({label:T('home2'),cls:'sec',fn:function(){leave(true)}});
-  setTimeout(function(){if(G&&G.over)modal({title:title,body:sub,buttons:btns})},700);
+  setTimeout(function(){if(G&&G.over)modal({title:title,body:sub,buttons:btns})},quiet?50:700);
 }
 
 /* ---------- all-time record ---------- */
@@ -547,8 +558,8 @@ setInterval(function(){
   if(G.clocks[c]<=0){
     G.clocks[c]=0;
     if(G.mode==='online'){
-      if(c===G.my){net({t:'timeout'});endGame({over:true,type:'timeout',winner:-c})}
-      else if(!G.toWait){G.toWait=setTimeout(function(){G.toWait=null;if(G&&!G.over&&G.clocks[c]<=0)endGame({over:true,type:'timeout',winner:-c})},3500)}
+      if(c===G.my){fbEnd({type:'timeout',winner:-c})}
+      else if(!G.toWait){G.toWait=setTimeout(function(){G.toWait=null;if(G&&!G.over&&G.clocks[c]<=0)fbEnd({type:'timeout',winner:-c})},3500)}
     }else endGame({over:true,type:'timeout',winner:-c});
   }
 },250);
@@ -579,130 +590,165 @@ function hint(){
   ask(G.game.pos.toFEN(),3,function(mv){if(G!==g||G.aiId!==id)return;G.thinking=false;if(mv){G.hint=mv;clearSel()}render();updateAll()});
 }
 
-/* ---------- online ---------- */
-function schedResend(){clearTimeout(G.rsT);var g=G;g.rsT=setTimeout(function(){if(G===g&&g.pend&&g.pendTries<20){g.pendTries++;net(g.pend);schedResend()}},2000)}
-function stateMsg(){return{t:'state',moves:G.game.moves.map(function(m){return[m.from,m.to,m.promo||0]}),clocks:{w:G.clocks[1],b:G.clocks[-1]}}}
-setInterval(function(){
-  if(!G||G.mode!=='online'||G.over)return;
-  net({t:'ping'});
-  var down=Date.now()-(NET.lastRx||Date.now())>12000;
-  if(down!==G.netDown){G.netDown=down;if(!down)toast(T('connBack'));updateAll()}
-},4000);
-var NET={peer:null,conn:null,role:null,code:'',cfg:null,retry:0,retryT:null};
-var PREFIX='monychess-',ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
-function genCode(){var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c='';for(var i=0;i<5;i++)c+=s[Math.floor(Math.random()*s.length)];return c}
-function net(m){try{if(NET.conn&&NET.conn.open)NET.conn.send(m)}catch(e){}}
-function netClose(){clearTimeout(NET.retryT);NET.retry=0;try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}NET.conn=null;NET.peer=null;NET.role=null}
+/* ---------- online (Firebase) ---------- */
+var FBS={id:null,unsub:null,doc:null,mine:[],inv:[],profile:{},listUnsubs:[],pendingJoin:null};
+function myUid(){return window.FB&&FB.user?FB.user.uid:null}
+function fbErr(e){
+  var c=(e&&e.code)||'';
+  if(c.indexOf('permission')>=0)toast(T('permErr'));else if(c==='nodoc')toast(T('noRoom'));else if(c==='full')toast(T('fullRoom'));else toast(T('netErr')+(c?': '+c:''));
+  if(c.indexOf('permission')>=0)$('joinMsg').textContent=T('permErr');
+}
+function uciOf(m){return C.sqName(m.from)+C.sqName(m.to)+(m.promo?'pnbrqk'[m.promo-1]:'')}
+function fromUci(s){return{from:C.sqFrom(s.slice(0,2)),to:C.sqFrom(s.slice(2,4)),promo:s[4]?('pnbrqk'.indexOf(s[4])+1):0}}
+function scoreFrom(d){var h=d.score||{h:0,g:0,d:0};return d.host===myUid()?{me:h.h,opp:h.g,draw:h.d}:{me:h.g,opp:h.h,draw:h.d}}
+function resOf(d){var w=d.result&&d.result.w;return{over:true,type:(d.result&&d.result.type)||'agreed',winner:w==='w'?1:w==='b'?-1:0}}
+function overPatch(r){
+  var d=FBS.doc||{},sc=d.score||{h:0,g:0,d:0},ns={h:sc.h,g:sc.g,d:sc.d};
+  if(!r.winner)ns.d++;else if(r.winner===d.hostColor)ns.h++;else ns.g++;
+  return{status:'over',result:{type:r.type,w:r.winner===1?'w':r.winner===-1?'b':'d'},score:ns,drawOffer:null};
+}
+function fbSendMove(res){
+  var g=G,patch={moves:g.game.moves.map(uciOf),clocks:{w:Math.max(0,Math.round(g.clocks[1]))||0,b:Math.max(0,Math.round(g.clocks[-1]))||0}};
+  if(res&&res.over)Object.assign(patch,overPatch(res));
+  FB.update(g.gid,patch).catch(fbErr);
+}
+function fbEnd(r){if(!G||G.over)return;FB.update(G.gid,overPatch(r)).catch(fbErr);endGame(r)}
 function linkFor(code){return location.origin+location.pathname+'?room='+code}
-function startHost(){
-  if(!window.Peer){toast(T('noNet'));return}
-  netClose();var code=genCode();NET.role='host';NET.code=code;NET.cfg={color:segVal('oColor'),tc:$('oTime').value};
-  var p=NET.peer=new Peer(PREFIX+code,{config:ICE});
-  p.on('open',function(){$('roomCode').textContent=code;$('waitMsg').textContent=T('waiting');$('waitCard').classList.remove('hidden');$('hostCard').classList.add('hidden');$('joinCard').classList.add('hidden')});
-  p.on('connection',function(c){if(NET.conn&&NET.conn!==c){try{NET.conn.close()}catch(e){}}NET.conn=c;wire(c)});
-  p.on('error',function(e){if(e.type==='unavailable-id'){startHost()}else if(e.type==='disconnected'||e.type==='network'){try{p.reconnect()}catch(x){}}else toast(T('netErr')+': '+e.type)});
-  p.on('disconnected',function(){try{p.reconnect()}catch(e){}});
+
+function openOnline(){
+  show('online');renderOnline();
+  if(!window.FB){$('authMsg').textContent=T('noNet');return}
+  $('authMsg').textContent=T('loading');
+  FB.ready.then(function(){$('authMsg').textContent=FBS.pendingJoin?T('needLogin'):'';FB.onUser=function(u){renderOnline();if(u)startLists();else stopLists()};renderOnline();if(FB.user)startLists()})
+    .catch(function(){$('authMsg').textContent=T('noNet')});
 }
-function startJoin(code,auto){
-  if(!window.Peer){toast(T('noNet'));return}
-  code=(code||'').toUpperCase().trim();if(code.length<5){return}
-  netClose();NET.role='guest';NET.code=code;$('joinMsg').textContent=T('joining');
-  var p=NET.peer=new Peer({config:ICE});
-  p.on('open',function(){var c=p.connect(PREFIX+code,{reliable:true,serialization:'json'});NET.conn=c;wire(c);
-    setTimeout(function(){if(NET.conn===c&&!c.open&&NET.role==='guest'&&!G){$('joinMsg').textContent=T('noRoom')}},9000)});
-  p.on('error',function(e){if(e.type==='peer-unavailable'){if(G){scheduleRetry()}else $('joinMsg').textContent=T('noRoom')}else if(e.type==='disconnected'||e.type==='network'){if(G)scheduleRetry()}else{$('joinMsg').textContent=T('netErr')+': '+e.type}});
+function renderOnline(){
+  var u=window.FB&&FB.user;
+  $('fbAuth').classList.toggle('hidden',!!u);$('fbMain').classList.toggle('hidden',!u);
+  if(u){$('whoName').textContent=T('you')+': '+displayName();$('whoMail').textContent=u.email||''}
 }
-function scheduleRetry(){if(NET.role!=='guest'||NET.retryT)return;NET.retryT=setTimeout(function(){NET.retryT=null;if(!G||G.mode!=='online'||NET.role!=='guest')return;var code=NET.code;try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}NET.conn=null;NET.peer=null;var role=NET.role;startJoinQuiet(code)},2500)}
-function startJoinQuiet(code){
-  if(!window.Peer)return;NET.role='guest';NET.code=code;
-  var p=NET.peer=new Peer({config:ICE});
-  p.on('open',function(){var c=p.connect(PREFIX+code,{reliable:true,serialization:'json'});NET.conn=c;wire(c)});
-  p.on('error',function(){scheduleRetry()});
+function displayName(){
+  var n=($('myName').value||'').trim();if(n)return n.slice(0,16);
+  var u=window.FB&&FB.user,g=u&&u.displayName?u.displayName.split(' ')[0]:'';
+  return (g||'').slice(0,16)||myName();
 }
-function wire(c){
-  c.on('data',onMsg);
-  c.on('open',function(){
-    NET.retry=0;
-    if(NET.role==='guest')net({t:'hello',name:myName(guestDef())});
-    if(G&&G.mode==='online'&&G.netDown){G.netDown=false;toast(T('connBack'));updateAll()}
+function stopLists(){FBS.listUnsubs.forEach(function(f){try{f()}catch(e){}});FBS.listUnsubs=[]}
+function startLists(){
+  stopLists();
+  try{FBS.listUnsubs.push(FB.listMine(function(a){FBS.mine=a;renderLists()}));FBS.listUnsubs.push(FB.listInvites(function(a){FBS.inv=a;renderLists()}))}catch(e){}
+  FB.getProfile().then(function(p){FBS.profile=p||{};fillFriends()}).catch(function(){});
+  if(FBS.pendingJoin){var c=FBS.pendingJoin;FBS.pendingJoin=null;joinById(c)}
+}
+function fillFriends(){
+  var s=$('oInvite'),v=s.value;s.innerHTML='<option value="">'+esc(T('inviteNone'))+'</option>';
+  var f=(FBS.profile&&FBS.profile.friends)||{};
+  Object.keys(f).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=f[k];s.appendChild(o)});
+  s.value=v;
+}
+function renderLists(){
+  var me=myUid(),now=Date.now();
+  var inv=FBS.inv.filter(function(g){return g.status==='waiting'&&g.host!==me&&now-(g.updated||0)<864e5});
+  $('invCard').classList.toggle('hidden',!inv.length);
+  $('invList').innerHTML='';
+  inv.forEach(function(g){$('invList').appendChild(rowEl(T('invRow',g.hostName),T('joinGo'),function(){joinById(g.id)}))});
+  var mine=FBS.mine.filter(function(g){return (g.status==='active'&&now-(g.updated||0)<12096e5)||(g.status==='waiting'&&now-(g.updated||0)<864e5)}).sort(function(a,b){return (b.updated||0)-(a.updated||0)}).slice(0,5);
+  $('mineCard').classList.toggle('hidden',!mine.length);
+  $('mineList').innerHTML='';
+  mine.forEach(function(g){
+    var iH=g.host===me,opp=iH?g.guestName:g.hostName;
+    var label=g.status==='waiting'?T('waitRow',g.id):(opp+' · '+T('movesN',(g.moves||[]).length));
+    $('mineList').appendChild(rowEl(label,T('resume'),function(){openGameById(g.id,g.status==='waiting')}));
   });
-  c.on('close',function(){if(NET.conn!==c)return;onDisc()});
-  c.on('error',function(){});
 }
-function onDisc(){
-  if(!G||G.mode!=='online'){if(NET.role==='guest'&&!G)$('joinMsg').textContent=T('netErr');return}
-  G.netDown=true;updateAll();if(NET.role==='guest')scheduleRetry();
+function rowEl(text,btn,fn){
+  var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)';
+  var t=document.createElement('div');t.style.flex='1';t.textContent=text;var b=document.createElement('button');b.className='btn';b.style.cssText='padding:8px 14px;font-size:15px';b.textContent=btn;b.onclick=function(){ac();fn()};
+  d.appendChild(t);d.appendChild(b);return d;
 }
-function hostStart(oppName,fresh){
-  var o;
-  if(fresh||!G||G.mode!=='online'){
-    var col=NET.cfg.color==='w'?1:NET.cfg.color==='b'?-1:(Math.random()<.5?1:-1);
-    o={mode:'online',my:col,myName:myName(),oppName:oppName,tc:NET.cfg.tc};
-    newGame(o);SFX.start();
-  }else{G.names[-G.my]=oppName;if(G.netDown){G.netDown=false}updateAll()}
-  sendStart();
+function showWait(id){
+  $('roomCode').textContent=id;$('waitMsg').textContent=T('waiting');
+  $('waitCard').classList.remove('hidden');$('hostCard').classList.add('hidden');$('joinCard').classList.add('hidden');
 }
-function sendStart(){
-  net({t:'start',hostColor:G.my,hostName:G.names[G.my],tc:G.opts.tc,moves:G.game.moves.map(function(m){return[m.from,m.to,m.promo||0]}),clocks:{w:G.clocks[1],b:G.clocks[-1]},score:{me:G.score.me,opp:G.score.opp,draw:G.score.draw},over:G.over});
+function resetOnlineUI(){
+  $('waitCard').classList.add('hidden');$('hostCard').classList.remove('hidden');$('joinCard').classList.remove('hidden');$('joinMsg').textContent='';
 }
-function onMsg(m){
-  if(!m||!m.t)return;
-  NET.lastRx=Date.now();
-  if(G&&G.netDown){G.netDown=false;toast(T('connBack'));updateAll()}
-  switch(m.t){
-  case 'hello':if(NET.role==='host'){var fresh=!G||G.mode!=='online'||(G.over&&G.game.moves.length===0);hostStart(String(m.name||'').slice(0,16)||'—',fresh);toast(T('joined',String(m.name||'').slice(0,16)))}break;
-  case 'start':if(NET.role==='guest'){
-      var hc=m.hostColor,keep=G&&G.mode==='online';
-      var o={mode:'online',my:-hc,myName:myName(guestDef()),oppName:String(m.hostName||'').slice(0,16),tc:m.tc,keepScore:false};
-      newGame(o);
-      G.score={me:m.score.opp,opp:m.score.me,draw:m.score.draw};
-      m.moves.forEach(function(x){var mv=G.game.pos.findMove(x[0],x[1],x[2]);if(mv)G.game.play(mv)});
-      if(m.clocks){G.clocks[1]=m.clocks.w;G.clocks[-1]=m.clocks.b}
-      G.flip=G.my===-1;G.lastTick=performance.now();render();updateAll();
-      if(!keep||!m.moves.length)SFX.start();
-      var r=G.game.result();if(r.over)G.over=true;
-    }break;
-  case 'ping':break;
-  case 'ack':if(G&&G.pend&&m.n>G.pend.n){G.pend=null;clearTimeout(G.rsT)}break;
-  case 'need':if(G&&G.mode==='online')net(stateMsg());break;
-  case 'state':if(G&&G.mode==='online'&&!G.over){var got=0;m.moves.slice(G.game.moves.length).forEach(function(x){if(doMove(x[0],x[1],x[2],{remote:true,noAnim:true}))got++});
-      if(got&&m.clocks&&G.tc){G.clocks[1]=m.clocks.w;G.clocks[-1]=m.clocks.b}if(got){G.lastTick=performance.now();notify(T('theirMove',G.names[-G.my]))}
-      net({t:'ack',n:G.game.moves.length})}break;
-  case 'move':if(G&&G.mode==='online'&&!G.over){
-      var len=G.game.moves.length;
-      if(typeof m.n==='number'&&m.n<len){net({t:'ack',n:len});break}
-      if(typeof m.n==='number'&&m.n>len){net({t:'need'});break}
-      if(G.game.pos.turn===-G.my){
-        if(doMove(m.from,m.to,m.promo,{remote:true})){if(G.tc&&typeof m.ms==='number')G.clocks[-G.my]=m.ms;G.lastTick=performance.now();notify(T('theirMove',G.names[-G.my]));net({t:'ack',n:G.game.moves.length})}
-        else net({t:'need'});
-      }else net({t:'need'});
-    }break;
-  case 'resign':if(G&&!G.over)endGame({over:true,type:'resign',winner:G.my});break;
-  case 'timeout':if(G&&!G.over)endGame({over:true,type:'timeout',winner:G.my});break;
-  case 'drawOffer':if(G&&!G.over)modal({title:T('drawT'),body:T('drawOffer',G.names[-G.my]),buttons:[{label:T('yes'),fn:function(){net({t:'drawReply',ok:true});endGame({over:true,type:'agreed',winner:0})}},{label:T('no'),cls:'sec',fn:function(){net({t:'drawReply',ok:false})}}]});break;
-  case 'drawReply':if(G&&!G.over){if(m.ok)endGame({over:true,type:'agreed',winner:0});else toast(T('drawNo'))}break;
-  case 'rematch':if(G){G.oppRe=true;toast(T('oppRematch',G.names[-G.my]));SFX.msg();maybeRematch()}break;
-  case 'chat':addChat(false,String(m.text||'').slice(0,200));SFX.msg();notify(G.names[-G.my]+': '+String(m.text||'').slice(0,60));break;
+function stopWatch(){if(FBS.unsub){try{FBS.unsub()}catch(e){}}FBS.unsub=null;FBS.id=null;FBS.doc=null}
+function watchGame(id){
+  stopWatch();FBS.id=id;
+  FBS.unsub=FB.watch(id,onGameDoc,function(e){fbErr(e);if(G&&G.mode==='online'){G.netDown=true;updateAll()}});
+}
+function hostGame(){
+  var col=segVal('oColor'),c=col==='w'?1:col==='b'?-1:(Math.random()<.5?1:-1);
+  FB.createGame({name:displayName(),color:c,tc:$('oTime').value,invited:$('oInvite').value||null}).then(function(id){showWait(id);watchGame(id)}).catch(fbErr);
+}
+function joinById(id){
+  id=(id||'').toUpperCase().trim();if(id.length<5)return;
+  $('joinMsg').textContent=T('joining');
+  FB.joinGame(id,displayName()).then(function(){$('joinMsg').textContent='';watchGame(id)}).catch(function(e){$('joinMsg').textContent='';fbErr(e)});
+}
+function openGameById(id,waiting){if(waiting)showWait(id);watchGame(id)}
+
+function onGameDoc(d){
+  if(!d){toast(T('noRoom'));return}
+  FBS.doc=d;
+  if(d.status==='waiting')return;
+  var iHost=d.host===myUid(),my=iHost?d.hostColor:-d.hostColor;
+  if(!G||G.mode!=='online'||G.gid!==FBS.id||G.round!==(d.round||0))startFromDoc(d,my,iHost);else syncDoc(d,iHost);
+}
+function startFromDoc(d,my,iHost){
+  var fresh=!G||G.mode!=='online'||G.gid!==FBS.id;
+  newGame({mode:'online',my:my,myName:iHost?d.hostName:d.guestName,oppName:iHost?d.guestName:d.hostName,tc:d.tc});
+  G.gid=FBS.id;G.round=d.round||0;G.iHost=iHost;G.chatN=0;G.drawMine=false;G.drawShown=false;G.reToast=false;G.resetting=false;
+  d.moves.forEach(function(sx){var x=fromUci(sx),mv=G.game.pos.findMove(x.from,x.to,x.promo);if(mv)G.game.play(mv)});
+  if(d.clocks&&G.tc){G.clocks[1]=d.clocks.w;G.clocks[-1]=d.clocks.b}
+  G.lastTick=performance.now();G.score=scoreFrom(d);G.flip=my===-1;G.netDown=!navigator.onLine;
+  render();updateAll();
+  (d.chat||[]).forEach(function(c){addChatEntry(c,true)});G.chatN=(d.chat||[]).length;
+  resetOnlineUI();
+  if(fresh||!d.moves.length)SFX.start();
+  var oppUid=iHost?d.guest:d.host,oppName=iHost?d.guestName:d.hostName;
+  if(fresh&&oppUid){FB.addFriend(oppUid,oppName).catch(function(){})}
+  if(d.status==='over'){endGame(resOf(d),true)}
+}
+function syncDoc(d,iHost){
+  G.score=scoreFrom(d);G.netDown=!navigator.onLine;
+  var applied=0;
+  for(var i=G.game.moves.length;i<d.moves.length;i++){var x=fromUci(d.moves[i]);if(doMove(x.from,x.to,x.promo,{remote:true}))applied++;else break}
+  if(applied){if(d.clocks&&G.tc){G.clocks[1]=d.clocks.w;G.clocks[-1]=d.clocks.b}G.lastTick=performance.now();notify(T('theirMove',G.names[-G.my]))}
+  if(d.status==='over'&&!G.over&&d.result)endGame(resOf(d));
+  if(!G.over){
+    var off=d.drawOffer;
+    if(off&&off!==myUid()&&!G.drawShown){G.drawShown=true;modal({title:T('drawT'),body:T('drawOffer',G.names[-G.my]),buttons:[
+      {label:T('yes'),fn:function(){fbEnd({type:'agreed',winner:0})}},
+      {label:T('no'),cls:'sec',fn:function(){FB.update(G.gid,{drawOffer:null}).catch(fbErr)}}]});notify(T('drawOffer',G.names[-G.my]))}
+    if(!off){if(G.drawMine){G.drawMine=false;toast(T('drawNo'))}if(G.drawShown){G.drawShown=false;closeModal()}}
   }
+  var ch=d.chat||[];for(var j=G.chatN;j<ch.length;j++)addChatEntry(ch[j],false);G.chatN=ch.length;
+  if(G.over&&d.status==='over'&&d.rematch){
+    var theirs=iHost?d.rematch.g:d.rematch.h;
+    if(theirs&&!G.reToast){G.reToast=true;toast(T('oppRematch',G.names[-G.my]));SFX.msg();notify(T('oppRematch',G.names[-G.my]))}
+    if(iHost&&d.rematch.h&&d.rematch.g&&!G.resetting){G.resetting=true;
+      FB.update(FBS.id,{moves:[],clocks:null,status:'active',result:null,drawOffer:null,rematch:{h:false,g:false},hostColor:-d.hostColor,round:(d.round||0)+1}).catch(fbErr)}
+  }
+  updateAll();
 }
-function requestRematch(btn){if(!G)return;G.wantRe=true;net({t:'rematch'});if(btn){btn.disabled=true;btn.textContent=T('rematchWait')}maybeRematch()}
-function maybeRematch(){
-  if(!G||!G.wantRe||!G.oppRe||NET.role!=='host')return;
-  var col=-G.my,names=G.names,score=G.score;
-  newGame({mode:'online',my:col,myName:names[G.my],oppName:names[-G.my],tc:G.opts.tc,keepScore:true});SFX.start();sendStart();
-}
-function addChat(me,text){
-  var d=document.createElement('div');d.className=me?'me':'op';d.textContent=(me?G.names[G.my]:G.names[-G.my])+': '+text;
+function requestRematch(btn){if(!G)return;FB.update(G.gid,{['rematch.'+(G.iHost?'h':'g')]:true}).catch(fbErr);if(btn){btn.disabled=true;btn.textContent=T('rematchWait')}}
+window.addEventListener('online',function(){if(G&&G.mode==='online'){G.netDown=false;updateAll()}});
+window.addEventListener('offline',function(){if(G&&G.mode==='online'){G.netDown=true;updateAll()}});
+function addChatEntry(c,quiet){
+  var me=c.u===myUid(),d=document.createElement('div');d.className=me?'me':'op';d.textContent=(c.n||'')+': '+c.t;
   var l=$('chatlog');l.appendChild(d);l.scrollTop=l.scrollHeight;
-  if(!me&&$('game').classList.contains('hidden')===false)toast(G.names[-G.my]+': '+text);
+  if(!me&&!quiet){SFX.msg();notify((c.n||'')+': '+String(c.t).slice(0,60));if(!$('game').classList.contains('hidden'))toast((c.n||'')+': '+c.t)}
 }
-function sendChat(t){t=(t||'').trim();if(!t||!G)return;net({t:'chat',text:t});addChat(true,t)}
+function sendChat(t){t=(t||'').trim();if(!t||!G||G.mode!=='online')return;FB.update(G.gid,{chat:FB.arrayUnion({u:myUid(),n:G.names[G.my],t:t.slice(0,120),at:Date.now()})}).catch(fbErr)}
 function buildReact(){var r=$('react');r.innerHTML='';['q1','q2','q3','q4','q5','q6'].forEach(function(k){var b=document.createElement('button');b.textContent=T(k);b.onclick=function(){ac();sendChat(T(k))};r.appendChild(b)})}
 $('chatSend').onclick=function(){sendChat($('chatIn').value);$('chatIn').value=''};
 $('chatIn').addEventListener('keydown',function(e){if(e.key==='Enter'){sendChat(this.value);this.value=''}});
 
 function leave(noConfirm){
-  function go(){netClose();G=null;closeModal();$('waitCard').classList.add('hidden');$('hostCard').classList.remove('hidden');$('joinCard').classList.remove('hidden');$('joinMsg').textContent='';history.replaceState(null,'',location.pathname);show('home')}
+  function go(){
+    var d=FBS.doc;if(d&&d.status==='waiting'&&d.host===myUid()&&FBS.id){try{FB.remove(FBS.id)}catch(e){}}
+    stopWatch();G=null;closeModal();resetOnlineUI();history.replaceState(null,'',location.pathname);show('home')}
   if(noConfirm||!G||G.over||!G.game.moves.length){go();return}
   modal({title:T('leaveQ'),buttons:[{label:T('yes'),cls:'red',fn:go},{label:T('no'),cls:'sec'}]});
 }
@@ -723,18 +769,20 @@ function notify(text){
   buzz([60,40,60]);
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden)document.title=baseTitle});
-$('bHome').onclick=function(){if(!$('game').classList.contains('hidden'))leave(false);else{netClose();G=null;$('waitCard').classList.add('hidden');$('hostCard').classList.remove('hidden');$('joinCard').classList.remove('hidden');show('home')}};
+$('bHome').onclick=function(){if(!$('game').classList.contains('hidden'))leave(false);else leave(true)};
 $('bLang').onclick=function(){ST.lang=ST.lang==='bn'?'en':'bn';save();applyLang()};
 $('bSound').onclick=function(){ST.sound=!ST.sound;save();$('bSound').textContent=ST.sound?'🔊':'🔇';ac();SFX.click()};
 $('bTheme').onclick=function(){var ids=THEMES.map(function(t){return t[0]});setTheme(ids[(ids.indexOf(ST.theme)+1)%ids.length]);SFX.click()};
 $('myName').value=ST.name||'';$('myName').addEventListener('input',function(){ST.name=this.value.trim();save()});
-$('mOnline').onclick=function(){ac();show('online')};
+$('mOnline').onclick=function(){ac();askNotif();openOnline()};
 $('mCpu').onclick=function(){ac();show('cpu')};
 $('mLocal').onclick=function(){ac();$('lN1').value=$('lN1').value||ST.n1||myName();$('lN2').value=$('lN2').value||ST.n2||(ST.lang==='bn'?'রায়া':'Raya');show('local')};
-$('bHost').onclick=function(){ac();askNotif();startHost()};
-$('bJoin').onclick=function(){ac();askNotif();startJoin($('joinCode').value)};
-$('bCopy').onclick=function(){var l=linkFor(NET.code);try{navigator.clipboard.writeText(l);toast(T('copied'))}catch(e){prompt('',l)}};
-$('bShare').onclick=function(){var l=linkFor(NET.code);if(navigator.share){navigator.share({text:T('shareText'),url:l}).catch(function(){})}else{try{navigator.clipboard.writeText(l);toast(T('copied'))}catch(e){prompt('',l)}}};
+$('bHost').onclick=function(){ac();askNotif();hostGame()};
+$('bJoin').onclick=function(){ac();askNotif();joinById($('joinCode').value)};
+$('bSignIn').onclick=function(){ac();$('authMsg').textContent=T('loading');FB.signIn().then(function(){$('authMsg').textContent=''}).catch(function(e){$('authMsg').textContent=T('authErr')+(e&&e.code?': '+e.code:'')})};
+$('bSignOut').onclick=function(){FB.signOut().catch(function(){})};
+$('bCopy').onclick=function(){var l=linkFor(FBS.id);try{navigator.clipboard.writeText(l);toast(T('copied'))}catch(e){prompt('',l)}};
+$('bShare').onclick=function(){var l=linkFor(FBS.id);if(navigator.share){navigator.share({text:T('shareText'),url:l}).catch(function(){})}else{try{navigator.clipboard.writeText(l);toast(T('copied'))}catch(e){prompt('',l)}}};
 $('bCpuGo').onclick=function(){
   ac();var c=segVal('cColor'),my=c==='w'?1:c==='b'?-1:(Math.random()<.5?1:-1);
   newGame({mode:'cpu',my:my,myName:myName(),oppName:T('cpuName'),level:+segVal('cLevel'),tc:$('cTime').value});SFX.start();if(my===-1)cpuTurn();
@@ -747,7 +795,7 @@ $('bLocalGo').onclick=function(){
 /* ---------- init ---------- */
 renderH2H();setTheme(ST.theme);$('bSound').textContent=ST.sound?'🔊':'🔇';applyLang();
 var q=new URLSearchParams(location.search).get('room');
-if(q){show('online');$('joinCode').value=q.toUpperCase();setTimeout(function(){startJoin(q)},300)}
+if(q){FBS.pendingJoin=q.toUpperCase();$('joinCode').value=q.toUpperCase();openOnline()}
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}
 window.__chess={get G(){return G},C:C};
 })();

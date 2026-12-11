@@ -68,6 +68,63 @@ service cloud.firestore {
       allow read, delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
     }
 
+    // ৫) দাবা খেলা (chess/ ফোল্ডার):
+//    chessUsers/{uid}: প্রত্যেকে শুধু নিজের প্রোফাইল (বন্ধুর তালিকা) পড়তে ও লিখতে পারেন।
+//    chessGames/{কোড}: খেলার ঘর। শুধু দুই খেলোয়াড় চাল দিতে পারেন (নিজের পালায়), হার মানতে, ড্র চাইতে ও কথা লিখতে পারেন।
+    match /chessUsers/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /chessGames/{gid} {
+      function diffKeys() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function isPlayer() { return signedIn() && request.auth.uid in resource.data.players; }
+      function mover() {
+        return ((resource.data.moves.size() % 2 == 0) == (resource.data.hostColor == 1)) ? resource.data.host : resource.data.guest;
+      }
+      function isJoin() {
+        return signedIn()
+          && resource.data.status == 'waiting' && resource.data.guest == null
+          && request.auth.uid != resource.data.host
+          && (resource.data.invited == null || resource.data.invited == request.auth.uid)
+          && request.resource.data.guest == request.auth.uid
+          && request.resource.data.players == [resource.data.host, request.auth.uid]
+          && request.resource.data.status == 'active'
+          && diffKeys().hasOnly(['guest', 'guestName', 'players', 'status', 'updated']);
+      }
+      function isMove() {
+        return isPlayer() && resource.data.status == 'active'
+          && request.resource.data.moves.size() == resource.data.moves.size() + 1
+          && request.auth.uid == mover()
+          && request.resource.data.status in ['active', 'over']
+          && diffKeys().hasOnly(['moves', 'clocks', 'status', 'result', 'score', 'drawOffer', 'updated']);
+      }
+      function isOther() {
+        return isPlayer()
+          && request.resource.data.status in ['active', 'over']
+          && (resource.data.status == 'active' || request.resource.data.status == 'over')
+          && diffKeys().hasOnly(['status', 'result', 'score', 'drawOffer', 'rematch', 'chat', 'updated']);
+      }
+      function isReset() {
+        return isPlayer() && resource.data.status == 'over'
+          && request.resource.data.status == 'active'
+          && request.resource.data.moves.size() == 0
+          && diffKeys().hasOnly(['moves', 'clocks', 'status', 'result', 'drawOffer', 'rematch', 'hostColor', 'round', 'updated']);
+      }
+
+      allow get: if signedIn();
+      allow list: if signedIn() && request.auth.uid in resource.data.players;
+      allow list: if signedIn() && resource.data.invited == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.players == [request.auth.uid]
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.moves.size() == 0
+        && request.resource.data.guest == null
+        && request.resource.data.hostColor in [1, -1];
+      allow update: if isJoin() || isMove() || isOther() || isReset();
+      allow delete: if signedIn() && resource.data.host == request.auth.uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
