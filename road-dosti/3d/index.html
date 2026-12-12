@@ -43,7 +43,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <div id="dbg" style="font-size:11px;opacity:.7;max-width:340px;min-height:14px"></div>
 <button id="next" class="hide" data-t="next"></button>
 <input id="pname" maxlength="10">
-<div id="opts"><button id="ctrlb"></button><button id="gfxb"></button><button id="sndb"></button><button id="carb"></button></div>
+<div id="kbh" data-t="kbhint" style="font-size:11px;opacity:.75;margin:6px 10px;line-height:1.35"></div><div id="opts"><button id="ctrlb"></button><button id="gfxb"></button><button id="sndb"></button><button id="carb"></button></div>
 <button id="moni" data-t="moni"></button>
 <button id="host" data-t="host"></button>
 <input id="code" inputmode="numeric" maxlength="4">
@@ -150,7 +150,7 @@ bn:{sub:'১২টা স্টেজ, ৩টা জীবন আর একট�
  lost:'বন্ধুর সংযোগ কেটে গেছে। পেজ রিফ্রেশ করো।',fwin:'বন্ধু আগে পৌঁছে গেছে 😅',win:'তুমি জিতেছো! 🏆',fout:'তুমি জিতেছো! 🎉 বন্ধু শেষ।',
  over:m=>'গেম শেষ 💥 তুমি গেছো '+num(m)+' মিটার।',dry:m=>'তেল শেষ ⛽ তুমি গেছো '+num(m)+' মিটার।',done:s=>'শেষ! সময় '+num(s)+' সেকেন্ড 🏆',
  rayan:"রায়ানস রেস্টুরেন্ট",tea:'চা',finish:'ফিনিশ',
- ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
+ ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস/কিবোর্ড',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
  skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ'][i],startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
  bestLine:s=>'এই স্টেজের সেরা: '+s+' সেকেন্ড',resTitle:n=>'রেস '+num(n)+' / ৫',finT:s=>'ফিনিশ '+s+' সে',distM:m=>num(m)+' মি',outT:m=>'বাদ, '+num(m)+' মি',hitsN:h=>'ধাক্কা '+h,
  newBest:'🎉 নতুন সেরা সময়!',series:'সিরিজ',champ:n=>n+' সিরিজ জিতেছে!',draw:'সিরিজ ড্র!',winner:n=>'জিতেছে: '+n+' 🏆',doneBest:s=>'শেষ! সময় '+s+' সেকেন্ড 🏆 নতুন সেরা!',
@@ -165,7 +165,7 @@ en:{sub:'12 stages, 3 lives and a fuel tank. Reach the finish before your friend
  lost:'Friend disconnected. Refresh the page.',fwin:'Your friend got there first 😅',win:'You won! 🏆',fout:'You won! 🎉 Friend is out.',
  over:m=>'Game over 💥 You drove '+m+' m.',dry:m=>'Out of fuel ⛽ You drove '+m+' m.',done:s=>'Finished! Time '+s+' s 🏆',
  rayan:"RAYAN'S RESTAURANT",tea:'TEA',finish:'FINISH',
- ctrl0:'🎮 Controls: Buttons',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
+ ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse / Keyboard',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
  skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup'][i],startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
  bestLine:s=>'Best on this stage: '+s+' s',resTitle:n=>'Race '+n+' / 5',finT:s=>'finished '+s+' s',distM:m=>m+' m',outT:m=>'out, '+m+' m',hitsN:h=>h+' crashes',
  newBest:'🎉 New best time!',series:'Series',champ:n=>n+' wins the series!',draw:'Series draw!',winner:n=>'Winner: '+n+' 🏆',doneBest:s=>'Finished! Time '+s+' s 🏆 New best!',
@@ -190,7 +190,7 @@ $('len').onclick=()=>{lang='en';try{localStorage.setItem('rdl',lang)}catch(e){}a
 let myPid=0,others={},conns=[],roster=[0],raceNo=1,wins={},lastRes=null,skin=0,ctrlMode='btn',gfx=1,steerV=0,muted=false,nbuf=null,hornT=0,flashT=0;
 const SKINS=[{ty:'car',c:'#1e6fe0',o:{stripe:1,spoiler:1}},{ty:'car',c:'#e53935',o:{stripe:1,spoiler:1}},{ty:'car',c:'#fdd835',o:{taxi:1}},{ty:'pick',c:'#43a047',o:{}}];
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-skin=(+ls('rdskin')||0)%SKINS.length;ctrlMode=ls('rdctl')==='drag'?'drag':'btn';gfx=ls('rdgfx')==='0'?0:1;muted=ls('rdm')==='1';
+skin=(+ls('rdskin')||0)%SKINS.length;ctrlMode=['drag','mouse'].includes(ls('rdctl'))?ls('rdctl'):(ls('rdctl')==='btn'||('ontouchstart' in window)||navigator.maxTouchPoints>0?'btn':'mouse');gfx=ls('rdgfx')==='0'?0:1;muted=ls('rdm')==='1';
 $('pname').value=ls('rdname')||'';
 const myName=()=>($('pname').value.trim()||tr('you')).slice(0,10);
 const fmtT=s=>num((+s).toFixed(1));
@@ -198,11 +198,11 @@ const bestOf=s=>{const v=ls('rdb'+s);return v?+v:null};
 function recordBest(tm){const b=bestOf(stage);if(b===null||tm<b){ls('rdb'+stage,String(tm));return true}return false}
 function showBest(){const b=bestOf(stage);$('best').textContent=b?tr('bestLine',fmtT(b)):''}
 function applyOpts(){
-  $('ctrlb').textContent=tr(ctrlMode==='drag'?'ctrl1':'ctrl0');$('gfxb').textContent=tr(gfx?'gfx1':'gfx0');
+  $('ctrlb').textContent=tr(ctrlMode==='drag'?'ctrl1':ctrlMode==='mouse'?'ctrl2':'ctrl0');$('gfxb').textContent=tr(gfx?'gfx1':'gfx0');
   $('sndb').textContent=tr(muted?'snd0':'snd1');$('carb').textContent='🚗 '+tr('skin',skin);
-  $('lr').classList.toggle('hide',ctrlMode==='drag');$('pname').placeholder=tr('pname');showBest();
+  $('lr').classList.toggle('hide',ctrlMode!=='btn');$('pname').placeholder=tr('pname');showBest();
 }
-$('ctrlb').onclick=()=>{ctrlMode=ctrlMode==='drag'?'btn':'drag';ls('rdctl',ctrlMode);applyOpts()};
+$('ctrlb').onclick=()=>{ctrlMode=ctrlMode==='btn'?'drag':ctrlMode==='drag'?'mouse':'btn';ls('rdctl',ctrlMode);applyOpts()};
 $('gfxb').onclick=()=>{gfx=gfx?0:1;ls('rdgfx',String(gfx));DRAW=gfx?120:60;fit();applyOpts()};
 $('sndb').onclick=()=>{muted=!muted;ls('rdm',muted?'1':'0');applyOpts();if(!muted)beep(600,.1)};
 $('carb').onclick=()=>{skin=(skin+1)%SKINS.length;ls('rdskin',String(skin));applyOpts()};
@@ -366,8 +366,17 @@ for(const k of['L','R','B','S','H']){
   b.addEventListener('pointerdown',set(1));
   for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,set(0));
 }
-const kmap={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'B',ArrowDown:'S',a:'L',d:'R',w:'B',s:'S',h:'H'};
-onkeydown=e=>{if(kmap[e.key])keys[kmap[e.key]]=1};onkeyup=e=>{if(kmap[e.key])keys[kmap[e.key]]=0};
+const kmap={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'B',ArrowDown:'S',a:'L',d:'R',w:'B',s:'S',h:'H',' ':'B',Shift:'B',b:'S',x:'S',Control:'S'};
+const kn=e=>kmap[e.key]||kmap[(e.key||'').toLowerCase()];
+onkeydown=e=>{const k=kn(e);if(k){keys[k]=1;if(running&&e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()}};onkeyup=e=>{const k=kn(e);if(k)keys[k]=0};
+addEventListener('blur',()=>{for(const k in keys)keys[k]=0;mB=0});
+let mX=null,mB=0;
+const cvEl=$('c');
+addEventListener('mousemove',e=>{if(ctrlMode!=='mouse'||!running||e.pointerType==='touch')return;const r=cvEl.getBoundingClientRect();mX=((e.clientX-r.left)/r.width-.5)*2;steerV=clamp(mX*2.2,-1,1)});
+addEventListener('mousedown',e=>{if(ctrlMode!=='mouse'||!running||(e.target.closest&&e.target.closest('button,input')))return;if(e.button===0)keys.B=1;else if(e.button===2)keys.S=1;else if(e.button===1){keys.H=1;e.preventDefault()}});
+addEventListener('mouseup',e=>{if(e.button===0)keys.B=0;else if(e.button===2)keys.S=0;else if(e.button===1)keys.H=0});
+addEventListener('contextmenu',e=>{if(ctrlMode==='mouse'&&running)e.preventDefault()});
+addEventListener('wheel',e=>{if(ctrlMode==='mouse'&&running){keys.H=1;setTimeout(()=>keys.H=0,120)}},{passive:true});
 let dragId=null,dragX=0;
 addEventListener('pointerdown',e=>{if(!running||ctrlMode!=='drag'||(e.target.closest&&e.target.closest('#ctl button')))return;dragId=e.pointerId;dragX=e.clientX;steerV=0});
 addEventListener('pointermove',e=>{if(e.pointerId!==dragId)return;let d=e.clientX-dragX;const R=46;if(d>R){dragX=e.clientX-R;d=R}else if(d<-R){dragX=e.clientX+R;d=-R}steerV=d/R});
@@ -792,7 +801,7 @@ function update(dt){
 }
 function fit(){
   const s=Math.min(innerWidth/CW,innerHeight/CH),dpr=gfx?Math.min(3,window.devicePixelRatio||1):1;
-  cv.style.width=CW*s+'px';cv.style.height=CH*s+'px';cv.style.left=(innerWidth-CW*s)/2+'px';cv.style.top=(innerHeight-CH*s)/2+'px';cv.style.margin='0';cv.style.inset='auto';
+  cv.style.inset='auto';cv.style.margin='0';cv.style.width=CW*s+'px';cv.style.height=CH*s+'px';const L=(innerWidth-CW*s)/2;cv.style.left=L+'px';cv.style.top=(innerHeight-CH*s)/2+'px';for(const i of['ctl','credit']){const e=$(i);if(e){e.style.left=L+'px';e.style.right=L+'px'}}const hb=$('H');if(hb)hb.style.right=(L+12)+'px';
   cv.width=Math.round(CW*s*dpr);cv.height=Math.round(CH*s*dpr);
 }
 addEventListener('resize',fit);fit();
