@@ -458,6 +458,7 @@ function renderRes(){
   if(R.res.length>1){mk('div',tr('series')+': '+R.res.map(r=>r.name+' '+num(R.wins[r.pid]||0)).join(' · '),'font-size:14px;margin-top:6px;opacity:.9');
     if(R.champ)mk('div','🏆 '+(R.champ.length>1?tr('draw'):tr('champ',names[R.champ[0]]||'?')),'font-weight:800;color:#ffd54f;margin-top:4px')}
 }
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 function endSolo(k,a,win){try{setTimeout(()=>{if(typeof clAuto==='function')clAuto()},1500)}catch(e){}
   if(!running)return;running=false;engineSet(0,false,false);camD=0;
   const prev=stage;let nb=false;const dbo=daily&&win&&ls('rdday')!==String(daily);if(dbo)ls('rdday',String(daily));addCoins(earnFor(me.pos,win,false)+(dbo?200:0));const pg=ptsFor(me.pos,win,lastRank,lastN)+(dbo?300:0);addPts(pg);if(win){nb=recordBest(+a);nextStage()}
