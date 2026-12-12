@@ -35,14 +35,28 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 #shop{position:fixed;inset:0;background:#000e;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:12px}
 #shop button{width:auto;padding:9px 16px;font-size:15px}#shop button:disabled{opacity:.4}
 #pwah{font-size:12px;opacity:.8;max-width:320px}
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#2a3a8a,#0b0b1f 70%);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
+#splash h1{margin:6px 0 4px;font-size:38px;color:#ffd54f;text-shadow:0 2px 8px #000}
+#spImg{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #ffd54f;box-shadow:0 0 24px #ffd54f88;margin-bottom:6px}
+#spD{font-size:19px;font-weight:700;line-height:1.5;margin:8px 0 16px}
+.sp-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sp-b button{font-size:19px;padding:13px 18px;min-width:110px}.sp-b button.on{outline:3px solid #ffd54f}
+.ov{position:fixed;inset:0;background:#000d;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:#fff}
+.ov h2{margin:0;font-size:28px;color:#ffd54f}.ov p{margin:0 0 6px;font-size:17px;max-width:320px}.ov button{width:min(86vw,300px);font-size:18px;padding:13px}
+#pausb{position:fixed;top:112px;left:8px;width:44px;height:44px;padding:0;font-size:20px;border-radius:50%;background:#00000088;z-index:9;touch-action:manipulation}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="ctl" class="hide"><div id="lr"><button id="L">◀</button><button id="R">▶</button></div><div><button id="S" data-t="brake"></button><button id="B" data-t="gas"></button></div><button id="H">📢</button></div>
 <div id="emo" class="hide"><button>👍</button><button>😂</button><button>😡</button><button>🔥</button><button>😎</button></div>
 <div id="shop" class="hide"></div>
+<button id="pausb" class="hide">❚❚</button>
+<div id="pause" class="ov hide"><h2 data-t="pauseT"></h2><p id="pnote" data-t="pnote"></p><button id="presume" data-t="resume"></button><button id="prestart" data-t="restart"></button><button id="pleave" data-t="leave"></button></div>
+<div id="endp" class="ov hide"></div>
+<div id="splash"><div><img id="spImg" src="rayan.jpg" alt="" onerror="this.remove()"><div style="font-size:44px">🏎️❤️</div><h1>Road Dosti</h1>
+<div id="spD">রায়ানের জন্য মনির উপহার<br>Made by Moni for Rayan<br>Un regalo di Moni per Rayan</div>
+<div class="sp-b"><button id="spbn">বাংলা</button><button id="spen">English</button><button id="spit">Italiano</button></div></div></div>
 <div id="menu">
-<div id="lang"><button id="lbn">বাংলা</button><button id="len">English</button><button onclick="location.href='3d/'">3D 🚀</button></div>
-<h1 class="name" id="nm"></h1>
+<div id="lang"><button id="lbn">বাংলা</button><button id="len">English</button><button id="lit">Italiano</button><button id="modeb" onclick="location.href='3d/'">3D 🚀</button></div>
+<h1 class="name" id="nm"></h1><div id="ded" data-t="dedic" style="font-size:14px;color:#ffd54f;font-weight:700;margin-bottom:4px"></div>
 <h2 style="margin:0">Road Dosti 2D 🏁</h2>
 <b id="stg"></b>
 <div id="best"></div><div id="lb"></div><div id="earn"></div>
@@ -50,6 +64,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <div id="res" class="hide"></div>
 <div id="dbg" style="font-size:11px;opacity:.7;max-width:340px;min-height:14px"></div>
 <button id="next" class="hide" data-t="next"></button>
+<button id="leave" class="hide" data-t="leave"></button>
 <input id="pname" maxlength="10">
 <div id="kbh" data-t="kbhint" style="font-size:11px;opacity:.75;margin:6px 10px;line-height:1.35"></div><div id="opts"><button id="ctrlb"></button><button id="gfxb"></button><button id="sndb"></button><button id="carb"></button><button id="shopb" data-t="shopb"></button></div>
 <button id="moni" data-t="moni"></button>
@@ -58,6 +73,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <button id="join" data-t="join"></button>
 <button id="solo" data-t="solo"></button>
 <button id="share" data-t="share"></button>
+<button id="dl" data-t="dl"></button>
 <div id="pwah" class="hide" data-t="pwaHint"></div>
 </div>
 <div id="credit"></div>
@@ -150,9 +166,9 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 
 /* ---------- language ---------- */
-let lang='bn';try{lang=localStorage.getItem('rdl')||'bn'}catch(e){}
+let lang='bn';try{lang=localStorage.getItem('rdl')||'bn';if(!T[lang])lang='bn'}catch(e){}
 const T={
-bn:{sub:'১২টা স্টেজ, ৩টা জীবন আর একটা ফুয়েল ট্যাংক। বন্ধুর আগে পৌঁছাও!',moni:'⭐ মনির রুম (এক চাপে)',host:'রুম বানাও',join:'রুমে ঢোকো',solo:'একা খেলো',next:'পরের রেস ▶',
+bn:{sub:'১২টা স্টেজ, ৩টা জীবন আর একটা ফুয়েল ট্যাংক। বন্ধুর আগে পৌঁছাও!',moni:'⭐ মনির রুম (এক চাপে)',host:'রুম বানাও',join:'রুমে ঢোকো',solo:'একা খেলো',next:'পরের লেভেল ▶',
  code:'৪ সংখ্যার রুম কোড',brake:'ব্রেক',gas:'⚡ গতি',you:'তুমি',friend:'বন্ধু',m:'মি',fuel:'ফুয়েল',made:'✨ বানিয়েছে: মনি ✨',nm:'✨ মনি ✨',
  stage:n=>'স্টেজ '+num(n)+' / '+num(TOTAL),
  creating:'রুম বানানো হচ্ছে...',roomcode:c=>'রুম কোড: '+c+' — বন্ধুকে পাঠাও, তারপর অপেক্ষা করো।',needcode:'৪ সংখ্যার কোড লেখো',entering:'ঢোকা হচ্ছে...',
@@ -161,13 +177,13 @@ bn:{sub:'১২টা স্টেজ, ৩টা জীবন আর একট�
  lost:'বন্ধুর সংযোগ কেটে গেছে। পেজ রিফ্রেশ করো।',fwin:'বন্ধু আগে পৌঁছে গেছে 😅',win:'তুমি জিতেছো! 🏆',fout:'তুমি জিতেছো! 🎉 বন্ধু শেষ।',
  over:m=>'গেম শেষ 💥 তুমি গেছো '+num(m)+' মিটার।',dry:m=>'তেল শেষ ⛽ তুমি গেছো '+num(m)+' মিটার।',done:s=>'শেষ! সময় '+num(s)+' সেকেন্ড 🏆',
  rayan:"রায়ানস রেস্টুরেন্ট",tea:'চা',finish:'ফিনিশ',
- ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস/কিবোর্ড',ctrl3:'📱 ফোন কাত করে',share:'📲 বন্ধুকে লিংক পাঠাও',shareTxt:'আমার সাথে Road Dosti রেস খেলো! 🏁',copied:'লিংক কপি হয়েছে ✅ বন্ধুকে পাঠাও',shopb:'🛒 দোকান',shopH:'🛒 গাড়ির দোকান',up0:'🔧 ইঞ্জিন (বেশি গতি)',up1:'⛽ বড় ট্যাঙ্ক (কম তেল খরচ)',up2:'🛞 ভালো টায়ার (সহজে ঘোরে)',up3:'🛡️ শক্ত বডি (বেশি সুরক্ষা)',maxL:'সর্বোচ্চ',closeB:'বন্ধ করো',gotC:c=>'+'+num(c)+' 🪙 কয়েন পেলে',lbT:'🏆 এই স্টেজের সেরা সময়',slipT:'🌧️ রাস্তা পিচ্ছিল!',bossT:'👹 বস আসছে!',bridgeT:'🌉 ব্রিজ!',pwaHint:'📲 অ্যাপ হিসেবে রাখতে: Safari-র শেয়ার বোতাম → "Add to Home Screen"',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
+ pauseT:'⏸ বিরতি',pnote:'অনলাইনে খেলা থামে না!',resume:'▶ চালিয়ে যাও',restart:'🔁 আবার শুরু',leave:'🏠 বের হও (মেনু)',stageDone:n=>'🏆 লেভেল '+num(n)+' শেষ!',allDone:'🎉 সব ১২ লেভেল শেষ! তুমি চ্যাম্পিয়ন!',nextLv:n=>'▶ পরের লেভেল ('+num(n)+')',replay:'🔁 এই লেভেল আবার',retry:'🔁 আবার চেষ্টা',startOver:'▶ আবার প্রথম থেকে',toMenu:'🏠 মেনু',overT:'💥 গেম শেষ',dryT:'⛽ তেল শেষ',ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস/কিবোর্ড',dedic:'❤️ রায়ানের জন্য মনির উপহার ❤️',dl:'⬇️ গেমটা ডাউনলোড করো',dldone:'ডাউনলোড শুরু হয়েছে ✅ ফোনে "Files/ডাউনলোড"-এ পাবে',ctrl3:'📱 ফোন কাত করে',share:'📲 বন্ধুকে লিংক পাঠাও',shareTxt:'আমার সাথে Road Dosti রেস খেলো! 🏁',copied:'লিংক কপি হয়েছে ✅ বন্ধুকে পাঠাও',shopb:'🛒 দোকান',shopH:'🛒 গাড়ির দোকান',up0:'🔧 ইঞ্জিন (বেশি গতি)',up1:'⛽ বড় ট্যাঙ্ক (কম তেল খরচ)',up2:'🛞 ভালো টায়ার (সহজে ঘোরে)',up3:'🛡️ শক্ত বডি (বেশি সুরক্ষা)',maxL:'সর্বোচ্চ',closeB:'বন্ধ করো',gotC:c=>'+'+num(c)+' 🪙 কয়েন পেলে',lbT:'🏆 এই স্টেজের সেরা সময়',slipT:'🌧️ রাস্তা পিচ্ছিল!',bossT:'👹 বস আসছে!',bridgeT:'🌉 ব্রিজ!',pwaHint:'📲 অ্যাপ হিসেবে রাখতে: Safari-র শেয়ার বোতাম → "Add to Home Screen"',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
  skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ'][i],startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
  bestLine:s=>'এই স্টেজের সেরা: '+s+' সেকেন্ড',resTitle:n=>'রেস '+num(n)+' / ৫',finT:s=>'ফিনিশ '+s+' সে',distM:m=>num(m)+' মি',outT:m=>'বাদ, '+num(m)+' মি',hitsN:h=>'ধাক্কা '+h,
  newBest:'🎉 নতুন সেরা সময়!',series:'সিরিজ',champ:n=>n+' সিরিজ জিতেছে!',draw:'সিরিজ ড্র!',winner:n=>'জিতেছে: '+n+' 🏆',doneBest:s=>'শেষ! সময় '+s+' সেকেন্ড 🏆 নতুন সেরা!',
  outMsg:'তুমি বাদ পড়েছো। বাকিদের খেলা দেখো...',nitroT:'নাইট্রো!',
  signT:i=>['স্বাগতম','চা-নাস্তা','ফ্রেশ ফল','সাবধানে চালান','ঢাকা ১২৫ কিমি','জরুরি ৯৯৯','তাজা ইলিশ','বিরিয়ানি হাউস'][i],shopT:i=>['মনি স্টোর','রহিম হোটেল','আলম ফার্মেসি','সোনালী মিষ্টি'][i],},
-en:{sub:'12 stages, 3 lives and a fuel tank. Reach the finish before your friend!',moni:"⭐ Moni's room (one tap)",host:'Create room',join:'Join room',solo:'Play solo',next:'Next race ▶',
+en:{sub:'12 stages, 3 lives and a fuel tank. Reach the finish before your friend!',moni:"⭐ Moni's room (one tap)",host:'Create room',join:'Join room',solo:'Play solo',next:'Next level ▶',
  code:'4-digit room code',brake:'Brake',gas:'⚡ Boost',you:'You',friend:'Friend',m:'m',fuel:'Fuel',made:'✨ Made by Moni ✨',nm:'✨ Moni ✨',
  stage:n=>'Stage '+n+' / '+TOTAL,
  creating:'Creating room...',roomcode:c=>'Room code: '+c+' — send it to your friend and wait.',needcode:'Enter a 4-digit code',entering:'Joining...',
@@ -176,12 +192,27 @@ en:{sub:'12 stages, 3 lives and a fuel tank. Reach the finish before your friend
  lost:'Friend disconnected. Refresh the page.',fwin:'Your friend got there first 😅',win:'You won! 🏆',fout:'You won! 🎉 Friend is out.',
  over:m=>'Game over 💥 You drove '+m+' m.',dry:m=>'Out of fuel ⛽ You drove '+m+' m.',done:s=>'Finished! Time '+s+' s 🏆',
  rayan:"RAYAN'S RESTAURANT",tea:'TEA',finish:'FINISH',
- ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse / Keyboard',ctrl3:'📱 Tilt phone',share:'📲 Send link to friend',shareTxt:'Race me in Road Dosti! 🏁',copied:'Link copied ✅ send it to your friend',shopb:'🛒 Shop',shopH:'🛒 Car shop',up0:'🔧 Engine (more speed)',up1:'⛽ Big tank (less fuel use)',up2:'🛞 Good tires (easier steering)',up3:'🛡️ Strong body (longer safety)',maxL:'MAX',closeB:'Close',gotC:c=>'+'+c+' 🪙 coins earned',lbT:'🏆 Best times on this stage',slipT:'🌧️ Slippery road!',bossT:'👹 Boss ahead!',bridgeT:'🌉 Bridge!',pwaHint:'📲 To keep as an app: Safari share button → "Add to Home Screen"',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
+ pauseT:'⏸ Paused',pnote:'Online races do not stop!',resume:'▶ Resume',restart:'🔁 Restart',leave:'🏠 Exit to menu',stageDone:n=>'🏆 Stage '+n+' complete!',allDone:'🎉 All 12 stages done! You are the champion!',nextLv:n=>'▶ Next level ('+n+')',replay:'🔁 Play this stage again',retry:'🔁 Try again',startOver:'▶ Start over',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Out of fuel',ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse / Keyboard',dedic:'❤️ Made by Moni for Rayan ❤️',dl:'⬇️ Download the game',dldone:'Download started ✅ find it in Files / Downloads',ctrl3:'📱 Tilt phone',share:'📲 Send link to friend',shareTxt:'Race me in Road Dosti! 🏁',copied:'Link copied ✅ send it to your friend',shopb:'🛒 Shop',shopH:'🛒 Car shop',up0:'🔧 Engine (more speed)',up1:'⛽ Big tank (less fuel use)',up2:'🛞 Good tires (easier steering)',up3:'🛡️ Strong body (longer safety)',maxL:'MAX',closeB:'Close',gotC:c=>'+'+c+' 🪙 coins earned',lbT:'🏆 Best times on this stage',slipT:'🌧️ Slippery road!',bossT:'👹 Boss ahead!',bridgeT:'🌉 Bridge!',pwaHint:'📲 To keep as an app: Safari share button → "Add to Home Screen"',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
  skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup'][i],startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
  bestLine:s=>'Best on this stage: '+s+' s',resTitle:n=>'Race '+n+' / 5',finT:s=>'finished '+s+' s',distM:m=>m+' m',outT:m=>'out, '+m+' m',hitsN:h=>h+' crashes',
  newBest:'🎉 New best time!',series:'Series',champ:n=>n+' wins the series!',draw:'Series draw!',winner:n=>'Winner: '+n+' 🏆',doneBest:s=>'Finished! Time '+s+' s 🏆 New best!',
  outMsg:"You're out. Watch the others...",nitroT:'NITRO!',
- signT:i=>['Welcome','Tea & Snacks','Fresh Fruit','Drive Safe','Dhaka 125 km','Emergency 999','Fresh Hilsa','Biryani House'][i],shopT:i=>["Moni Store",'Rahim Hotel','Alam Pharmacy','Sonali Sweets'][i],}};
+ signT:i=>['Welcome','Tea & Snacks','Fresh Fruit','Drive Safe','Dhaka 125 km','Emergency 999','Fresh Hilsa','Biryani House'][i],shopT:i=>["Moni Store",'Rahim Hotel','Alam Pharmacy','Sonali Sweets'][i],},
+it:{sub:'12 livelli, 3 vite e un serbatoio. Arriva al traguardo prima del tuo amico!',moni:'⭐ Stanza di Moni (un tocco)',host:'Crea stanza',join:'Entra nella stanza',solo:'Gioca da solo',next:'Livello successivo ▶',
+ code:'Codice stanza di 4 cifre',brake:'Freno',gas:'⚡ Turbo',you:'Tu',friend:'Amico',m:'m',fuel:'Carburante',made:'✨ Creato da Moni ✨',nm:'✨ Moni ✨',
+ stage:n=>'Livello '+n+' / '+TOTAL,
+ creating:'Creazione della stanza...',roomcode:c=>'Codice stanza: '+c+' — mandalo al tuo amico e aspetta.',needcode:'Inserisci un codice di 4 cifre',entering:'Accesso in corso...',
+ inMoni:'Sei nella stanza di Moni. Dì al tuo amico di toccare lo stesso pulsante...',joining:'Connessione con il tuo amico...',wait:'Attendi...',
+ connfail:e=>'Connessione non riuscita ('+e+'). Riprova.',noload:'La parte online non si è caricata. Controlla internet e aggiorna la pagina.',
+ lost:"L'amico si è disconnesso. Aggiorna la pagina.",fwin:'Il tuo amico è arrivato prima 😅',win:'Hai vinto! 🏆',fout:"Hai vinto! 🎉 L'amico è fuori.",
+ over:m=>'Game over 💥 Hai percorso '+m+' m.',dry:m=>'Carburante finito ⛽ Hai percorso '+m+' m.',done:s=>'Traguardo! Tempo: '+s+' s 🏆',
+ rayan:"RAYAN'S RESTAURANT",tea:'TÈ',finish:'ARRIVO',
+ pauseT:'⏸ Pausa',pnote:'Le gare online non si fermano!',resume:'▶ Riprendi',restart:'🔁 Ricomincia',leave:'🏠 Esci al menu',stageDone:n=>'🏆 Livello '+n+' completato!',allDone:'🎉 Tutti i 12 livelli completati! Sei il campione!',nextLv:n=>'▶ Livello successivo ('+n+')',replay:'🔁 Rigioca questo livello',retry:'🔁 Riprova',startOver:'▶ Ricomincia da capo',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Carburante finito',ctrl0:'🎮 Comandi: pulsanti',ctrl1:'👆 Comandi: trascina',ctrl2:'🖱️ Mouse / tastiera',ctrl3:'📱 Inclina il telefono',dedic:'❤️ Un regalo di Moni per Rayan ❤️',dl:'⬇️ Scarica il gioco',dldone:'Download avviato ✅ lo trovi in File / Download',share:'📲 Invia il link a un amico',shareTxt:'Sfidami a Road Dosti! 🏁',copied:'Link copiato ✅ mandalo al tuo amico',shopb:'🛒 Negozio',shopH:'🛒 Negozio auto',up0:'🔧 Motore (più velocità)',up1:'⛽ Serbatoio grande (consuma meno)',up2:'🛞 Pneumatici migliori (sterzo più facile)',up3:'🛡️ Carrozzeria rinforzata (protezione più lunga)',maxL:'MAX',closeB:'Chiudi',gotC:c=>'+'+c+' 🪙 monete guadagnate',lbT:'🏆 Migliori tempi di questo livello',slipT:'🌧️ Strada scivolosa!',bossT:'👹 Arriva il boss!',bridgeT:'🌉 Ponte!',pwaHint:'📲 Per tenerlo come app: pulsante Condividi di Safari → "Aggiungi alla schermata Home"',kbhint:'💻 Computer: tastiera ← → per sterzare, ↑ o Spazio per accelerare, ↓ freno, H clacson · Mouse: muovilo per sterzare, clic sinistro acceleratore, clic destro freno, clic centrale clacson',gfx1:'✨ Grafica: alta',gfx0:'⚡ Grafica: bassa',snd1:'🔊 Audio',snd0:'🔇 Audio disattivato',pname:'Il tuo nome',
+ skin:i=>['Racer blu','Racer rosso','Taxi di Dacca','Pick-up verde'][i],startRace:'Via ▶',lobbyH:n=>n+(n===1?' giocatore':' giocatori')+' nella stanza. Si parte!',lobbyG:"Sei dentro! L'host avvierà la gara...",
+ bestLine:s=>'Record di questo livello: '+s+' s',resTitle:n=>'Gara '+n+' / 5',finT:s=>'arrivo '+s+' s',distM:m=>m+' m',outT:m=>'fuori, '+m+' m',hitsN:h=>h+(h===1?' urto':' urti'),
+ newBest:'🎉 Nuovo record!',series:'Serie',champ:n=>n+' vince la serie!',draw:'Serie in parità!',winner:n=>'Vincitore: '+n+' 🏆',doneBest:s=>'Traguardo! Tempo: '+s+' s 🏆 Nuovo record!',
+ outMsg:'Sei fuori. Guarda gli altri...',nitroT:'NITRO!',
+ signT:i=>['Benvenuti','Tè e spuntini','Frutta fresca','Guida con prudenza','Dacca 125 km','Emergenze 999','Hilsa fresca','Casa del biryani'][i],shopT:i=>['Negozio di Moni','Hotel Rahim','Farmacia Alam','Dolci Sonali'][i],}};
 const tr=(k,...a)=>{const v=T[lang][k];return typeof v==='function'?v(...a):v};
 const num=n=>lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
 let msgK=['sub'];
@@ -190,12 +221,13 @@ function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
   $('code').placeholder=tr('code');$('credit').textContent=tr('made');$('nm').textContent=tr('nm');$('stg').textContent=tr('stage',stage);
-  $('lbn').classList.toggle('on',lang==='bn');$('len').classList.toggle('on',lang==='en');
+  $('lbn').classList.toggle('on',lang==='bn');$('len').classList.toggle('on',lang==='en');$('lit').classList.toggle('on',lang==='it');
   applyOpts();
   say(...msgK);
 }
 $('lbn').onclick=()=>{lang='bn';try{localStorage.setItem('rdl',lang)}catch(e){}applyLang()};
 $('len').onclick=()=>{lang='en';try{localStorage.setItem('rdl',lang)}catch(e){}applyLang()};
+$('lit').onclick=()=>{lang='it';try{localStorage.setItem('rdl',lang)}catch(e){}applyLang()};
 
 /* ---------- settings ---------- */
 let myPid=0,others={},conns=[],roster=[0],raceNo=1,wins={},lastRes=null,skin=0,ctrlMode='btn',gfx=1,steerV=0,muted=false,nbuf=null,hornT=0,flashT=0;
@@ -267,7 +299,9 @@ function showMenu(mode){
   $('next').classList.toggle('hide',!(lobby&&(isHost||mode==='post')));
   $('next').dataset.t=mode==='lobby'?'startRace':'next';$('next').textContent=tr($('next').dataset.t);
   $('res').classList.toggle('hide',mode!=='post');
-  $('menu').classList.remove('hide');$('ctl').classList.add('hide');$('emo').classList.add('hide');
+  $('leave').classList.toggle('hide',mode==='main');
+  for(const id of['lang','nm','ded'])$(id).classList.toggle('hide',mode==='post');
+  $('menu').classList.remove('hide');$('ctl').classList.add('hide');$('emo').classList.add('hide');$('pausb').classList.add('hide');$('pause').classList.add('hide');$('endp').classList.add('hide');paused=false;
 }
 function lobbyUpdate(){if(running)return;if(isHost&&conns.some(c=>c.open)){showMenu('lobby');say('lobbyH',1+conns.filter(c=>c.open).length)}else if(isHost){showMenu('main')}}
 function sendAll(o,except){
@@ -328,9 +362,39 @@ function renderRes(){
 }
 function endSolo(k,a,win){
   if(!running)return;running=false;engineSet(0,false,false);camD=0;
-  let nb=false;addCoins(earnFor(me.pos,win,false));if(win){nb=recordBest(+a);nextStage()}
-  build(1+Math.random()*1e9|0);showMenu('main');say(win&&nb?'doneBest':k,a);
+  const prev=stage;let nb=false;addCoins(earnFor(me.pos,win,false));if(win){nb=recordBest(+a);nextStage()}
+  build(1+Math.random()*1e9|0);
+  $('ctl').classList.add('hide');$('emo').classList.add('hide');$('pausb').classList.add('hide');
+  const box=$('endp');box.textContent='';box.classList.remove('hide');
+  const mk=(tag,txt,fn,st)=>{const e=document.createElement(tag);e.textContent=txt;if(st)e.style.cssText=st;if(fn)e.onclick=fn;box.appendChild(e);return e};
+  const all=win&&prev===TOTAL;
+  mk('h2',win?(all?tr('allDone'):tr('stageDone',prev)):tr(k==='dry'?'dryT':'overT'));
+  mk('p',win?tr(nb?'doneBest':'done',a):tr(k,a));
+  const ec=$('earn').textContent;if(ec)mk('p',ec,null,'color:#ffd54f;font-weight:700');
+  if(win){endPrimary=mk('button',all?tr('startOver'):tr('nextLv',stage),()=>soloGo());mk('button',tr('replay'),()=>soloGo(prev))}
+  else endPrimary=mk('button',tr('retry'),()=>soloGo(stage));
+  mk('button',tr('toMenu'),()=>leaveToMenu());
 }
+let endPrimary=null,paused=false,leaving=false,histOn=false;
+function soloGo(st){if(st)setStage(st);$('endp').classList.add('hide');AC();online=false;isHost=false;myPid=0;roster=[0];others={};start(1+Math.random()*1e9|0)}
+function pauseGame(){
+  if(!running||paused&&!online)return;
+  if(!online)paused=true;for(const k in keys)keys[k]=0;engineSet(0,false,false);
+  $('pnote').classList.toggle('hide',!online);$('prestart').classList.toggle('hide',online);$('pause').classList.remove('hide');
+}
+function resumeGame(){paused=false;$('pause').classList.add('hide')}
+function leaveToMenu(){
+  leaving=true;setTimeout(()=>leaving=false,1500);
+  paused=false;$('pause').classList.add('hide');$('endp').classList.add('hide');
+  if(running){running=false;engineSet(0,false,false)}
+  try{for(const c of conns)c.close();if(conn)conn.close();if(peer)peer.destroy()}catch(e){}
+  online=false;isHost=false;conns=[];conn=null;peer=null;others={};roster=[0];myPid=0;camD=0;raceNo=1;wins={};lastRes=null;
+  build(1+Math.random()*1e9|0);showMenu('main');say('sub');dbg('');
+}
+$('pausb').onclick=()=>pauseGame();$('presume').onclick=resumeGame;$('pleave').onclick=leaveToMenu;$('leave').onclick=leaveToMenu;
+$('prestart').onclick=()=>{$('pause').classList.add('hide');paused=false;running=false;soloGo()};
+addEventListener('popstate',()=>{if(running){pauseGame();try{history.pushState({g:1},'')}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!online)pauseGame()});
 function hostAccept(c){
   if(conns.length>=2){c.on('open',()=>c.close());return}
   const used=conns.map(x=>x.pid);c.pid=used.includes(1)?2:1;conns.push(c);
@@ -342,7 +406,7 @@ function hostAccept(c){
     else if(m.type==='finish'){if(running)hostEnd({pid:m.pid,time:m.time})}
     else if(m.type==='emo'){emoGot(m);sendAll(m,c)}
   });
-  c.on('close',()=>{c.closed=true;conns=conns.filter(x=>x!==c);if(others[c.pid])others[c.pid].out=true;online=conns.some(x=>x.open);if(running)hostCheck();else lobbyUpdate()});
+  c.on('close',()=>{if(leaving)return;c.closed=true;conns=conns.filter(x=>x!==c);if(others[c.pid])others[c.pid].out=true;online=conns.some(x=>x.open);if(running)hostCheck();else lobbyUpdate()});
 }
 function wireGuest(c){
   conn=c;dbg('connecting...');
@@ -356,7 +420,7 @@ function wireGuest(c){
     else if(m.type==='emo')emoGot(m);
     else if(m.type==='end')onEnd(m);
   });
-  c.on('close',()=>{online=false;running=false;engineSet(0,false,false);showMenu('main');say('lost')});
+  c.on('close',()=>{if(leaving)return;online=false;running=false;engineSet(0,false,false);showMenu('main');say('lost')});
 }
 function makePeer(id,ready,taken){
   if(!window.mqtt&&!window.Peer){say('noload');return false}
@@ -392,9 +456,16 @@ $('join').onclick=()=>{
   AC();isHost=false;say('entering');beep(500,.05);
   makePeer(null,()=>wireGuest(peer.connect(PREFIX+code,{reliable:true})));
 };
-$('solo').onclick=()=>{AC();beep(500,.05);online=false;isHost=false;myPid=0;roster=[0];others={};start(1+Math.random()*1e9|0)};
+$('solo').onclick=()=>{beep(500,.05);soloGo()};
 $('next').onclick=()=>{beep(500,.05);if(isHost)newRace();else{sendAll({type:'again'});say('wait')}};
 
+/* ---------- download ---------- */
+$('dl').onclick=async()=>{
+  let html='';
+  try{const rs=await fetch(location.href.split('#')[0].split('?')[0]);if(!rs.ok)throw 0;html=await rs.text()}catch(e){html='<!DOCTYPE html>\n'+document.documentElement.outerHTML}
+  const u=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');
+  a.href=u;a.download=(window.VIEW2D?'Road-Dosti-2D':'Road-Dosti-3D')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say('dldone');
+};
 /* ---------- share / link ---------- */
 $('share').onclick=async()=>{
   const url=location.origin+location.pathname+(shareRoom?'?room='+shareRoom:''),text=tr('shareTxt');
@@ -412,7 +483,10 @@ for(const k of['L','R','B','S','H']){
 }
 const kmap={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'B',ArrowDown:'S',a:'L',d:'R',w:'B',s:'S',h:'H',' ':'B',Shift:'B',b:'S',x:'S',Control:'S'};
 const kn=e=>kmap[e.key]||kmap[(e.key||'').toLowerCase()];
-onkeydown=e=>{if(e.key>='1'&&e.key<='5')sendEmo(EMO[+e.key-1]);const k=kn(e);if(k){keys[k]=1;if(running&&e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()}};onkeyup=e=>{const k=kn(e);if(k)keys[k]=0};
+onkeydown=e=>{if(e.key==='Escape'||e.key==='p'||e.key==='P'){if(running){paused||!$('pause').classList.contains('hide')?resumeGame():pauseGame()}else if(!$('endp').classList.contains('hide'))leaveToMenu();return}
+  if((e.key==='Enter'||e.key==='n'||e.key==='N')&&!running&&!$('endp').classList.contains('hide')&&endPrimary){endPrimary.click();return}
+  if(paused)return;
+  if(e.key>='1'&&e.key<='5')sendEmo(EMO[+e.key-1]);const k=kn(e);if(k){keys[k]=1;if(running&&e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()}};onkeyup=e=>{const k=kn(e);if(k)keys[k]=0};
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;mB=0});
 let mX=null,mB=0;
 const cvEl=$('c');
@@ -1053,7 +1127,8 @@ function start(seed){
   camD=0;skyOff=0;engineOn();
   rec=[[0,Math.round(me.x*100)]];recT=0;ghost=loadGhost(stage);gh.skin=me.skin;gh.dd=0;gh.ux=me.x;myEmo=null;banner.t=0;$('earn').textContent='';
   if(rain)showBanner(tr('slipT'));
-  $('menu').classList.add('hide');$('ctl').classList.remove('hide');$('emo').classList.toggle('hide',!online);
+  $('menu').classList.add('hide');$('ctl').classList.remove('hide');$('emo').classList.toggle('hide',!online);$('pausb').classList.remove('hide');$('endp').classList.add('hide');$('pause').classList.add('hide');paused=false;
+  if(!histOn){histOn=true;try{history.pushState({g:1},'')}catch(e){}}
 }
 function sendState(){sendAll({type:'state',pid:myPid,x:me.x,d:me.pos,lives:me.lives,hits:me.hits,out:me.out,skin:me.skin,name:me.name})}
 function update(dt){
@@ -1109,18 +1184,21 @@ function update(dt){
 }
 function fit(){
   const s=Math.min(innerWidth/CW,innerHeight/CH),dpr=gfx?Math.min(3,window.devicePixelRatio||1):1;
-  cv.style.inset='auto';cv.style.margin='0';cv.style.width=CW*s+'px';cv.style.height=CH*s+'px';const L=(innerWidth-CW*s)/2;cv.style.left=L+'px';cv.style.top=(innerHeight-CH*s)/2+'px';for(const i of['ctl','credit']){const e=$(i);if(e){e.style.left=L+'px';e.style.right=L+'px'}}const hb=$('H');if(hb)hb.style.right=(L+12)+'px';const eb=$('emo');if(eb)eb.style.right=(L+8)+'px';
+  cv.style.inset='auto';cv.style.margin='0';cv.style.width=CW*s+'px';cv.style.height=CH*s+'px';const L=(innerWidth-CW*s)/2;cv.style.left=L+'px';cv.style.top=(innerHeight-CH*s)/2+'px';for(const i of['ctl','credit']){const e=$(i);if(e){e.style.left=L+'px';e.style.right=L+'px'}}const hb=$('H');if(hb)hb.style.right=(L+12)+'px';const eb=$('emo');if(eb)eb.style.right=(L+8)+'px';const pb=$('pausb');if(pb)pb.style.left=(L+8)+'px';
   cv.width=Math.round(CW*s*dpr);cv.height=Math.round(CH*s*dpr);
 }
 addEventListener('resize',fit);fit();
 build(777);applyLang();
+if(location.protocol==='file:'){$('modeb').classList.add('hide');$('dl').classList.add('hide');$('share').classList.add('hide')}
+{const sp=$('splash'),pick=l=>{lang=l;try{localStorage.setItem('rdl',l)}catch(e){}applyLang();sp.classList.add('hide');try{beep(600,.06)}catch(e){}};
+ $('spbn').onclick=()=>pick('bn');$('spen').onclick=()=>pick('en');$('spit').onclick=()=>pick('it');$({bn:'spbn',en:'spen',it:'spit'}[lang]).classList.add('on')}
 
 
 {const rm=new URLSearchParams(location.search).get('room');if(rm==='moni')whenReady(()=>$('moni').click());else if(/^\d{4}$/.test(rm||'')){$('code').value=rm;whenReady(()=>$('join').click())}}
 let lastT=0;
 (function loop(now){
   now=now||0;const dt=Math.min(.05,Math.max(0,(now-lastT)/1000));lastT=now;
-  if(running)update(dt);else{gdt=dt;camD+=dt*4500;if(camD>(FINSEG-150)*SEG)camD=0}
+  if(running&&!paused)update(dt);else{gdt=dt;camD+=dt*4500;if(camD>(FINSEG-150)*SEG)camD=0}
   draw();requestAnimationFrame(loop);
 })();
 </script></body></html>
