@@ -42,7 +42,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 .sp-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sp-b button{font-size:19px;padding:13px 18px;min-width:110px}.sp-b button.on{outline:3px solid #ffd54f}
 .ov{position:fixed;inset:0;background:#000d;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:#fff}
 .ov h2{margin:0;font-size:28px;color:#ffd54f}.ov p{margin:0 0 6px;font-size:17px;max-width:320px}.ov button{width:min(86vw,300px);font-size:18px;padding:13px}
-#pausb{position:fixed;top:112px;left:8px;width:44px;height:44px;padding:0;font-size:20px;border-radius:50%;background:#00000088;z-index:9;touch-action:manipulation}
+#pausb{position:fixed;top:176px;left:8px;width:44px;height:44px;padding:0;font-size:20px;border-radius:50%;background:#00000088;z-index:9;touch-action:manipulation}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="ctl" class="hide"><div id="lr"><button id="L">◀</button><button id="R">▶</button></div><div><button id="S" data-t="brake"></button><button id="B" data-t="gas"></button></div><button id="H">📢</button></div>
@@ -54,13 +54,14 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <div id="splash"><div><div style="font-size:44px">🏎️❤️</div><h1>Street Runner</h1>
 <div id="spD">✨ Made by Moni ✨</div>
 <div class="sp-b"><button id="spbn">বাংলা</button><button id="spen">English</button><button id="spit">Italiano</button></div></div></div>
-<div id="mapscr" class="hide" style="position:fixed;inset:0;z-index:45;background:#eaeef0;display:flex;flex-direction:column"><div style="padding:8px 10px;background:#fff;color:#222;display:flex;align-items:center;gap:8px;font-size:13px;box-shadow:0 2px 8px #0003"><button id="mclose" style="width:auto;padding:6px 12px;font-size:16px">✖</button><span data-t="mapTip" style="flex:1;line-height:1.25"></span></div><div style="position:relative;flex:1;min-height:0"><canvas id="mc" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas><div style="position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px"><button id="mzi" style="width:44px;padding:8px;font-size:22px">＋</button><button id="mzo" style="width:44px;padding:8px;font-size:22px">－</button><button id="mre" style="width:44px;padding:8px;font-size:20px">📍</button></div></div><div style="padding:10px 12px;background:#fff;color:#222;display:flex;flex-direction:column;gap:8px"><div id="minfo" style="font-weight:700;font-size:15px;white-space:pre-line;line-height:1.35"></div><div style="display:flex;gap:8px"><button id="mpick" data-t="mapPick" style="flex:1;font-size:15px;padding:11px 6px"></button><button id="mplay" data-t="mapPlay" style="flex:1;font-size:15px;padding:11px 6px;background:#1a73e8;color:#fff"></button></div></div></div>
+<div id="mapscr" class="hide" style="position:fixed;inset:0;z-index:45;background:#eaeef0;display:flex;flex-direction:column"><div style="padding:8px 10px;background:#fff;color:#222;display:flex;align-items:center;gap:8px;font-size:13px;box-shadow:0 2px 8px #0003"><button id="mclose" style="width:auto;padding:6px 12px;font-size:16px">✖</button><span data-t="mapTip" style="flex:1;line-height:1.25"></span></div><div id="mchips" style="display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:#fff;border-top:1px solid #0001"></div><div style="position:relative;flex:1;min-height:0"><canvas id="mc" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas><div style="position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px"><button id="mzi" style="width:44px;padding:8px;font-size:22px">＋</button><button id="mzo" style="width:44px;padding:8px;font-size:22px">－</button><button id="mre" style="width:44px;padding:8px;font-size:20px">📍</button></div></div><div style="padding:10px 12px;background:#fff;color:#222;display:flex;flex-direction:column;gap:8px"><div id="minfo" style="font-weight:700;font-size:15px;white-space:pre-line;line-height:1.35"></div><div style="display:flex;gap:8px"><button id="mpick" data-t="mapPick" style="flex:1;font-size:15px;padding:11px 6px"></button><button id="mplay" data-t="mapPlay" style="flex:1;font-size:15px;padding:11px 6px;background:#1a73e8;color:#fff"></button></div></div></div>
 <div id="garage" class="ov hide" style="background:#0b0b1f"><h2 data-t="gT"></h2><canvas id="gc" width="320" height="300" style="position:relative;inset:auto;margin:0;width:min(86vw,320px);touch-action:none;border-radius:22px;background:radial-gradient(circle at 50% 45%,#35508f,#0c1230 75%);box-shadow:0 0 30px #0008"></canvas><div id="gname" style="font-size:22px;font-weight:800"></div><div style="display:flex;gap:10px;width:min(86vw,300px)"><button id="gprev" style="width:auto;flex:1">◀</button><button id="gnext" style="width:auto;flex:1">▶</button></div><div id="gcols" style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;width:min(86vw,320px)"></div><div style="display:flex;gap:8px;align-items:center"><span data-t="plateT" style="font-size:14px;opacity:.8"></span><input id="gplate" maxlength="8" style="width:120px;font-size:16px;text-align:center;font-weight:800;letter-spacing:1px;padding:6px;border-radius:8px;border:0"></div><p data-t="gHint" style="font-size:13px;opacity:.7"></p><button id="gok" data-t="gOk"></button></div>
 <div id="menu">
 <div id="lang"><button id="lbn">বাংলা</button><button id="len">English</button><button id="lit">Italiano</button></div>
 <h1 class="name" id="nm"></h1><div id="ded" data-t="dedic" style="font-size:14px;color:#ffd54f;font-weight:700;margin-bottom:4px"></div>
 <h2 style="margin:0">Street Runner 2D 🏁</h2>
 <b id="stg"></b>
+<div id="prof" class="ov hide" style="background:#0b0b1f"><h2 data-t="profH"></h2><p data-t="profNote"></p><textarea id="pcode" rows="6" style="width:min(88vw,340px);font-size:12px;border-radius:10px;border:0;padding:8px"></textarea><div id="pmsg" style="font-weight:800;min-height:22px"></div><button id="pcopy" data-t="profCopy"></button><button id="pload" data-t="profLoad"></button><button id="px" data-t="closeT"></button></div>
 <div id="diag" class="ov hide" style="background:#0b0b1f"><h2 data-t="diagT"></h2><div id="dlines" style="text-align:left;font-size:16px;line-height:1.7;white-space:pre-line"></div><button id="dx" data-t="closeT"></button></div>
 <div id="stgpick" class="ov hide" style="background:#0b0b1f"><h2 data-t="pickH"></h2><div id="ptsl" style="font-size:20px;font-weight:800;color:#ffd54f"></div><div id="pgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:56vh;overflow:auto;width:min(92vw,360px);padding:4px"></div><button id="pkx" data-t="closeT"></button></div>
 <div id="best"></div><div id="lb"></div><div id="earn"></div>
@@ -70,7 +71,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <button id="next" class="hide" data-t="next"></button>
 <button id="leave" class="hide" data-t="leave"></button>
 <input id="pname" maxlength="10">
-<div id="kbh" data-t="kbhint" style="font-size:11px;opacity:.75;margin:6px 10px;line-height:1.35"></div><div id="opts"><button id="ctrlb"></button><button id="gfxb"></button><button id="sndb"></button><button id="carb"></button><button id="shopb" data-t="shopb"></button><button id="stgb" data-t="stgPick"></button><button id="wxb"></button><button id="musb"></button><button id="easyb"></button><button id="diagb" data-t="diagB"></button><button id="mapb"></button><button id="realb"></button></div>
+<div id="kbh" data-t="kbhint" style="font-size:11px;opacity:.75;margin:6px 10px;line-height:1.35"></div><div id="opts"><button id="ctrlb"></button><button id="gfxb"></button><button id="sndb"></button><button id="carb"></button><button id="shopb" data-t="shopb"></button><button id="stgb" data-t="stgPick"></button><button id="profb" data-t="profB"></button><button id="zib"></button><button id="zob"></button><button id="wxb"></button><button id="musb"></button><button id="easyb"></button><button id="diagb" data-t="diagB"></button><button id="mapb"></button><button id="realb"></button></div>
 <button id="moni" data-t="moni"></button>
 <button id="host" data-t="host"></button>
 <input id="code" inputmode="numeric" maxlength="4">
@@ -183,8 +184,8 @@ bn:{sub:'৪০টা স্টেজ, ৩টা জীবন আর একট�
  lost:'বন্ধুর সংযোগ কেটে গেছে। পেজ রিফ্রেশ করো।',fwin:'বন্ধু আগে পৌঁছে গেছে 😅',win:'তুমি জিতেছো! 🏆',fout:'তুমি জিতেছো! 🎉 বন্ধু শেষ।',
  over:m=>'গেম শেষ 💥 তুমি গেছো '+num(m)+' মিটার।',dry:m=>'তেল শেষ ⛽ তুমি গেছো '+num(m)+' মিটার।',done:s=>'শেষ! সময় '+num(s)+' সেকেন্ড 🏆',
  rayan:"রায়ান রেস্টুরেন্ট",rgym:"রায়ান জিম",rgarage:"রায়ান গ্যারেজ",rcafe:"রায়ান ক্যাফে",rbarber:"রায়ান সেলুন",rmarket:"রায়ান মার্কেট",rpizza:"রায়ান পিজ্জেরিয়া",rcorp:"রায়ান কর্পোরেশন",rintl:"রায়ান ইন্টারন্যাশনাল",rair:"রায়ান এয়ারপোর্ট",rbank:"রায়ান ব্যাংক",rhotel:"রায়ান হোটেল",rschool:"রায়ান স্কুল",rpharm:"রায়ান ফার্মেসি",rbakery:"রায়ান বেকারি",rmobile:"রায়ান মোবাইল শপ",rcinema:"রায়ান সিনেমা",rhosp:"রায়ান হাসপাতাল",tea:'চা',finish:'ফিনিশ',
- pauseT:'⏸ বিরতি',pnote:'অনলাইনে খেলা থামে না!',resume:'▶ চালিয়ে যাও',restart:'🔁 আবার শুরু',leave:'🏠 বের হও (মেনু)',stageDone:n=>'🏆 লেভেল '+num(n)+' শেষ!',allDone:'🎉 সব ৪০ লেভেল শেষ! তুমি চ্যাম্পিয়ন!',nextLv:n=>'▶ পরের লেভেল ('+num(n)+')',replay:'🔁 এই লেভেল আবার',retry:'🔁 আবার চেষ্টা',startOver:'▶ আবার প্রথম থেকে',toMenu:'🏠 মেনু',overT:'💥 গেম শেষ',dryT:'⛽ তেল শেষ',rtaxi:'রায়ানের ট্যাক্সি',rhome:'রায়ানের বাড়ি',villa:'রায়ানের ভিলা',mapOn:'🗺️ ম্যাপ মোড: চালু (কম গতি)',realOn:'🏙️ রোমের আসল রাস্তা: চালু',realOff:'🏙️ রোমের আসল রাস্তা: বন্ধ',realL:'⏳ ম্যাপ নামছে...',realF:'⚠️ ম্যাপ পাইনি (আবার চাপো)',realT:m=>'🏙️ রোমের আসল রাস্তা '+num((m/1000).toFixed(1))+' কিমি',mapOff:'🗺️ ম্যাপ মোড: বন্ধ',leftT:'বাকি',mapT:m=>'🗺️ ম্যাপ রুট '+num((m/1000).toFixed(1))+' কিমি',ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস/কিবোর্ড',dedic:'',dl:'⬇️ গেমটা ডাউনলোড করো',dldone:'ডাউনলোড শুরু হয়েছে ✅ ফোনে "Files/ডাউনলোড"-এ পাবে',ctrl3:'📱 ফোন কাত করে',share:'📲 বন্ধুকে লিংক পাঠাও',shareTxt:'আমার সাথে Street Runner রেস খেলো! 🏁',copied:'লিংক কপি হয়েছে ✅ বন্ধুকে পাঠাও',shopb:'🛒 দোকান',shopH:'🛒 গাড়ির দোকান',up0:'🔧 ইঞ্জিন (বেশি গতি)',up1:'⛽ বড় ট্যাঙ্ক (কম তেল খরচ)',up2:'🛞 ভালো টায়ার (সহজে ঘোরে)',up3:'🛡️ শক্ত বডি (বেশি সুরক্ষা)',maxL:'সর্বোচ্চ',closeB:'বন্ধ করো',gotC:c=>'+'+num(c)+' 🪙 কয়েন পেলে',lbT:'🏆 এই স্টেজের সেরা সময়',slipT:'🌧️ রাস্তা পিচ্ছিল!',bossT:'👹 বস আসছে!',bridgeT:'🌉 ব্রিজ!',pwaHint:'📲 অ্যাপ হিসেবে রাখতে: Safari-র শেয়ার বোতাম → "Add to Home Screen"',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
- skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ','বেবি ট্যাক্সি (সিএনজি)','পুলিশ কার','রায়ানের ট্যাক্সি','বাস','ট্রাক','রায়ান গোল্ড','রায়ান জিটি'][i],wxL:'🌦️ আবহাওয়া: ',wxN:i=>['অটো','রোদ','সূর্যাস্ত','রাত','বৃষ্টি','ঝড়','কুয়াশা','তুষার','দিন-রাত চক্র'][i],musOn:'🎵 মিউজিক: চালু',musOff:'🎵 মিউজিক: বন্ধ',easyOn:'🧒 সহজ মোড: চালু',easyOff:'🧒 সহজ মোড: বন্ধ',dayB:'📅 আজকের চ্যালেঞ্জ',dayDone:'📅 আজকের চ্যালেঞ্জ ✅',dayBonus:'📅 চ্যালেঞ্জ জিতেছ! +২০০ 🪙 +৩০০ ⭐',diagB:'🔧 সব ঠিক আছে কি?',diagT:'🔧 পরীক্ষা',colT:'🎨 রঙ',plateT:'নাম্বার প্লেট',needS:n=>'🔒 '+num(n)+' ⭐ লাগবে',finT:'ধন্যবাদ রায়ান ❤️',mapOpenB:'🗺️ ম্যাপ খুলে রুট বাছো',mapPick:'✔ এই রুট নাও',mapPlay:'▶ এখনই খেলো',mapKm:n=>num(n.toFixed(1))+' কিমি',mapTip:'আঙুল দিয়ে ঘোরাও, দুই আঙুলে জুম করো, নম্বরে চাপ দিয়ে স্টেজ বাছো',stgPick:'📍 স্টেজ বেছে নাও',pickH:'📍 স্টেজ বেছে নাও',ptsT:n=>'⭐ পয়েন্ট: '+num(n),need:n=>'🔒 দরকার '+num(n)+' পয়েন্ট',closeT:'✖ বন্ধ',rankLine:(r,n)=>'🏁 তুমি '+num(r)+' নম্বর ('+num(n)+' জনের মধ্যে)',lifeT:'❤️ +১ লাইফ!',gT:'🚗 তোমার গাড়ি বেছে নাও',gOk:'✔ এই গাড়ি নিয়ে খেলব',gHint:'আঙুল দিয়ে ঘুরাও ↔',startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
+ pauseT:'⏸ বিরতি',pnote:'অনলাইনে খেলা থামে না!',resume:'▶ চালিয়ে যাও',restart:'🔁 আবার শুরু',leave:'🏠 বের হও (মেনু)',stageDone:n=>'🏆 লেভেল '+num(n)+' শেষ!',allDone:'🎉 সব ৪০ লেভেল শেষ! তুমি চ্যাম্পিয়ন!',nextLv:n=>'▶ পরের লেভেল ('+num(n)+')',replay:'🔁 এই লেভেল আবার',retry:'🔁 আবার চেষ্টা',startOver:'▶ আবার প্রথম থেকে',toMenu:'🏠 মেনু',overT:'💥 গেম শেষ',dryT:'⛽ তেল শেষ',rtaxi:'রায়ানের ট্যাক্সি',rhome:'রায়ানের বাড়ি',villa:'রায়ানের ভিলা',mapOn:'🗺️ ম্যাপ মোড: চালু (কম গতি)',realOn:'🏙️ রোমের আসল রাস্তা: চালু',realOff:'🏙️ রোমের আসল রাস্তা: বন্ধ',realL:'⏳ ম্যাপ নামছে...',realF:'⚠️ ম্যাপ পাইনি (আবার চাপো)',realT:m=>'🏙️ রোমের আসল রাস্তা '+num((m/1000).toFixed(1))+' কিমি',mapOff:'🗺️ ম্যাপ মোড: বন্ধ',leftT:'বাকি',mapT:m=>'🗺️ ম্যাপ রুট '+num((m/1000).toFixed(1))+' কিমি',ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস + ⌨️ কিবোর্ড',dedic:'',dl:'⬇️ গেমটা ডাউনলোড করো',dldone:'ডাউনলোড শুরু হয়েছে ✅ ফোনে "Files/ডাউনলোড"-এ পাবে',ctrl3:'📱 ফোন কাত করে',share:'📲 বন্ধুকে লিংক পাঠাও',shareTxt:'আমার সাথে Street Runner রেস খেলো! 🏁',copied:'লিংক কপি হয়েছে ✅ বন্ধুকে পাঠাও',shopb:'🛒 দোকান',shopH:'🛒 গাড়ির দোকান',up0:'🔧 ইঞ্জিন (বেশি গতি)',up1:'⛽ বড় ট্যাঙ্ক (কম তেল খরচ)',up2:'🛞 ভালো টায়ার (সহজে ঘোরে)',up3:'🛡️ শক্ত বডি (বেশি সুরক্ষা)',maxL:'সর্বোচ্চ',closeB:'বন্ধ করো',gotC:c=>'+'+num(c)+' 🪙 কয়েন পেলে',lbT:'🏆 এই স্টেজের সেরা সময়',slipT:'🌧️ রাস্তা পিচ্ছিল!',bossT:'👹 বস আসছে!',bridgeT:'🌉 ব্রিজ!',pwaHint:'📲 অ্যাপ হিসেবে রাখতে: Safari-র শেয়ার বোতাম → "Add to Home Screen"',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
+ skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ','বেবি ট্যাক্সি (সিএনজি)','পুলিশ কার','রায়ানের ট্যাক্সি','বাস','ট্রাক','রায়ান গোল্ড','রায়ান জিটি'][i],wxL:'🌦️ আবহাওয়া: ',wxN:i=>['অটো','রোদ','সূর্যাস্ত','রাত','বৃষ্টি','ঝড়','কুয়াশা','তুষার','দিন-রাত চক্র'][i],musOn:'🎵 মিউজিক: চালু',musOff:'🎵 মিউজিক: বন্ধ',easyOn:'🧒 সহজ মোড: চালু',easyOff:'🧒 সহজ মোড: বন্ধ',dayB:'📅 আজকের চ্যালেঞ্জ',dayDone:'📅 আজকের চ্যালেঞ্জ ✅',dayBonus:'📅 চ্যালেঞ্জ জিতেছ! +২০০ 🪙 +৩০০ ⭐',diagB:'🔧 সব ঠিক আছে কি?',diagT:'🔧 পরীক্ষা',colT:'🎨 রঙ',plateT:'নাম্বার প্লেট',needS:n=>'🔒 '+num(n)+' ⭐ লাগবে',finT:'ধন্যবাদ রায়ান ❤️',profB:'💾 প্রোফাইল সেভ / লোড',profH:'💾 তোমার প্রোফাইল কোড',profNote:'এই কোডটা কপি করে রাখো। নতুন ফোনে বা কম্পিউটারে এখানে পেস্ট করে লোড চাপলে সব ফিরে আসবে (পয়েন্ট, কয়েন, গাড়ি, রেকর্ড)।',profCopy:'📋 কপি করো',profLoad:'📥 এই কোড লোড করো',profOk:'✅ লোড হয়েছে!',profBad:'❌ কোডটা ঠিক নেই',zIn:'🔍 জুম ইন',zOut:'🔎 জুম আউট',mapOpenB:'🗺️ ম্যাপ খুলে রুট বাছো',mapPick:'✔ এই রুট নাও',mapPlay:'▶ এখনই খেলো',mapKm:n=>num(n.toFixed(1))+' কিমি',mapTip:'আঙুল দিয়ে ঘোরাও, দুই আঙুলে জুম করো, নম্বরে চাপ দিয়ে স্টেজ বাছো',stgPick:'📍 স্টেজ বেছে নাও',pickH:'📍 স্টেজ বেছে নাও',ptsT:n=>'⭐ পয়েন্ট: '+num(n),need:n=>'🔒 দরকার '+num(n)+' পয়েন্ট',closeT:'✖ বন্ধ',rankLine:(r,n)=>'🏁 তুমি '+num(r)+' নম্বর ('+num(n)+' জনের মধ্যে)',lifeT:'❤️ +১ লাইফ!',gT:'🚗 তোমার গাড়ি বেছে নাও',gOk:'✔ এই গাড়ি নিয়ে খেলব',gHint:'আঙুল দিয়ে ঘুরাও ↔',startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
  bestLine:s=>'এই স্টেজের সেরা: '+s+' সেকেন্ড',resTitle:n=>'রেস '+num(n)+' / ৫',finT:s=>'ফিনিশ '+s+' সে',distM:m=>num(m)+' মি',outT:m=>'বাদ, '+num(m)+' মি',hitsN:h=>'ধাক্কা '+h,
  newBest:'🎉 নতুন সেরা সময়!',series:'সিরিজ',champ:n=>n+' সিরিজ জিতেছে!',draw:'সিরিজ ড্র!',winner:n=>'জিতেছে: '+n+' 🏆',doneBest:s=>'শেষ! সময় '+s+' সেকেন্ড 🏆 নতুন সেরা!',
  outMsg:'তুমি বাদ পড়েছো। বাকিদের খেলা দেখো...',nitroT:'নাইট্রো!',
@@ -198,8 +199,8 @@ en:{sub:'40 stages, 3 lives and a fuel tank. Reach the finish before your friend
  lost:'Friend disconnected. Refresh the page.',fwin:'Your friend got there first 😅',win:'You won! 🏆',fout:'You won! 🎉 Friend is out.',
  over:m=>'Game over 💥 You drove '+m+' m.',dry:m=>'Out of fuel ⛽ You drove '+m+' m.',done:s=>'Finished! Time '+s+' s 🏆',
  rayan:"RAYAN RESTAURANT",rgym:"RAYAN GYM",rgarage:"RAYAN GARAGE",rcafe:"RAYAN CAFE",rbarber:"RAYAN BARBER",rmarket:"RAYAN MARKET",rpizza:"RAYAN PIZZERIA",rcorp:"RAYAN CORPORATION",rintl:"RAYAN INTERNATIONAL",rair:"RAYAN AIRPORT",rbank:"RAYAN BANK",rhotel:"RAYAN HOTEL",rschool:"RAYAN SCHOOL",rpharm:"RAYAN PHARMACY",rbakery:"RAYAN BAKERY",rmobile:"RAYAN MOBILE SHOP",rcinema:"RAYAN CINEMA",rhosp:"RAYAN HOSPITAL",tea:'TEA',finish:'FINISH',
- pauseT:'⏸ Paused',pnote:'Online races do not stop!',resume:'▶ Resume',restart:'🔁 Restart',leave:'🏠 Exit to menu',stageDone:n=>'🏆 Stage '+n+' complete!',allDone:'🎉 All 40 stages done! You are the champion!',nextLv:n=>'▶ Next level ('+n+')',replay:'🔁 Play this stage again',retry:'🔁 Try again',startOver:'▶ Start over',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Out of fuel',rtaxi:"RAYAN'S TAXI",rhome:"RAYAN'S HOME",villa:"RAYAN'S VILLA",mapOn:'🗺️ Map mode: ON (slow, short)',realOn:'🏙️ Real Rome streets: ON',realOff:'🏙️ Real Rome streets: OFF',realL:'⏳ Loading map...',realF:'⚠️ Map not loaded (tap again)',realT:m=>'🏙️ Real Rome streets '+(m/1000).toFixed(1)+' km',mapOff:'🗺️ Map mode: OFF',leftT:'left',mapT:m=>'🗺️ Route '+(m/1000).toFixed(1)+' km',ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse / Keyboard',dedic:'',dl:'⬇️ Download the game',dldone:'Download started ✅ find it in Files / Downloads',ctrl3:'📱 Tilt phone',share:'📲 Send link to friend',shareTxt:'Race me in Street Runner! 🏁',copied:'Link copied ✅ send it to your friend',shopb:'🛒 Shop',shopH:'🛒 Car shop',up0:'🔧 Engine (more speed)',up1:'⛽ Big tank (less fuel use)',up2:'🛞 Good tires (easier steering)',up3:'🛡️ Strong body (longer safety)',maxL:'MAX',closeB:'Close',gotC:c=>'+'+c+' 🪙 coins earned',lbT:'🏆 Best times on this stage',slipT:'🌧️ Slippery road!',bossT:'👹 Boss ahead!',bridgeT:'🌉 Bridge!',pwaHint:'📲 To keep as an app: Safari share button → "Add to Home Screen"',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
- skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup','Baby Taxi (CNG)','Police Car',"Rayan's Taxi",'Bus','Truck','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Weather: ',wxN:i=>['Auto','Sunny','Sunset','Night','Rain','Storm','Fog','Snow','Day-night cycle'][i],musOn:'🎵 Music: ON',musOff:'🎵 Music: OFF',easyOn:'🧒 Easy mode: ON',easyOff:'🧒 Easy mode: OFF',dayB:'📅 Daily challenge',dayDone:'📅 Daily challenge ✅',dayBonus:'📅 Challenge won! +200 🪙 +300 ⭐',diagB:'🔧 Is everything OK?',diagT:'🔧 Check',colT:'🎨 Color',plateT:'Number plate',needS:n=>'🔒 Needs '+n+' ⭐',finT:'Thank you Rayan ❤️',mapOpenB:'🗺️ Open map & pick route',mapPick:'✔ Take this route',mapPlay:'▶ Play now',mapKm:n=>n.toFixed(1)+' km',mapTip:'Drag to move, pinch to zoom, tap a number to pick a stage',stgPick:'📍 Pick stage',pickH:'📍 Pick a stage',ptsT:n=>'⭐ Points: '+n,need:n=>'🔒 Needs '+n+' points',closeT:'✖ Close',rankLine:(r,n)=>'🏁 You finished '+r+' of '+n,lifeT:'❤️ +1 life!',gT:'🚗 Choose your vehicle',gOk:'✔ Race with this one',gHint:'Drag to spin ↔',startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
+ pauseT:'⏸ Paused',pnote:'Online races do not stop!',resume:'▶ Resume',restart:'🔁 Restart',leave:'🏠 Exit to menu',stageDone:n=>'🏆 Stage '+n+' complete!',allDone:'🎉 All 40 stages done! You are the champion!',nextLv:n=>'▶ Next level ('+n+')',replay:'🔁 Play this stage again',retry:'🔁 Try again',startOver:'▶ Start over',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Out of fuel',rtaxi:"RAYAN'S TAXI",rhome:"RAYAN'S HOME",villa:"RAYAN'S VILLA",mapOn:'🗺️ Map mode: ON (slow, short)',realOn:'🏙️ Real Rome streets: ON',realOff:'🏙️ Real Rome streets: OFF',realL:'⏳ Loading map...',realF:'⚠️ Map not loaded (tap again)',realT:m=>'🏙️ Real Rome streets '+(m/1000).toFixed(1)+' km',mapOff:'🗺️ Map mode: OFF',leftT:'left',mapT:m=>'🗺️ Route '+(m/1000).toFixed(1)+' km',ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse + ⌨️ Keyboard',dedic:'',dl:'⬇️ Download the game',dldone:'Download started ✅ find it in Files / Downloads',ctrl3:'📱 Tilt phone',share:'📲 Send link to friend',shareTxt:'Race me in Street Runner! 🏁',copied:'Link copied ✅ send it to your friend',shopb:'🛒 Shop',shopH:'🛒 Car shop',up0:'🔧 Engine (more speed)',up1:'⛽ Big tank (less fuel use)',up2:'🛞 Good tires (easier steering)',up3:'🛡️ Strong body (longer safety)',maxL:'MAX',closeB:'Close',gotC:c=>'+'+c+' 🪙 coins earned',lbT:'🏆 Best times on this stage',slipT:'🌧️ Slippery road!',bossT:'👹 Boss ahead!',bridgeT:'🌉 Bridge!',pwaHint:'📲 To keep as an app: Safari share button → "Add to Home Screen"',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
+ skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup','Baby Taxi (CNG)','Police Car',"Rayan's Taxi",'Bus','Truck','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Weather: ',wxN:i=>['Auto','Sunny','Sunset','Night','Rain','Storm','Fog','Snow','Day-night cycle'][i],musOn:'🎵 Music: ON',musOff:'🎵 Music: OFF',easyOn:'🧒 Easy mode: ON',easyOff:'🧒 Easy mode: OFF',dayB:'📅 Daily challenge',dayDone:'📅 Daily challenge ✅',dayBonus:'📅 Challenge won! +200 🪙 +300 ⭐',diagB:'🔧 Is everything OK?',diagT:'🔧 Check',colT:'🎨 Color',plateT:'Number plate',needS:n=>'🔒 Needs '+n+' ⭐',finT:'Thank you Rayan ❤️',profB:'💾 Save / load profile',profH:'💾 Your profile code',profNote:'Copy this code and keep it. On a new phone or computer, paste it here and tap Load to get everything back (points, coins, cars, records).',profCopy:'📋 Copy',profLoad:'📥 Load this code',profOk:'✅ Loaded!',profBad:'❌ Code is not valid',zIn:'🔍 Zoom in',zOut:'🔎 Zoom out',mapOpenB:'🗺️ Open map & pick route',mapPick:'✔ Take this route',mapPlay:'▶ Play now',mapKm:n=>n.toFixed(1)+' km',mapTip:'Drag to move, pinch to zoom, tap a number to pick a stage',stgPick:'📍 Pick stage',pickH:'📍 Pick a stage',ptsT:n=>'⭐ Points: '+n,need:n=>'🔒 Needs '+n+' points',closeT:'✖ Close',rankLine:(r,n)=>'🏁 You finished '+r+' of '+n,lifeT:'❤️ +1 life!',gT:'🚗 Choose your vehicle',gOk:'✔ Race with this one',gHint:'Drag to spin ↔',startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
  bestLine:s=>'Best on this stage: '+s+' s',resTitle:n=>'Race '+n+' / 5',finT:s=>'finished '+s+' s',distM:m=>m+' m',outT:m=>'out, '+m+' m',hitsN:h=>h+' crashes',
  newBest:'🎉 New best time!',series:'Series',champ:n=>n+' wins the series!',draw:'Series draw!',winner:n=>'Winner: '+n+' 🏆',doneBest:s=>'Finished! Time '+s+' s 🏆 New best!',
  outMsg:"You're out. Watch the others...",nitroT:'NITRO!',
@@ -213,8 +214,8 @@ it:{sub:'40 livelli, 3 vite e un serbatoio. Arriva al traguardo prima del tuo am
  lost:"L'amico si è disconnesso. Aggiorna la pagina.",fwin:'Il tuo amico è arrivato prima 😅',win:'Hai vinto! 🏆',fout:"Hai vinto! 🎉 L'amico è fuori.",
  over:m=>'Game over 💥 Hai percorso '+m+' m.',dry:m=>'Carburante finito ⛽ Hai percorso '+m+' m.',done:s=>'Traguardo! Tempo: '+s+' s 🏆',
  rayan:"RAYAN RISTORANTE",rgym:"RAYAN PALESTRA",rgarage:"RAYAN OFFICINA",rcafe:"RAYAN CAFFÈ",rbarber:"RAYAN BARBIERE",rmarket:"RAYAN MERCATO",rpizza:"RAYAN PIZZERIA",rcorp:"RAYAN CORPORATION",rintl:"RAYAN INTERNATIONAL",rair:"RAYAN AEROPORTO",rbank:"RAYAN BANCA",rhotel:"RAYAN HOTEL",rschool:"RAYAN SCUOLA",rpharm:"RAYAN FARMACIA",rbakery:"RAYAN PANETTERIA",rmobile:"RAYAN NEGOZIO MOBILE",rcinema:"RAYAN CINEMA",rhosp:"RAYAN OSPEDALE",tea:'TÈ',finish:'ARRIVO',
- pauseT:'⏸ Pausa',pnote:'Le gare online non si fermano!',resume:'▶ Riprendi',restart:'🔁 Ricomincia',leave:'🏠 Esci al menu',stageDone:n=>'🏆 Livello '+n+' completato!',allDone:'🎉 Tutti i 40 livelli completati! Sei il campione!',nextLv:n=>'▶ Livello successivo ('+n+')',replay:'🔁 Rigioca questo livello',retry:'🔁 Riprova',startOver:'▶ Ricomincia da capo',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Carburante finito',rtaxi:'TAXI DI RAYAN',rhome:'CASA DI RAYAN',villa:'VILLA DI RAYAN',mapOn:'🗺️ Modalità mappa: ON (lenta, breve)',realOn:'🏙️ Strade vere di Roma: ON',realOff:'🏙️ Strade vere di Roma: OFF',realL:'⏳ Carico la mappa...',realF:'⚠️ Mappa non caricata (riprova)',realT:m=>'🏙️ Strade vere di Roma '+(m/1000).toFixed(1).replace('.',',')+' km',mapOff:'🗺️ Modalità mappa: OFF',leftT:'restano',mapT:m=>'🗺️ Percorso '+(m/1000).toFixed(1).replace('.',',')+' km',ctrl0:'🎮 Comandi: pulsanti',ctrl1:'👆 Comandi: trascina',ctrl2:'🖱️ Mouse / tastiera',ctrl3:'📱 Inclina il telefono',dedic:'',dl:'⬇️ Scarica il gioco',dldone:'Download avviato ✅ lo trovi in File / Download',share:'📲 Invia il link a un amico',shareTxt:'Sfidami a Street Runner! 🏁',copied:'Link copiato ✅ mandalo al tuo amico',shopb:'🛒 Negozio',shopH:'🛒 Negozio auto',up0:'🔧 Motore (più velocità)',up1:'⛽ Serbatoio grande (consuma meno)',up2:'🛞 Pneumatici migliori (sterzo più facile)',up3:'🛡️ Carrozzeria rinforzata (protezione più lunga)',maxL:'MAX',closeB:'Chiudi',gotC:c=>'+'+c+' 🪙 monete guadagnate',lbT:'🏆 Migliori tempi di questo livello',slipT:'🌧️ Strada scivolosa!',bossT:'👹 Arriva il boss!',bridgeT:'🌉 Ponte!',pwaHint:'📲 Per tenerlo come app: pulsante Condividi di Safari → "Aggiungi alla schermata Home"',kbhint:'💻 Computer: tastiera ← → per sterzare, ↑ o Spazio per accelerare, ↓ freno, H clacson · Mouse: muovilo per sterzare, clic sinistro acceleratore, clic destro freno, clic centrale clacson',gfx1:'✨ Grafica: alta',gfx0:'⚡ Grafica: bassa',snd1:'🔊 Audio',snd0:'🔇 Audio disattivato',pname:'Il tuo nome',
- skin:i=>['Racer blu','Racer rosso','Taxi di Dacca','Pick-up verde','Baby taxi (CNG)','Auto della polizia','Taxi di Rayan','Autobus','Camion','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Meteo: ',wxN:i=>['Auto','Sole','Tramonto','Notte','Pioggia','Temporale','Nebbia','Neve','Ciclo giorno-notte'][i],musOn:'🎵 Musica: ON',musOff:'🎵 Musica: OFF',easyOn:'🧒 Modalità facile: ON',easyOff:'🧒 Modalità facile: OFF',dayB:'📅 Sfida del giorno',dayDone:'📅 Sfida del giorno ✅',dayBonus:'📅 Sfida vinta! +200 🪙 +300 ⭐',diagB:'🔧 Tutto a posto?',diagT:'🔧 Controllo',colT:'🎨 Colore',plateT:'Targa',needS:n=>'🔒 Servono '+n+' ⭐',finT:'Grazie Rayan ❤️',mapOpenB:'🗺️ Apri mappa e scegli il percorso',mapPick:'✔ Prendi questo percorso',mapPlay:'▶ Gioca ora',mapKm:n=>n.toFixed(1).replace('.',',')+' km',mapTip:'Trascina per spostare, pizzica per zoom, tocca un numero per scegliere il livello',stgPick:'📍 Scegli livello',pickH:'📍 Scegli un livello',ptsT:n=>'⭐ Punti: '+n,need:n=>'🔒 Servono '+n+' punti',closeT:'✖ Chiudi',rankLine:(r,n)=>'🏁 Sei arrivato '+r+'° su '+n,lifeT:'❤️ +1 vita!',gT:'🚗 Scegli il tuo veicolo',gOk:'✔ Corro con questo',gHint:'Trascina per ruotare ↔',startRace:'Via ▶',lobbyH:n=>n+(n===1?' giocatore':' giocatori')+' nella stanza. Si parte!',lobbyG:"Sei dentro! L'host avvierà la gara...",
+ pauseT:'⏸ Pausa',pnote:'Le gare online non si fermano!',resume:'▶ Riprendi',restart:'🔁 Ricomincia',leave:'🏠 Esci al menu',stageDone:n=>'🏆 Livello '+n+' completato!',allDone:'🎉 Tutti i 40 livelli completati! Sei il campione!',nextLv:n=>'▶ Livello successivo ('+n+')',replay:'🔁 Rigioca questo livello',retry:'🔁 Riprova',startOver:'▶ Ricomincia da capo',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Carburante finito',rtaxi:'TAXI DI RAYAN',rhome:'CASA DI RAYAN',villa:'VILLA DI RAYAN',mapOn:'🗺️ Modalità mappa: ON (lenta, breve)',realOn:'🏙️ Strade vere di Roma: ON',realOff:'🏙️ Strade vere di Roma: OFF',realL:'⏳ Carico la mappa...',realF:'⚠️ Mappa non caricata (riprova)',realT:m=>'🏙️ Strade vere di Roma '+(m/1000).toFixed(1).replace('.',',')+' km',mapOff:'🗺️ Modalità mappa: OFF',leftT:'restano',mapT:m=>'🗺️ Percorso '+(m/1000).toFixed(1).replace('.',',')+' km',ctrl0:'🎮 Comandi: pulsanti',ctrl1:'👆 Comandi: trascina',ctrl2:'🖱️ Mouse + ⌨️ Tastiera',ctrl3:'📱 Inclina il telefono',dedic:'',dl:'⬇️ Scarica il gioco',dldone:'Download avviato ✅ lo trovi in File / Download',share:'📲 Invia il link a un amico',shareTxt:'Sfidami a Street Runner! 🏁',copied:'Link copiato ✅ mandalo al tuo amico',shopb:'🛒 Negozio',shopH:'🛒 Negozio auto',up0:'🔧 Motore (più velocità)',up1:'⛽ Serbatoio grande (consuma meno)',up2:'🛞 Pneumatici migliori (sterzo più facile)',up3:'🛡️ Carrozzeria rinforzata (protezione più lunga)',maxL:'MAX',closeB:'Chiudi',gotC:c=>'+'+c+' 🪙 monete guadagnate',lbT:'🏆 Migliori tempi di questo livello',slipT:'🌧️ Strada scivolosa!',bossT:'👹 Arriva il boss!',bridgeT:'🌉 Ponte!',pwaHint:'📲 Per tenerlo come app: pulsante Condividi di Safari → "Aggiungi alla schermata Home"',kbhint:'💻 Computer: tastiera ← → per sterzare, ↑ o Spazio per accelerare, ↓ freno, H clacson · Mouse: muovilo per sterzare, clic sinistro acceleratore, clic destro freno, clic centrale clacson',gfx1:'✨ Grafica: alta',gfx0:'⚡ Grafica: bassa',snd1:'🔊 Audio',snd0:'🔇 Audio disattivato',pname:'Il tuo nome',
+ skin:i=>['Racer blu','Racer rosso','Taxi di Dacca','Pick-up verde','Baby taxi (CNG)','Auto della polizia','Taxi di Rayan','Autobus','Camion','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Meteo: ',wxN:i=>['Auto','Sole','Tramonto','Notte','Pioggia','Temporale','Nebbia','Neve','Ciclo giorno-notte'][i],musOn:'🎵 Musica: ON',musOff:'🎵 Musica: OFF',easyOn:'🧒 Modalità facile: ON',easyOff:'🧒 Modalità facile: OFF',dayB:'📅 Sfida del giorno',dayDone:'📅 Sfida del giorno ✅',dayBonus:'📅 Sfida vinta! +200 🪙 +300 ⭐',diagB:'🔧 Tutto a posto?',diagT:'🔧 Controllo',colT:'🎨 Colore',plateT:'Targa',needS:n=>'🔒 Servono '+n+' ⭐',finT:'Grazie Rayan ❤️',profB:'💾 Salva / carica profilo',profH:'💾 Il tuo codice profilo',profNote:'Copia questo codice e conservalo. Su un nuovo telefono o computer incollalo qui e tocca Carica per riavere tutto (punti, monete, auto, record).',profCopy:'📋 Copia',profLoad:'📥 Carica questo codice',profOk:'✅ Caricato!',profBad:'❌ Codice non valido',zIn:'🔍 Zoom +',zOut:'🔎 Zoom −',mapOpenB:'🗺️ Apri mappa e scegli il percorso',mapPick:'✔ Prendi questo percorso',mapPlay:'▶ Gioca ora',mapKm:n=>n.toFixed(1).replace('.',',')+' km',mapTip:'Trascina per spostare, pizzica per zoom, tocca un numero per scegliere il livello',stgPick:'📍 Scegli livello',pickH:'📍 Scegli un livello',ptsT:n=>'⭐ Punti: '+n,need:n=>'🔒 Servono '+n+' punti',closeT:'✖ Chiudi',rankLine:(r,n)=>'🏁 Sei arrivato '+r+'° su '+n,lifeT:'❤️ +1 vita!',gT:'🚗 Scegli il tuo veicolo',gOk:'✔ Corro con questo',gHint:'Trascina per ruotare ↔',startRace:'Via ▶',lobbyH:n=>n+(n===1?' giocatore':' giocatori')+' nella stanza. Si parte!',lobbyG:"Sei dentro! L'host avvierà la gara...",
  bestLine:s=>'Record di questo livello: '+s+' s',resTitle:n=>'Gara '+n+' / 5',finT:s=>'arrivo '+s+' s',distM:m=>m+' m',outT:m=>'fuori, '+m+' m',hitsN:h=>h+(h===1?' urto':' urti'),
  newBest:'🎉 Nuovo record!',series:'Serie',champ:n=>n+' vince la serie!',draw:'Serie in parità!',winner:n=>'Vincitore: '+n+' 🏆',doneBest:s=>'Traguardo! Tempo: '+s+' s 🏆 Nuovo record!',
  outMsg:'Sei fuori. Guarda gli altri...',nitroT:'NITRO!',
@@ -243,7 +244,7 @@ skin=(+ls('rdskin')||0)%SKINS.length;ctrlMode=['drag','mouse'].includes(ls('rdct
 $('pname').value=ls('rdname')||'';
 const myName=()=>($('pname').value.trim()||tr('you')).slice(0,10);
 const fmtT=s=>num((+s).toFixed(1));
-const sk=s=>s+(mapMode?(real&&OSM?'r':'m'):'');
+const sk=s=>s+(mapMode?(real&&OSM?'r'+curMapId:'m'):'');
 const bestOf=s=>{const v=ls('rdb'+sk(s));return v?+v:null};
 function lbList(s){try{const o=JSON.parse(ls('rdlb')||'{}');s=sk(s);return Object.keys(o).filter(k=>k.startsWith(s+'|')).map(k=>[k.slice(k.indexOf('|')+1),o[k]]).sort((a,b)=>a[1]-b[1]).slice(0,5)}catch(e){return[]}}
 function lbSave(s,n,tm){try{const o=JSON.parse(ls('rdlb')||'{}'),k=sk(s)+'|'+n;if(!(k in o)||tm<o[k]){o[k]=tm;ls('rdlb',JSON.stringify(o))}}catch(e){}}
@@ -267,7 +268,7 @@ function showBest(){const b=bestOf(stage);$('best').textContent=b?tr('bestLine',
   const L=lbList(stage),md=['🥇','🥈','🥉','4.','5.'];$('lb').textContent=L.length?tr('lbT')+'\n'+L.map((q,i)=>md[i]+' '+q[0]+' — '+fmtT(q[1])+'s').join('\n'):''}
 function applyOpts(){
   $('ctrlb').textContent=tr(ctrlMode==='drag'?'ctrl1':ctrlMode==='mouse'?'ctrl2':ctrlMode==='tilt'?'ctrl3':'ctrl0');$('gfxb').textContent=tr(gfx?'gfx1':'gfx0');
-  $('sndb').textContent=tr(muted?'snd0':'snd1');$('wxb').textContent=tr('wxL')+tr('wxN',WXL.indexOf(wx));$('musb').textContent=tr(musicOn?'musOn':'musOff');$('easyb').textContent=tr(easy?'easyOn':'easyOff');$('dayb').textContent=tr(ls('rdday')===String(dayKey())?'dayDone':'dayB');$('mapb').textContent=tr(mapMode?'mapOn':'mapOff');$('realb').textContent=tr(real?(osmState==='loading'?'realL':osmState==='fail'?'realF':'realOn'):'realOff');updCoins();$('carb').textContent='🚗 '+tr('skin',skin);
+  $('sndb').textContent=tr(muted?'snd0':'snd1');$('zib').textContent=tr('zIn')+' ('+Math.round(zm*100)+'%)';$('zob').textContent=tr('zOut');$('wxb').textContent=tr('wxL')+tr('wxN',WXL.indexOf(wx));$('musb').textContent=tr(musicOn?'musOn':'musOff');$('easyb').textContent=tr(easy?'easyOn':'easyOff');$('dayb').textContent=tr(ls('rdday')===String(dayKey())?'dayDone':'dayB');$('mapb').textContent=tr(mapMode?'mapOn':'mapOff');$('realb').textContent=tr(real?(osmState==='loading'?'realL':osmState==='fail'?'realF':'realOn'):'realOff');updCoins();$('carb').textContent='🚗 '+tr('skin',skin);
   $('lr').classList.toggle('hide',ctrlMode!=='btn');$('pname').placeholder=tr('pname');showBest();
 }
 $('ctrlb').onclick=async()=>{ctrlMode=ctrlMode==='btn'?'drag':ctrlMode==='drag'?'mouse':ctrlMode==='mouse'?'tilt':'btn';ls('rdctl',ctrlMode==='tilt'?'btn':ctrlMode);
@@ -282,6 +283,16 @@ function renderPick(){
     const bt=bestOf(n);b.innerHTML=ok?'<b>'+num(n)+'</b>'+(bt?'<br><span style="font-size:11px">✓ '+fmtT(bt)+'</span>':''):'🔒<br><span style="font-size:11px">'+num(UNL(n))+'</span>';b.title=ok?'':tr('need',UNL(n));
     b.onclick=()=>{if(!ok){$('ptsl').textContent=tr('need',UNL(n));return}setStage(n);$('stgpick').classList.add('hide')};G.appendChild(b)}
 }
+const PK=['rdl','rdskin','rdctl','rdgfx','rdm','rdname','rdcoin','rdup','rdlb','rdpts','rdcol','rdplate','rdday','rdwx','rdeasy','rdmus','rdzm','rdmap','rdreal','rdmapid','rdmapseen'];
+function profExport(){const o={};for(const k of PK){const v=ls(k);if(v!==null&&v!==undefined)o[k]=v}try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^rdb/.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return 'SR1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function profImport(c){try{c=c.trim();if(c.slice(0,4)!=='SR1.')return false;const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));for(const k in o)if(/^rd[a-z0-9]+$/.test(k))localStorage.setItem(k,String(o[k]));return true}catch(e){return false}}
+$('profb').onclick=()=>{$('pcode').value=profExport();$('pmsg').textContent='';$('prof').classList.remove('hide')};
+$('px').onclick=()=>$('prof').classList.add('hide');
+$('pcopy').onclick=async()=>{const t=$('pcode');t.select();try{await navigator.clipboard.writeText(t.value);$('pmsg').textContent='✅'}catch(e){try{document.execCommand('copy');$('pmsg').textContent='✅'}catch(e2){}}};
+$('pload').onclick=()=>{if(profImport($('pcode').value)){$('pmsg').textContent=tr('profOk');setTimeout(()=>location.reload(),700)}else $('pmsg').textContent=tr('profBad')};
+$('zib').onclick=()=>setZoom(zm+.1);$('zob').onclick=()=>setZoom(zm-.1);
+addEventListener('keydown',e=>{if(typeof gOn!=='undefined'&&gOn)return;if(typeof mapIsOpen!=='undefined'&&mapIsOpen)return;if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')setZoom(zm+.1);else if(e.key==='-'||e.key==='_')setZoom(zm-.1);else if(e.key==='0')setZoom(1)});
+cv.addEventListener('wheel',e=>{if(!running||(typeof mapIsOpen!=='undefined'&&mapIsOpen))return;e.preventDefault();setZoom(zm-Math.sign(e.deltaY)*.05)},{passive:false});
 $('wxb').onclick=()=>{wx=WXL[(WXL.indexOf(wx)+1)%WXL.length];ls('rdwx',wx);theme();applyOpts()};
 $('musb').onclick=()=>{musicOn=!musicOn;ls('rdmus',musicOn?'1':'0');AC();musCtl();applyOpts()};
 $('easyb').onclick=()=>{easy=!easy;ls('rdeasy',easy?'1':'0');applyOpts()};
@@ -564,7 +575,8 @@ const RWof=s=>1300-(Math.min(s,13)-1)*45,HWof=s=>RWof(s)/2,lanesOf=s=>RWof(s)>=1
 const VT={car:{w:330,l:800},riks:{w:230,l:600},auto:{w:290,l:650},bus:{w:380,l:1500},truck:{w:370,l:1300},police:{w:330,l:800},rtaxi:{w:330,l:800},cow:{w:450,l:600,cw:400},goat:{w:260,l:350,cw:220},person:{w:300,l:250,cw:130}};
 const CC=['#d81b8c','#43a047','#fb8c00','#8e24aa','#00acc1','#fdd835','#e0e0e0','#ef5350','#3949ab'];
 let mapMode=false;try{mapMode=localStorage.getItem('rdmap')!=='0'}catch(e){}
-let mapPts=[],VN=1;
+let mapPts=[],VN=1,zm=Math.min(1.4,Math.max(.7,+ls('rdzm')||1));
+function setZoom(v){zm=Math.min(1.4,Math.max(.7,Math.round(v*100)/100));ls('rdzm',String(zm));applyOpts()}
 let wx=ls('rdwx')||'auto',wxk='',dayT0=0,easy=ls('rdeasy')==='1',daily=0,musicOn=ls('rdmus')!=='0',musT=null,musI=0,sqT=0,botT=0,myColor=ls('rdcol')||'',myPlate=ls('rdplate')||'RAYAN';
 const WXL=['auto','sun','sunset','night','rain','storm','fog','snow','cycle'];
 function wxSet(P){
@@ -595,7 +607,7 @@ function theme(){
 }
 function build(seed){
   theme();
-  const ez=easy&&!online,r=rng(seed),n=lanesOf(stage);segs=[];FINSEG=mapMode?700+stage*25:1200+Math.min(stage,16)*150;VN=mapMode?.17:1;
+  const ez=easy&&!online,r=rng(seed),n=lanesOf(stage);segs=[];FINSEG=mapMode?700+stage*25:1200+Math.min(stage,16)*150;VN=mapMode?.21:1;
   const lastY=()=>segs.length?segs[segs.length-1].y2:0;
   const add=(c,y)=>{segs.push({i:segs.length,y1:lastY(),y2:y,curve:c,k:(segs.length/3|0)&1,p1:{},p2:{}})};
   const road=(en,ho,le,c,hill)=>{const sy=lastY(),ey=sy+hill*SEG,tot=en+ho+le;let q;
@@ -932,8 +944,7 @@ function draw(){
   g.setTransform(cv.width/CW,0,0,cv.height/CH,0,0);
   g.save();if(shake>0)g.translate((Math.random()-.5)*10,(Math.random()-.5)*10);
   const P=running?me.pos:camD,px=running?me.x:0;
-  if(VIEW2D)render2(P,px);else render(P,px);
-  if(running){if(VIEW2D)player2();else player()}
+  if(VIEW2D){g.fillStyle=pal.g[0];g.fillRect(0,0,CW,CH);g.save();if(zm!==1){g.translate(200,560);g.scale(zm,zm);g.translate(-200,-560)}render2(P,px);if(running)player2();g.restore()}else{render(P,px);if(running)player()}
   if(pal.night){g.fillStyle='rgba(0,0,40,.32)';g.fillRect(0,0,CW,CH)}
   else if(VIEW2D&&stage>=7){g.fillStyle='rgba(255,110,0,.10)';g.fillRect(0,0,CW,CH)}
   if(VIEW2D&&running){const cxy=carXY();
@@ -958,7 +969,7 @@ function player(){
   spr(200,by,pw,CH,me.safe>0&&(me.safe*10|0)%2?.35:1,()=>{g.rotate(me.tilt*.06);Vskin(me.skin,{brake:keys.S&&!me.out})});
 }
 function drawMini(){
-  const X=58,Y=114,W=118,H=118;g.save();g.beginPath();if(g.roundRect)g.roundRect(X,Y,W,H,12);else g.rect(X,Y,W,H);g.clip();
+  const X=6,Y=6,W=108,H=108;g.save();g.beginPath();if(g.roundRect)g.roundRect(X,Y,W,H,12);else g.rect(X,Y,W,H);g.clip();
   g.globalAlpha=.95;g.fillStyle=RR?'#e8eaed':'#f1f3f4';g.fillRect(X,Y,W,H);
   if(RR){g.lineCap='round';g.strokeStyle='#c4cacf';g.lineWidth=4.6;g.beginPath();for(const q of RRbg){g.moveTo(X+12+q[0]*(W-24),Y+12+q[1]*(H-24));g.lineTo(X+12+q[2]*(W-24),Y+12+q[3]*(H-24))}g.stroke();g.strokeStyle='#fff';g.lineWidth=2.6;g.stroke()}
   else{g.fillStyle='#c8e6c9';g.fillRect(X+6,Y+74,38,32);g.fillRect(X+78,Y+10,30,26);
@@ -978,13 +989,13 @@ function drawMini(){
 function hud(){
   if(mapMode)drawMini();
   const km=mapMode?Math.round(me.v*VN*.036):Math.round(me.v/45),ol=Object.values(others).filter(o=>!o.bot);
-  rr(6,6,256,70+22*ol.length,12,'#000a');g.textAlign='left';g.fillStyle='#fff';g.font='bold 18px system-ui';
-  g.fillText(me.name+': '+num(me.pos/100|0)+' '+tr('m')+'  '+'❤️'.repeat(Math.max(0,me.lives)),14,30);
-  let y=52;g.font='bold 16px system-ui';
-  for(const o of ol){g.fillStyle=o.out?'#ff8a80':'#fff';g.fillText((o.name||'P')+': '+num((o.d||0)/100|0)+' '+tr('m')+'  '+(o.out?'💥':'❤️'.repeat(Math.max(0,o.lives||0))),14,y);y+=22}
+  rr(118,6,178,96+22*ol.length,12,'#000a');g.textAlign='left';g.fillStyle='#fff';g.font='bold 15px system-ui';
+  g.fillText(me.name+' · '+num(me.pos/100|0)+' '+tr('m'),126,28,164);g.font='14px system-ui';g.fillText('❤️'.repeat(Math.max(0,me.lives)),126,50);
+  let y=62;g.font='bold 13px system-ui';
+  for(const o of ol){g.fillStyle=o.out?'#ff8a80':'#fff';g.fillText((o.name||'P')+': '+num((o.d||0)/100|0)+' '+tr('m')+'  '+(o.out?'💥':'❤️'.repeat(Math.max(0,o.lives||0))),126,y+10,164);y+=22}
   const low=me.fuel<25&&(t*4|0)%2;
-  g.font='bold 12px system-ui';g.fillStyle=low?'#ff5252':'#fff';g.fillText('⛽ '+tr('fuel'),14,y+11);
-  rr(78,y,176,14,7,'#fff3');rr(78,y,Math.max(0,1.76*me.fuel),14,7,me.fuel<25?'#ff5252':me.fuel<50?'#ffb300':'#69f0ae');
+  g.font='bold 12px system-ui';g.fillStyle=low?'#ff5252':'#fff';g.fillText('⛽ '+tr('fuel'),126,y+11);
+  rr(180,y,108,14,7,'#fff3');rr(180,y,Math.max(0,1.08*me.fuel),14,7,me.fuel<25?'#ff5252':me.fuel<50?'#ffb300':'#69f0ae');
   rr(300,6,94,56,14,'#000b');g.textAlign='center';g.fillStyle=km>200?'#ff5252':'#69f0ae';g.font='bold 28px system-ui';g.fillText(num(km),347,37);
   g.fillStyle='#fff';g.font='11px system-ui';g.fillText('km/h',347,53);
   {const nn=Object.keys(others).length+1;if(nn>1){const rk=myRank();rr(300,92,94,26,13,'#000b');g.fillStyle=rk===1?'#ffd54f':'#fff';g.font='bold 15px system-ui';g.fillText((rk===1?'🥇':'🏁')+' '+rk+' / '+nn,347,110)}}
@@ -1002,6 +1013,7 @@ function hud(){
 }
 function boom(x,y,n,colors){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*420,vy:(Math.random()-.7)*420,life:.5+Math.random(),c:colors[i%colors.length]})}
 
+let ZE=0;
 /* ---------- 2D top-down view ---------- */
 const VIEW2D=!!window.VIEW2D,KX=.18,SC=.11,PYS=560,CKC=.45;
 let xF=[0],xB=[0],f0=0,lit=[],mcx=null;
@@ -1078,7 +1090,8 @@ function sceneTD(o,y,xc,HWp){
 function render2(P,px){
   const pz=P+PLZ;tdTables(pz);lit=[];
   const HWu=HWof(stage),HWp=HWu*KX,LN=lanesOf(stage);
-  for(let y=-8;y<732;y+=8){
+  ZE=zm<1?Math.ceil(580*(1/zm-1)/8)*8+8:0;
+  for(let y=-8-ZE;y<732;y+=8){
     const zr=(PYS-y-4)/SC,z=pz+zr,i=Math.max(0,Math.min(segs.length-1,(z/SEG)|0)),sg=segs[i],k=sg.k,xc=xcAt(zr),br=sg.bridge;
     g.fillStyle=br?(k?'#2a7fa8':'#2e86b3'):pal.g[k];g.fillRect(0,y,400,9);
     if(gfx&&!br){const h=(i*7919+((y/8)|0)*104729)%97;if(h<6){g.fillStyle=h<3?'#ffffff18':'#00000018';g.fillRect((h*37+i*13)%400,y+2,3,4)}}
@@ -1093,22 +1106,22 @@ function render2(P,px){
     }
     if(br){g.fillStyle='#eceff1';g.fillRect(xc-HWp-12,y,3,9);g.fillRect(xc+HWp+9,y,3,9);if(((z/200)|0)%2===0){g.fillStyle='#b0bec5';g.fillRect(xc-HWp-14,y,7,9);g.fillRect(xc+HWp+7,y,7,9)}}
   }
-  const iA=Math.max(0,(((pz-(732-PYS)/SC)/SEG)|0)-2),iB=Math.min(segs.length-1,(((pz+(PYS+150)/SC)/SEG)|0)+2),flys=[];
+  const iA=Math.max(0,(((pz-(732-PYS)/SC)/SEG)|0)-2),iB=Math.min(segs.length-1,(((pz+(PYS+150+ZE)/SC)/SEG)|0)+2),flys=[];
   for(let i=iB;i>=iA;i--){const l=scnAt[i];if(!l)continue;
-    for(const o of l){const zr=i*SEG+SEG/2-pz,y=PYS-zr*SC;if(y<-160||y>900)continue;
+    for(const o of l){const zr=i*SEG+SEG/2-pz,y=PYS-zr*SC;if(y<-160-ZE||y>900)continue;
       if(o.ty==='fly'){flys.push([zr,y]);continue}if(o.ty==='rail')continue;sceneTD(o,y,xcAt(zr),HWp)}}
   {const zrF=FINSEG*SEG-pz,yF=PYS-zrF*SC;if(yF>-40&&yF<780){const xF=xcAt(zrF);rr(xF-HWp-12,yF-50,6,54,2,'#eceff1');rr(xF+HWp+6,yF-50,6,54,2,'#eceff1');rr(xF-HWp-8,yF-48,2*HWp+16,26,7,'#b71c1ce6');g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(xF-HWp-6,yF-46,2*HWp+12,22);g.fillStyle='#fff';g.font='bold 13px system-ui';g.textAlign='center';g.fillText(tr('finT'),xF,yF-30,2*HWp+4)}}
   if(running){
-    for(const p of pick){if(p.got)continue;const zr=p.z-pz,y=PYS-zr*SC;if(y<-40||y>780)continue;pickTD(p,xcAt(zr)+p.u*HWp,y)}
+    for(const p of pick){if(p.got)continue;const zr=p.z-pz,y=PYS-zr*SC;if(y<-40-ZE||y>780)continue;pickTD(p,xcAt(zr)+p.u*HWp,y)}
     const dark=pal.night||stage>=7;
-    for(const c of traffic){const zr=c.z-pz,y=PYS-zr*SC;if(y<-130||y>860)continue;const x=xcAt(zr)+c.u*HWp;
+    for(const c of traffic){const zr=c.z-pz,y=PYS-zr*SC;if(y<-130-ZE||y>860)continue;const x=xcAt(zr)+c.u*HWp;
       if(c.ty==='cow'||c.ty==='goat'||c.ty==='person'){animTD(c.ty,x,y,c.ph,c.ph/6);continue}
       drawVehTD(c.ty,c.c,x,y,angAt(zr),1,{},c.w,c.l);
       if(dark)lit.push([x,y-c.l*SC/2-10,50]);
       if(c.boss||c.label){const lbT=c.boss?'👹 BOSS':tr('rtaxi');g.save();g.font='bold 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#000b';g.strokeText(lbT,x,y-c.l*SC/2-8);g.fillStyle=c.boss?'#ff5252':'#ffd54f';g.fillText(lbT,x,y-c.l*SC/2-8);g.restore()}
       if(c.ty==='police'&&zr<4200&&zr>-800){const bl=(performance.now()/180|0)%2;lit.push([x+(bl?-14:14),y-10,64,bl?'#ff2d2d':'#2d6bff'])}}
     const rv=Object.values(others);if(ghost&&count<=0&&gh.dd<FINSEG*SEG+1500)rv.push(gh);
-    for(const o of rv){if(o.dd===undefined)continue;const zr=o.dd+PLZ-pz,y=PYS-zr*SC;if(y<-120||y>860)continue;const x=xcAt(zr)+o.ux*HWp;
+    for(const o of rv){if(o.dd===undefined)continue;const zr=o.dd+PLZ-pz,y=PYS-zr*SC;if(y<-120-ZE||y>860)continue;const x=xcAt(zr)+o.ux*HWp;
       skinTD(o.skin|0,x,y,angAt(zr),o.ghost?.5:.9,{plate:o.pl},o.col);
       if(o.ghost)lit.push([x,y,62,'#7fe9ff']);
       g.save();g.font='bold 13px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#000b';const nm=o.name||'';g.strokeText(nm,x,y-52);g.fillStyle='#fff';g.fillText(nm,x,y-52);
@@ -1266,7 +1279,7 @@ function vehicle(ty,col,o){
 }
 
 /* ---------- Rome real-map (OpenStreetMap, runs on each phone) ---------- */
-let real=true;try{real=localStorage.getItem('rdreal')!=='0'}catch(e){}
+let curMapId=(()=>{try{return localStorage.getItem('rdmapid')||'rc'}catch(e){return 'rc'}})(),real=true;try{real=localStorage.getItem('rdreal')!=='0'}catch(e){}
 let OSM=null,osmState='idle',RR=null,RRin=null,segNames=[],RRbg=[],mapIsOpen=false,mapDirty=0;
 const OC=[41.870,12.462],OR=5000,MX=111320*Math.cos(OC[0]*Math.PI/180),MY=110574;
 function osmBuild(ways){const idx=new Map(),nodes=[];
@@ -1302,7 +1315,7 @@ function pickRoute(seed,st){st=st||stage;
     for(let i=1;i<P.length;i++){const ax=P[i-1][0]-o[0],ay=P[i-1][1]-o[1],bx=P[i][0]-o[0],by=P[i][1]-o[1],sl=Math.hypot(bx-ax,by-ay);
       let d=nx;while(d<=sl){const t=d/sl;out.push([+(ax+(bx-ax)*t).toFixed(1),+(ay+(by-ay)*t).toFixed(1)]);let ni=names.indexOf(NM[i]||'');if(ni<0){names.push(NM[i]||'');ni=names.length-1}nm.push(ni);d+=10}
       nx=d-sl}
-    if(out.length>=100)return{p:out,nm,names,o:[Math.round(o[0]),Math.round(o[1])]}}
+    if(out.length>=100)return{p:out,nm,names,o:[Math.round(o[0]),Math.round(o[1])],m:curMapId}}
   return null}
 function applyRR(rt){
   /* dense 2 m samples */
@@ -1315,7 +1328,7 @@ function applyRR(rt){
   segNames=S.map(s=>rt.names[s[2]]||'');
   let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;for(const q of p){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1])}
   const sc=1/Math.max(mxx-mnx,mxy-mny,1),ox=(1-(mxx-mnx)*sc)/2,oy=(1-(mxy-mny)*sc)/2;mapPts=p.map(q=>[ox+(q[0]-mnx)*sc,oy+(q[1]-mny)*sc]);
-  RRbg=[];if(OSM&&rt.o){const pad=260,x0=rt.o[0]+mnx-pad,x1=rt.o[0]+mxx+pad,y0=rt.o[1]+mny-pad,y1=rt.o[1]+mxy+pad,N=OSM.nodes;
+  RRbg=[];const GG=(!rt.m||rt.m===curMapId)?OSM:(rt.m!=='rome'?getGraph(rt.m):null);if(GG&&rt.o){const pad=260,x0=rt.o[0]+mnx-pad,x1=rt.o[0]+mxx+pad,y0=rt.o[1]+mny-pad,y1=rt.o[1]+mxy+pad,N=GG.nodes;
     for(let i=0;i<N.length&&RRbg.length<3000;i++){const a=N[i];if(a.x<x0||a.x>x1||a.y<y0||a.y>y1)continue;for(const e of a.a){if(e.t<i)continue;const b=N[e.t];RRbg.push([ox+(a.x-rt.o[0]-mnx)*sc,oy+(a.y-rt.o[1]-mny)*sc,ox+(b.x-rt.o[0]-mnx)*sc,oy+(b.y-rt.o[1]-mny)*sc])}}}}
 
 /* ---------- map screen ---------- */
@@ -1325,7 +1338,7 @@ function stageRoute(s){if(stR[s]===undefined)stR[s]=OSM?pickRoute(s*7919+13,s):n
 function mapBuildPath(){if(!OSM)return;const P=new Path2D(),N=OSM.nodes;for(let i=0;i<N.length;i++){const a=N[i];for(const e of a.a){if(e.t>i){const b=N[e.t];P.moveTo(a.x,a.y);P.lineTo(b.x,b.y)}}}mapPath=P}
 function mapFit(s){const rt=stageRoute(s);if(!rt){mv.x=0;mv.y=0;mv.z=.12;return}let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of rt.p){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1])}
   const cv=$('mc');mv.x=rt.o[0]+(a+b)/2;mv.y=rt.o[1]+(c+d)/2;mv.z=Math.min(cv.clientWidth,cv.clientHeight*.7)/Math.max(b-a,d-c,300)*.75}
-function mapInfo(){const s=mv.sel,rt=stageRoute(s),ok=unl(s);let t=tr('stage',s);
+function mapInfo(){const s=mv.sel,rt=stageRoute(s),ok=unl(s);let t='🗺️ '+mapNameNow()+'\n'+tr('stage',s);
   if(rt){const nm=[...new Set(rt.names.filter(x=>x))].slice(0,4);t+=' · '+tr('mapKm',rt.p.length*10/1000)+(nm.length?'\n'+nm.join(' → '):'')}
   if(!ok)t+='\n'+tr('need',UNL(s));$('minfo').textContent=t;$('mpick').disabled=$('mplay').disabled=!ok||!rt}
 function mapDraw(){
@@ -1339,7 +1352,7 @@ function mapDraw(){
   X.setTransform(dpr,0,0,dpr,0,0);
   const S=(x,y)=>[(x-mv.x)*mv.z+W/2,(y-mv.y)*mv.z+H/2];
   X.font='bold 15px system-ui';X.textAlign='center';
-  for(const a of AREAS){const [sx,sy]=S((a[2]-OC[1])*MX,-(a[1]-OC[0])*MY);X.lineWidth=5;X.strokeStyle='#fffd';X.strokeText(a[0],sx,sy);X.fillStyle='#4a4f55';X.fillText(a[0],sx,sy)}
+  for(const a of mapAreas()){const [sx,sy]=S(a[1],a[2]);X.lineWidth=5;X.strokeStyle='#fffd';X.strokeText(a[0],sx,sy);X.fillStyle='#4a4f55';X.fillText(a[0],sx,sy)}
   mpd=[];
   for(let s=1;s<=TOTAL;s++){const r=stageRoute(s);if(!r||s===mv.sel)continue;const [sx,sy]=S(r.o[0],r.o[1]);if(sx<-20||sx>W+20||sy<-20||sy>H+20)continue;mpd.push([s,sx,sy]);
     X.fillStyle=unl(s)?'#1a73e8':'#9aa0a6';X.strokeStyle='#fff';X.lineWidth=2.5;X.beginPath();X.arc(sx,sy,12,0,7);X.fill();X.stroke();X.fillStyle='#fff';X.font='bold 12px system-ui';X.fillText(s,sx,sy+4.2)}
@@ -1348,7 +1361,7 @@ function mapDraw(){
   const bl=500*mv.z;X.strokeStyle='#333';X.lineWidth=3;X.beginPath();X.moveTo(14,H-14);X.lineTo(14+bl,H-14);X.moveTo(14,H-20);X.lineTo(14,H-8);X.moveTo(14+bl,H-20);X.lineTo(14+bl,H-8);X.stroke();X.fillStyle='#333';X.font='bold 12px system-ui';X.textAlign='left';X.fillText('500 m',14,H-24)
 }
 function mapSize(){const cv=$('mc'),dpr=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*dpr);cv.height=Math.round(cv.clientHeight*dpr);mapDirty=1}
-function openMap(){mapIsOpen=true;$('mapscr').classList.remove('hide');mv.sel=stage;mapSize();
+function openMap(){mapIsOpen=true;mapChips();$('mapscr').classList.remove('hide');mv.sel=stage;mapSize();
   if(!OSM&&osmState!=='loading'){osmState='idle';osmLoad()}
   if(OSM){mapFit(mv.sel)}mapInfo();mapDirty=1;requestAnimationFrame(mapLoop)}
 function closeMap(){mapIsOpen=false;$('mapscr').classList.add('hide')}
@@ -1373,6 +1386,48 @@ function mapGo(play){real=true;mapMode=true;try{localStorage.setItem('rdreal','1
  addEventListener('resize',()=>{if(mapIsOpen)mapSize()});
  addEventListener('keydown',e=>{if(!mapIsOpen)return;if(e.key==='Escape')closeMap();else if(e.key==='+'||e.key==='=')$('mzi').click();else if(e.key==='-')$('mzo').click();else if(e.key==='ArrowLeft')mv.x-=60/mv.z,mapDirty=1;else if(e.key==='ArrowRight')mv.x+=60/mv.z,mapDirty=1;else if(e.key==='ArrowUp')mv.y-=60/mv.z,mapDirty=1;else if(e.key==='ArrowDown')mv.y+=60/mv.z,mapDirty=1})}
 
+/* ---------- built-in artificial maps (no download) ---------- */
+const MAPDEFS=[
+ {id:'rc',bn:'রায়ান সিটি',en:'Rayan City',it:'Rayan City',seed:11,sp:150,jit:.3,cv:20,hole:.07,diag:2,suf:['Avenue','Street','Road','Way'],
+  nm:['Equator','Meridian','Atlas','Compass','Globe','Amazon','Nile','Everest','Sahara','Alps','Andes','Pacific','Arctic','Delta','Savanna','Fjord','Tundra','Volcano','Glacier','Lagoon'],
+  ar:[['Atlas Park',-900,-700],['Globe Square',0,0],['Compass Hill',1000,-900],['Harbor',-1200,900],['Equator Mall',1100,1000]]},
+ {id:'dh',bn:'ঢাকা বাজার',en:'Dhaka Bazar',it:'Dhaka Bazar',seed:23,sp:115,jit:.4,cv:26,hole:.12,diag:1,suf:['Road','Avenue','Link Road','Lane'],
+  nm:['Mirpur','Gulshan','Motijheel','Dhanmondi','Banani','Uttara','Farmgate','Shahbag','Mohakhali','Tejgaon','Badda','Rampura','Malibagh','Kakrail','Paltan','Azimpur','Lalbagh','Gulistan','Jatrabari','Demra'],
+  ar:[['Motijheel',-800,300],['Gulshan',1100,-600],['Dhanmondi',-1000,-900],['Uttara',300,-1500],['Shahbag',100,400]]},
+ {id:'cx',bn:'কক্স উপকূল',en:'Coast Road',it:'Strada della Costa',seed:37,sp:170,jit:.25,cv:34,hole:.06,diag:2,suf:['Drive','Road','Lane','Way'],
+  nm:['Marine','Sea Beach','Laboni','Kolatoli','Himchori','Inani','Sugandha','Shamlapur','Teknaf','Dolphin','Palm','Shell','Coral','Sunset','Wave','Dune','Pearl','Lighthouse','Pelican','Tide'],
+  ar:[['Laboni Beach',-1300,0],['Himchori',1200,-800],['Inani',1300,900],['Lighthouse',-300,-1400],['Marine Drive',-700,1200]]},
+ {id:'sy',bn:'সিলেট পাহাড়',en:'Sylhet Hills',it:'Colline di Sylhet',seed:51,sp:160,jit:.45,cv:46,hole:.10,diag:3,suf:['Road','Trail','Lane','Way'],
+  nm:['Jaflong','Ratargul','Lalakhal','Tea Garden','Madhabkunda','Hill','Stream','Orange','Pine','Mist','Valley','Bamboo','Falls','Ridge','Moss','Cloud','Pineapple','Lemon','Emerald','Fern'],
+  ar:[['Jaflong',900,-1100],['Tea Garden',-900,-400],['Mist Ridge',200,900],['Lalakhal',1200,700],['Pine Valley',-1100,1100]]},
+ {id:'rm',bn:'রোম সেন্ত্রো (বানানো)',en:'Roma Centro (artificial)',it:'Roma Centro (inventata)',seed:67,sp:130,jit:.35,cv:28,hole:.1,diag:2,pre:['Via','Viale','Corso'],
+  nm:['Roma','Verdi','Dante','Mazzini','Garibaldi','Appia','Aurelia','Portuense','Trastevere','Monteverde','Colosseo','Fontana','Giardino','Stazione','Mercato','Rinascimento','Liberta','Pace','Sole','Luna'],
+  ar:[['Trastevere',-300,-900],['Monteverde',-1200,300],['Portuense',-900,1200],['San Paolo',700,1300],['Centro',400,-300]]}];
+const mapDef=id=>MAPDEFS.find(d=>d.id===id);
+const mapName=id=>{if(id==='rome')return({bn:'রোম (আসল, ইন্টারনেট)',en:'Rome (real, internet)',it:'Roma (vera, internet)'})[lang];const d=mapDef(id)||MAPDEFS[0];return d[lang]||d.en};
+const mapNameNow=()=>mapName(curMapId);
+const GR={};
+function getGraph(id){if(GR[id])return GR[id];const d=mapDef(id)||MAPDEFS[0],r=rng(d.seed*977+5),R=2700,M=Math.floor(R/d.sp),nodes=[];
+  const mk=(x,y)=>{nodes.push({x,y,a:[]});return nodes.length-1},ed=(i,j,n)=>{const l=Math.hypot(nodes[i].x-nodes[j].x,nodes[i].y-nodes[j].y);nodes[i].a.push({t:j,n,l});nodes[j].a.push({t:i,n,l})};
+  const nameOf=(k,h)=>{const w=d.nm[(k*7+h*3+(d.seed%11))%d.nm.length];return d.pre?d.pre[(k+h)%d.pre.length]+' '+w:w+' '+d.suf[(k+h)%d.suf.length]};
+  const G=[];for(let i=-M;i<=M;i++){const row=[];for(let j=-M;j<=M;j++)row.push(mk(j*d.sp+(r()-.5)*d.sp*d.jit,i*d.sp+(r()-.5)*d.sp*d.jit));G.push(row)}
+  const inHole=(x,y)=>d.ar.some(a=>Math.hypot(a[1]-x,a[2]-y)<170&&a[0]!==d.ar[0][0]&&false);
+  const link=(a,b,name)=>{if(r()<d.hole)return;const A=nodes[a],B=nodes[b],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L,am=d.cv;let prev=a;
+    for(let k=1;k<=2;k++){const t=k/3,off=(r()-.5)*2*am,m=mk(A.x+dx*t+px*off,A.y+dy*t+py*off);ed(prev,m,name);prev=m}ed(prev,b,name)};
+  for(let i=0;i<=2*M;i++)for(let j=0;j<=2*M;j++){
+    if(j<2*M)link(G[i][j],G[i][j+1],nameOf(i,0));
+    if(i<2*M)link(G[i][j],G[i+1][j],nameOf(j,1))}
+  for(let q=0;q<d.diag;q++){const o=(q-(d.diag-1)/2)*Math.max(3,M>>2),nm=d.pre?d.pre[0]+' '+d.nm[(q*5+3)%d.nm.length]+' Diagonale':d.nm[(q*5+3)%d.nm.length]+' Diagonal';
+    for(let k=0;k<2*M;k++){const i=k,j=Math.max(0,Math.min(2*M-1,k+(o|0)));if(i<2*M&&j<2*M)ed(G[i][j],G[i+1][j+1],nm)}}
+  return GR[id]={nodes}}
+function mapAreas(){if(curMapId==='rome')return AREAS.map(a=>[a[0],(a[2]-OC[1])*MX,-(a[1]-OC[0])*MY]);return(mapDef(curMapId)||MAPDEFS[0]).ar}
+function useMap(id){curMapId=id;try{localStorage.setItem('rdmapid',id)}catch(e){}stR={};
+  if(id==='rome'){OSM=null;mapPath=null;osmState='idle';osmLoad()}
+  else{OSM=getGraph(id);osmState='ok';mapBuildPath()}
+  if(!running){build(1+Math.random()*1e9|0);showBest()}
+  if(mapIsOpen){mapFit(mv.sel);mapInfo();mapDirty=1;mapChips()}applyOpts()}
+function mapChips(){const D=$('mchips');if(!D)return;D.textContent='';for(const id of[...MAPDEFS.map(d=>d.id),'rome']){const b=document.createElement('button');b.textContent=mapName(id);b.style.cssText='width:auto;flex:none;padding:7px 11px;font-size:13px;white-space:nowrap;'+(id===curMapId?'outline:3px solid #1a73e8;background:#ffd54f':'');b.onclick=()=>useMap(id);D.appendChild(b)}}
+
 /* ---------- game logic ---------- */
 function start(seed){
   build(seed);parts=[];shake=0;t=0;count=3;sendT=0;running=true;flashT=0;
@@ -1383,7 +1438,7 @@ function start(seed){
   if(!online||isHost)makeBots();lastRank=0;
   dayT0=Math.random();camD=0;skyOff=0;engineOn();
   rec=[[0,Math.round(me.x*100)]];recT=0;ghost=loadGhost(stage);gh.skin=me.skin;gh.dd=0;gh.ux=me.x;myEmo=null;banner.t=0;$('earn').textContent='';
-  if(mapMode)showBanner(RR?tr('realT',FINSEG*2):tr('mapT',FINSEG*2));else if(rain)showBanner(tr('slipT'));
+  if(mapMode)showBanner(RR?'🗺️ '+mapNameNow()+' · '+tr('mapKm',FINSEG*2/1000):tr('mapT',FINSEG*2));else if(rain)showBanner(tr('slipT'));
   $('menu').classList.add('hide');$('ctl').classList.remove('hide');$('emo').classList.toggle('hide',!online);$('pausb').classList.remove('hide');$('endp').classList.add('hide');$('pause').classList.add('hide');paused=false;
   if(!histOn){histOn=true;try{history.pushState({g:1},'')}catch(e){}}
 }
@@ -1417,7 +1472,7 @@ function update(dt){
   t+=dt;if(wxk==='cycle'){const ph=(dayT0+t/140)%1;pal.night=ph>=.5&&ph<.85?1:0}
   if(easy&&!online&&!me.out)me.x=clamp(me.x,-.9,.9);
   shake-=dt;me.safe-=dt;me.nitro=Math.max(0,me.nitro-dt);
-  if(VIEW2D&&ctrlMode==='mouse'&&mcx!=null)steerV=clamp((mcx-(200+me.x*HWof(stage)*KX))/38,-1,1);
+  if(VIEW2D&&ctrlMode==='mouse'&&mcx!=null)steerV=clamp((mcx-(200+me.x*HWof(stage)*KX*zm))/38,-1,1);
   const HW=HWof(stage),lock=me.out||me.done,kB=lock?0:keys.B,kS=lock?0:keys.S,st=lock?0:clamp(keys.R-keys.L+steerV,-1,1);
   const dry=me.fuel<=0,sp=me.v/12000,off=Math.abs(me.x)>1,nit=me.nitro>0;
   const tgt=Math.min(lock||dry?0:kS?1800:nit?14500*(1+.045*UP[0]):kB?11000*(1+.045*UP[0]):6500*(1+.02*UP[0]),off?3800:1e9);
@@ -1426,7 +1481,7 @@ function update(dt){
   const ps=segs[Math.min(segs.length-1,((me.pos+PLZ)/SEG)|0)],dxs=dt*2*Math.max(sp,.18);
   me.slip+=(st-me.slip)*Math.min(1,dt*(rain?2.2+.3*UP[2]:99));const ss=rain?me.slip:st;me.x=clamp(me.x+ss*dxs*(1.05+.07*UP[2])-dxs*sp*ps.curve*(rain?.42:.3),-1.35,1.35);
   me.tilt+=(st-me.tilt)*Math.min(1,dt*8);
-  if(!lock)me.fuel=Math.max(0,me.fuel-(.5+me.v*.00018)*(nit?.4:1)*(1-.07*UP[1])*(mapMode?.45:1)*dt);
+  if(!lock)me.fuel=Math.max(0,me.fuel-(.5+me.v*.00018)*(nit?.4:1)*(1-.07*UP[1])*(mapMode?.5:1)*dt);
   if(dry&&!lock)me.dry+=dt;
   if(keys.H&&!lock)horn();
   const pz=me.pos+PLZ;
@@ -1468,7 +1523,7 @@ function update(dt){
 }
 function fit(){
   const s=Math.min(innerWidth/CW,innerHeight/CH),dpr=gfx?Math.min(3,window.devicePixelRatio||1):1;
-  cv.style.inset='auto';cv.style.margin='0';cv.style.width=CW*s+'px';cv.style.height=CH*s+'px';const L=(innerWidth-CW*s)/2;cv.style.left=L+'px';cv.style.top=(innerHeight-CH*s)/2+'px';for(const i of['ctl','credit']){const e=$(i);if(e){e.style.left=L+'px';e.style.right=L+'px'}}const hb=$('H');if(hb)hb.style.right=(L+12)+'px';const eb=$('emo');if(eb)eb.style.right=(L+8)+'px';const pb=$('pausb');if(pb)pb.style.left=(L+8)+'px';
+  cv.style.inset='auto';cv.style.margin='0';cv.style.width=CW*s+'px';cv.style.height=CH*s+'px';const L=(innerWidth-CW*s)/2;cv.style.left=L+'px';cv.style.top=(innerHeight-CH*s)/2+'px';for(const i of['ctl','credit']){const e=$(i);if(e){e.style.left=L+'px';e.style.right=L+'px'}}const hb=$('H');if(hb)hb.style.right=(L+12)+'px';const eb=$('emo');if(eb)eb.style.right=(L+8)+'px';const pb=$('pausb');if(pb){pb.style.left=(L+8)+'px';pb.style.top=((innerHeight-CH*s)/2+176*s)+'px'}
   cv.width=Math.round(CW*s*dpr);cv.height=Math.round(CH*s*dpr);
 }
 addEventListener('resize',fit);fit();
@@ -1497,7 +1552,7 @@ $('gplate').oninput=e=>{myPlate=e.target.value.toUpperCase().replace(/[^A-Z0-9 ]
 $('gok').onclick=()=>{if(!unlSkin(gsel)){beep(200,.15);return}skin=gsel;ls('rdskin',String(skin));gOn=false;$('garage').classList.add('hide');applyOpts();if(!ls('rdmapseen')){ls('rdmapseen','1');openMap()}};
 {const c=$('gc');let sx=0,sa=0;c.addEventListener('pointerdown',e=>{gDrag=1;sx=e.clientX;sa=gAng;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(gDrag)gAng=sa+(e.clientX-sx)*.02});c.addEventListener('pointerup',()=>{gDrag=null});c.addEventListener('pointercancel',()=>{gDrag=null})}
 addEventListener('keydown',e=>{if(!gOn)return;if(e.key==='ArrowLeft')gSet(-1);else if(e.key==='ArrowRight')gSet(1);else if(e.key==='Enter')$('gok').click()});
-build(777);applyLang();if(real)osmLoad();musCtl();
+build(777);applyLang();useMap(curMapId);musCtl();
 if(location.protocol==='file:'){$('dl').classList.add('hide');$('share').classList.add('hide')}
 {const sp=$('splash'),pick=l=>{lang=l;try{localStorage.setItem('rdl',l)}catch(e){}applyLang();sp.classList.add('hide');openGarage();try{beep(600,.06)}catch(e){}};
  $('spbn').onclick=()=>pick('bn');$('spen').onclick=()=>pick('en');$('spit').onclick=()=>pick('it');$({bn:'spbn',en:'spen',it:'spit'}[lang]).classList.add('on')}
