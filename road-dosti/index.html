@@ -71,6 +71,9 @@ button:not(.tb):not(.tgl):not(.rst):hover{filter:brightness(1.08)}
 #topbar .tb:active{transform:scale(.94)}
 #setp,#themep{animation:ovin .22s ease-out}@keyframes ovin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 div.sl .tgl{width:auto!important;min-width:96px;justify-self:end}.sl>span{text-align:left}
+.qopt{width:min(86vw,340px);margin:5px 0;font-size:17px;background:linear-gradient(135deg,#ffffff30,#ffffff18)!important;color:#fff!important}
+.qopt.ok{background:linear-gradient(135deg,#00c853,#64dd17)!important;color:#052!important}.qopt.no{background:linear-gradient(135deg,#d50000,#ff5252)!important}
+.mrow{width:min(88vw,360px);display:flex;gap:10px;align-items:center;background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:10px 12px;margin:5px 0;color:#fff;text-align:left;font-size:14px}.mrow.done{background:#00c85333;border-color:#69f0ae}.mrow i{font-style:normal;font-size:24px}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="ctl" class="hide"><div id="lr"><button id="L">◀</button><button id="R">▶</button></div><div><button id="S" data-t="brake"></button><button id="B" data-t="gas"></button></div><button id="H">📢</button><button id="N">🔥</button></div>
@@ -92,6 +95,8 @@ div.sl .tgl{width:auto!important;min-width:96px;justify-self:end}.sl>span{text-a
 <div id="opts"><div id="quick"><button id="carb"></button><button id="shopb" data-t="shopb"></button><button id="stgb" data-t="stgPick"></button></div></div>
 <div id="lg" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="lgH"></h2><p data-t="lgNote" style="max-width:320px;font-size:13px"></p><input id="lgn" maxlength="20" autocomplete="off" style="font-size:16px;padding:10px;border-radius:10px;border:0;width:200px"><input id="lgp" type="password" inputmode="numeric" maxlength="12" autocomplete="off" style="font-size:16px;padding:10px;border-radius:10px;border:0;width:200px"><div id="lgm" style="font-weight:800;min-height:22px"></div><button id="lgin" data-t="lgIn"></button><button id="lgsv" data-t="lgSave"></button><button id="lgout" data-t="lgOut"></button><button id="lgx" data-t="closeT"></button></div>
 <div id="prof" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="profH"></h2><p data-t="profNote"></p><textarea id="pcode" rows="6" style="width:min(88vw,340px);font-size:12px;border-radius:10px;border:0;padding:8px"></textarea><div id="pmsg" style="font-weight:800;min-height:22px"></div><button id="pcopy" data-t="profCopy"></button><button id="pload" data-t="profLoad"></button><button id="px" data-t="closeT"></button></div>
+<div id="qz" class="ov hide" style="background:var(--pan,#0b0b1f)"></div>
+<div id="mis" class="ov hide" style="background:var(--pan,#0b0b1f)"></div>
 <div id="diag" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="diagT"></h2><div id="dlines" style="text-align:left;font-size:16px;line-height:1.7;white-space:pre-line"></div><button id="dx" data-t="closeT"></button></div>
 <div id="stgpick" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="pickH"></h2><div id="ptsl" style="font-size:20px;font-weight:800;color:#ffd54f"></div><div id="pgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:56vh;overflow:auto;width:min(92vw,360px);padding:4px"></div><button id="pkx" data-t="closeT"></button></div>
 <div id="best"></div><div id="lb"></div><div id="earn"></div>
@@ -269,6 +274,7 @@ $('len').onclick=()=>{lang='en';try{localStorage.setItem('rdl',lang)}catch(e){}a
 $('lit').onclick=()=>{lang='it';try{localStorage.setItem('rdl',lang)}catch(e){}applyLang()};
 
 /* ---------- settings ---------- */
+let gmode='race',gmNext=0,facT=0,facI=0;
 let myPid=0,others={},conns=[],roster=[0],raceNo=1,wins={},lastRes=null,skin=0,ctrlMode='btn',gfx=1,steerV=0,muted=false,nbuf=null,hornT=0,flashT=0;
 const SKINS=[{ty:'car',c:'#1e6fe0',o:{stripe:1,spoiler:1}},{ty:'car',c:'#e53935',o:{stripe:1,spoiler:1}},{ty:'car',c:'#fdd835',o:{taxi:1}},{ty:'pick',c:'#43a047',o:{}},{ty:'auto',c:'#2e7d32',o:{}},{ty:'police',c:'#f5f5f5',o:{}},{ty:'car',c:'#ffc400',o:{taxi:1}},{ty:'bus',c:'#e65100',o:{}},{ty:'truck',c:'#6d4c41',o:{}},{ty:'car',c:'#ffd600',o:{stripe:1,spoiler:1}},{ty:'car',c:'#212121',o:{stripe:1,spoiler:1}}];
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -387,6 +393,47 @@ function mixBuild(){const D=$('mix');if(!D)return;const L=SLL[lang]||SLL.en;D.te
   const rb=document.createElement('button');rb.textContent=L.reset;rb.className='rst';rb.onclick=()=>{vM=1;vU=.7;vS=1;vE=1;bri=100;sat=100;fxq=1;shkOn=1;steerK=1;unitM=false;for(const k of['rdvm','rdvu','rdvs','rdve','rdbri','rdsat','rdfx','rdshk','rdstk','rdunit'])try{localStorage.removeItem(k)}catch(e){}applyScr();mixBuild()};D.appendChild(rb)}
 applyScr();
 $('setbtn').addEventListener('click',mixBuild);
+const FT={bn:{expl:'🧭 ঘুরে দেখা',trial:'⏱️ টাইম ট্রায়াল',quiz:'🌍 কুইজ',mis:'🎯 মিশন',explB:'🧭 শান্ত ঘুরে দেখা শুরু! পুলিশ, ধাক্কা, ফুয়েল কিছু নেই',trB:'⏱️ টাইম ট্রায়াল: একা, সবচেয়ে কম সময়ে শেষ করো',qT:'🌍 রাজধানী কুইজ',qQ:(c)=>c+'-এর রাজধানী কোনটি?',qOk:'✅ ঠিক! +১৫ 🪙',qNo:'❌ ভুল। ঠিক উত্তর: ',qEnd:(a,n,c)=>'শেষ! '+a+'/'+n+' ঠিক · +'+c+' 🪙',qAgain:'আবার খেলো',close:'বন্ধ করো',mT:'🎯 আজকের মিশন',mDone:'✅ শেষ',mRew:' · +১০০ 🪙',
+ m:{win:'যেকোনো রেস শেষ করো',fuel3:'এক রেসে ৩টা ফুয়েল নাও',clean:'পুলিশ ছাড়া রেস শেষ করো',crash:'একবারও না ধাক্কা খেয়ে শেষ করো',nit:'এক রেসে ২ বার নাইট্রো নাও',fast:'১৫০ কিমি/ঘ ছুঁয়ে রেস শেষ করো'},
+ f:['এভারেস্ট সমুদ্রপৃষ্ঠ থেকে পৃথিবীর সবচেয়ে উঁচু পাহাড়, প্রায় ৮৮৪৯ মিটার।','সাহারা পৃথিবীর সবচেয়ে বড় গরম মরুভূমি।','রাশিয়া আয়তনে পৃথিবীর সবচেয়ে বড় দেশ।','ভ্যাটিকান সিটি পৃথিবীর সবচেয়ে ছোট দেশ, রোমের ভেতরেই।','সুন্দরবন পৃথিবীর সবচেয়ে বড় ম্যানগ্রোভ বন।','কক্সবাজারের সৈকত পৃথিবীর অন্যতম দীর্ঘ প্রাকৃতিক সমুদ্র সৈকত।','আমাজন পৃথিবীর সবচেয়ে বড় ক্রান্তীয় বৃষ্টিবন।','নরওয়ের উপকূল গভীর ফিয়র্ডে কাটা।','ঢাকা বাংলাদেশের রাজধানী।','ইতালির আকার দেখতে একটা বুটের মতো।'],
+ rm:['কলোসিয়াম রোমে প্রায় ৮০ খ্রিস্টাব্দে খোলা হয়েছিল।','রোমকে বলা হয় "চিরন্তন শহর"।','ট্রেভি ফোয়ারায় কয়েন ফেলার একটা প্রচলিত রীতি আছে।','টাইবার নদী রোমের ভেতর দিয়ে বয়ে গেছে।','প্যান্থিয়ন প্রায় ২০০০ বছরের পুরোনো, আজও তার গম্বুজ দাঁড়িয়ে।'],
+ ia:['ভেনিস দ্বীপ আর খালের ওপর গড়া শহর।','সিসিলির এটনা ইউরোপের বড় সক্রিয় আগ্নেয়গিরি।','ফ্লোরেন্স রেনেসাঁর জন্মস্থান হিসেবে পরিচিত।','পিৎজার জন্ম নাপোলিতে বলে ধরা হয়।','ইতালির রাজধানী রোম, ফ্যাশনের শহর মিলানো।']},
+ en:{expl:'🧭 Explore',trial:'⏱️ Time trial',quiz:'🌍 Quiz',mis:'🎯 Missions',explB:'🧭 Calm explore! No police, crashes or fuel',trB:'⏱️ Time trial: solo, fastest time wins',qT:'🌍 Capitals quiz',qQ:(c)=>'What is the capital of '+c+'?',qOk:'✅ Correct! +15 🪙',qNo:'❌ Wrong. Answer: ',qEnd:(a,n,c)=>'Done! '+a+'/'+n+' right · +'+c+' 🪙',qAgain:'Play again',close:'Close',mT:"🎯 Today's missions",mDone:'✅ Done',mRew:' · +100 🪙',
+ m:{win:'Finish any race',fuel3:'Collect 3 fuel pickups in one race',clean:'Finish without being stopped by police',crash:'Finish without a single crash',nit:'Use nitro twice in one race',fast:'Reach 150 km/h and finish the race'},
+ f:['Mount Everest is the highest mountain above sea level, about 8,849 m.','The Sahara is the largest hot desert in the world.','Russia is the largest country by area.','Vatican City is the smallest country in the world, inside Rome.','The Sundarbans is the largest mangrove forest in the world.','Cox\'s Bazar has one of the longest natural sea beaches in the world.','The Amazon is the largest tropical rainforest.','Norway\'s coast is cut by deep fjords.','Dhaka is the capital of Bangladesh.','Italy is shaped like a boot.'],
+ rm:['The Colosseum opened in Rome around AD 80.','Rome is nicknamed the "Eternal City".','Tossing a coin into the Trevi Fountain is a popular tradition.','The Tiber river flows through Rome.','The Pantheon is almost 2,000 years old and its dome still stands.'],
+ ia:['Venice is built on islands and canals.','Mount Etna in Sicily is one of Europe\'s big active volcanoes.','Florence is known as the birthplace of the Renaissance.','Pizza is said to have been born in Naples.','Rome is the capital; Milan is known for fashion.']},
+ it:{expl:'🧭 Esplora',trial:'⏱️ Contro il tempo',quiz:'🌍 Quiz',mis:'🎯 Missioni',explB:'🧭 Esplorazione tranquilla! Niente polizia, urti o carburante',trB:'⏱️ Contro il tempo: da solo, vince il tempo migliore',qT:'🌍 Quiz capitali',qQ:(c)=>'Qual e la capitale di '+c+'?',qOk:'✅ Giusto! +15 🪙',qNo:'❌ Sbagliato. Risposta: ',qEnd:(a,n,c)=>'Finito! '+a+'/'+n+' giuste · +'+c+' 🪙',qAgain:'Rigioca',close:'Chiudi',mT:'🎯 Missioni di oggi',mDone:'✅ Fatto',mRew:' · +100 🪙',
+ m:{win:'Finisci una gara',fuel3:'Prendi 3 carburanti in una gara',clean:'Finisci senza essere fermato dalla polizia',crash:'Finisci senza nessun urto',nit:'Usa il nitro due volte in una gara',fast:'Raggiungi 150 km/h e finisci la gara'},
+ f:['L\'Everest e la montagna piu alta sul livello del mare, circa 8849 m.','Il Sahara e il deserto caldo piu grande del mondo.','La Russia e il paese piu grande per superficie.','La Citta del Vaticano e il paese piu piccolo del mondo, dentro Roma.','Le Sundarbans sono la piu grande foresta di mangrovie del mondo.','Cox\'s Bazar ha una delle spiagge naturali piu lunghe del mondo.','L\'Amazzonia e la piu grande foresta tropicale.','La costa norvegese e tagliata da profondi fiordi.','Dacca e la capitale del Bangladesh.','L\'Italia ha la forma di uno stivale.'],
+ rm:['Il Colosseo fu inaugurato a Roma intorno all\'80 d.C.','Roma e chiamata la "Citta Eterna".','Gettare una moneta nella Fontana di Trevi e una tradizione.','Il Tevere attraversa Roma.','Il Pantheon ha quasi 2000 anni e la sua cupola e ancora in piedi.'],
+ ia:['Venezia e costruita su isole e canali.','L\'Etna in Sicilia e uno dei grandi vulcani attivi d\'Europa.','Firenze e nota come culla del Rinascimento.','Si dice che la pizza sia nata a Napoli.','Roma e la capitale; Milano e nota per la moda.']}};
+const FTX=()=>FT[lang]||FT.en;
+function factStep(dt){if(!running||paused||!mapMode)return;facT+=dt;
+  if(facT===dt&&gmode==='explore')showBanner(FTX().explB);
+  if(facT>(gmode==='explore'?16:30)){facT=0;const F=FTX(),map=(curMapId==='rm'||curMapId==='rome')?F.rm:curMapId==='ia'?F.ia:null,pool=map&&facI%2?map:F.f;showBanner('💡 '+pool[(facI*7+(stage|0))%pool.length]);facI++}}
+function exploreGo(){gmNext='explore';soloGo(stage)}
+function trialGo(){gmNext='trial';soloGo(stage)}
+const CAP=[['Bangladesh','বাংলাদেশ','Bangladesh','Dhaka','ঢাকা','Dacca'],['Italy','ইতালি','Italia','Rome','রোম','Roma'],['France','ফ্রান্স','Francia','Paris','প্যারিস','Parigi'],['Japan','জাপান','Giappone','Tokyo','টোকিও','Tokyo'],['Egypt','মিশর','Egitto','Cairo','কায়রো','Il Cairo'],['India','ভারত','India','New Delhi','নয়াদিল্লি','Nuova Delhi'],['Brazil','ব্রাজিল','Brasile','Brasilia','ব্রাসিলিয়া','Brasilia'],['Germany','জার্মানি','Germania','Berlin','বার্লিন','Berlino'],['Spain','স্পেন','Spagna','Madrid','মাদ্রিদ','Madrid'],['Nepal','নেপাল','Nepal','Kathmandu','কাঠমান্ডু','Katmandu'],['Australia','অস্ট্রেলিয়া','Australia','Canberra','ক্যানবেরা','Canberra'],['Canada','কানাডা','Canada','Ottawa','অটোয়া','Ottawa'],['Turkey','তুরস্ক','Turchia','Ankara','আঙ্কারা','Ankara'],['Norway','নরওয়ে','Norvegia','Oslo','ওসলো','Oslo'],['Peru','পেরু','Perù','Lima','লিমা','Lima'],['Kenya','কেনিয়া','Kenya','Nairobi','নাইরোবি','Nairobi'],['United Kingdom','যুক্তরাজ্য','Regno Unito','London','লন্ডন','Londra'],['China','চীন','Cina','Beijing','বেইজিং','Pechino'],['Argentina','আর্জেন্টিনা','Argentina','Buenos Aires','বুয়েনস আইরেস','Buenos Aires'],['Thailand','থাইল্যান্ড','Thailandia','Bangkok','ব্যাংকক','Bangkok']];
+function quizOpen(){const Q=$('qz'),F=FTX(),li=lang==='bn'?1:lang==='it'?2:0;let n=0,ok=0;const N=5,order=[...CAP.keys()].sort(()=>Math.random()-.5).slice(0,N);Q.classList.remove('hide');
+  const step=()=>{Q.textContent='';const h=document.createElement('h2');h.textContent=F.qT+' '+(n+1)+'/'+N;Q.appendChild(h);
+    if(n>=N){const c=ok*15;if(c){coins+=c;ls('rdcoin',String(coins));updCoins()}const p=document.createElement('p');p.textContent=F.qEnd(ok,N,c);p.style.fontSize='20px';Q.appendChild(p);const a=document.createElement('button');a.textContent=F.qAgain;a.onclick=quizOpen;Q.appendChild(a);const x=document.createElement('button');x.textContent=F.close;x.onclick=()=>Q.classList.add('hide');Q.appendChild(x);try{clAuto()}catch(e){}return}
+    const q=CAP[order[n]],p=document.createElement('p');p.textContent=F.qQ(q[li]);p.style.cssText='font-size:19px;font-weight:700;text-align:center;max-width:320px';Q.appendChild(p);
+    const wr=[...CAP.keys()].filter(i=>i!==order[n]).sort(()=>Math.random()-.5).slice(0,3),opts=[order[n],...wr].sort(()=>Math.random()-.5);let done=false;
+    for(const o of opts){const b=document.createElement('button');b.className='qopt';b.textContent=CAP[o][3+li];b.onclick=()=>{if(done)return;done=true;const right=o===order[n];b.classList.add(right?'ok':'no');if(right){ok++;chime()}else{beep(200,.2);for(const bb of Q.querySelectorAll('.qopt'))if(bb.textContent===q[3+li])bb.classList.add('ok')}const m=document.createElement('p');m.textContent=right?F.qOk:F.qNo+q[3+li];m.style.fontWeight='800';Q.appendChild(m);setTimeout(()=>{n++;step()},1300)};Q.appendChild(b)}
+    const x=document.createElement('button');x.textContent=F.close;x.style.marginTop='10px';x.onclick=()=>Q.classList.add('hide');Q.appendChild(x)};step()}
+const MIS={win:{t:()=>true},fuel3:{t:()=>(me.fc||0)>=3},clean:{t:()=>pol.n===0||!pol.stopped},crash:{t:()=>me.hits===0},nit:{t:()=>(me.nu||0)>=2},fast:{t:()=>(me.mx||0)>=150}};
+const MIDS=Object.keys(MIS);
+function misToday(){const k=dayKey(),o=[];for(let i=0;i<3;i++)o.push(MIDS[(k+i*2)%MIDS.length]);return[...new Set(o)].concat(o.length<3?MIDS.filter(x=>!o.includes(x)).slice(0,3-new Set(o).size):[])}
+function misState(){let o;try{o=JSON.parse(ls('rdmis')||'{}')}catch(e){o={}}if(o.d!==dayKey())o={d:dayKey(),done:[]};return o}
+function misCheck(){if(gmode==='explore')return[];const st=misState(),F=FTX(),out=[];let g=0;for(const id of misToday()){if(st.done.includes(id))continue;let ok=false;try{ok=MIS[id].t()}catch(e){}if(ok){st.done.push(id);out.push(F.m[id]+F.mRew);g+=100}}
+  if(g){coins+=g;ls('rdcoin',String(coins));updCoins()}ls('rdmis',JSON.stringify(st));return out}
+function misOpen(){const M=$('mis'),F=FTX(),st=misState();M.textContent='';const h=document.createElement('h2');h.textContent=F.mT;M.appendChild(h);
+  for(const id of misToday()){const d=st.done.includes(id),r=document.createElement('div');r.className='mrow'+(d?' done':'');const i=document.createElement('i');i.textContent=d?'✅':'🎯';const t=document.createElement('span');t.textContent=F.m[id]+(d?'':F.mRew);r.append(i,t);M.appendChild(r)}
+  const x=document.createElement('button');x.textContent=F.close;x.style.marginTop='12px';x.onclick=()=>M.classList.add('hide');M.appendChild(x);M.classList.remove('hide')}
+(function(){const Q=$('quick');if(!Q)return;const F=()=>FTX();const mk=(id,key,fn)=>{const b=document.createElement('button');b.id=id;b.onclick=fn;Q.appendChild(b);return b};
+  const bs=[mk('bexp','expl',()=>{AC();exploreGo()}),mk('btr','trial',()=>{AC();trialGo()}),mk('bqz','quiz',quizOpen),mk('bmi','mis',misOpen)];const keys=['expl','trial','quiz','mis'];
+  const lab=()=>bs.forEach((b,i)=>b.textContent=F()[keys[i]]);lab();document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(lab,60)))})();
 $('zib').onclick=()=>setZoom(zm+.1);$('zob').onclick=()=>setZoom(zm-.1);
 addEventListener('keydown',e=>{if(typeof gOn!=='undefined'&&gOn)return;if(typeof mapIsOpen!=='undefined'&&mapIsOpen)return;if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')setZoom(zm+.1);else if(e.key==='-'||e.key==='_')setZoom(zm-.1);else if(e.key==='0')setZoom(1)});
 cv.addEventListener('wheel',e=>{if(!running||(typeof mapIsOpen!=='undefined'&&mapIsOpen))return;e.preventDefault();setZoom(zm-Math.sign(e.deltaY)*.05)},{passive:false});
@@ -507,7 +554,7 @@ function renderRes(){
 }
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 function endSolo(k,a,win){try{setTimeout(()=>{if(typeof clAuto==='function')clAuto()},1500)}catch(e){}
-  if(!running)return;running=false;engineSet(0,false,false);camD=0;
+  if(!running)return;running=false;engineSet(0,false,false);camD=0;const mres=(win&&typeof misCheck==='function')?misCheck():[];
   const prev=stage;let nb=false;const dbo=daily&&win&&ls('rdday')!==String(daily);if(dbo)ls('rdday',String(daily));addCoins(earnFor(me.pos,win,false)+(dbo?200:0));const pg=ptsFor(me.pos,win,lastRank,lastN)+(dbo?300:0);addPts(pg);if(win){nb=recordBest(+a);nextStage()}
   build(1+Math.random()*1e9|0);
   $('ctl').classList.add('hide');$('emo').classList.add('hide');$('pausb').classList.add('hide');
@@ -517,6 +564,7 @@ function endSolo(k,a,win){try{setTimeout(()=>{if(typeof clAuto==='function')clAu
   mk('h2',win?(all?tr('allDone'):tr('stageDone',prev)):tr(k==='dry'?'dryT':'overT'));
   mk('p',win?tr(nb?'doneBest':'done',a):tr(k,a));
   if(lastN>1)mk('p',tr('rankLine',lastRank,lastN),null,'font-size:20px;font-weight:800;color:'+(lastRank===1?'#ffd54f':'#fff'));
+  for(const m of mres)mk('p','🎯 '+m,null,'color:#69f0ae;font-weight:700');
   if(dbo)mk('p',tr('dayBonus'),null,'color:#69f0ae;font-weight:700');
   const ec=$('earn').textContent;if(ec)mk('p',ec+'  ⭐ +'+num(pg),null,'color:#ffd54f;font-weight:700');
   if(win){endPrimary=mk('button',all?tr('startOver'):tr('nextLv',stage),()=>soloGo());mk('button',tr('replay'),()=>soloGo(prev))}
@@ -526,7 +574,7 @@ function endSolo(k,a,win){try{setTimeout(()=>{if(typeof clAuto==='function')clAu
 let endPrimary=null,paused=false,leaving=false,histOn=false;
 function dayKey(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
 function dailyGo(){const k=dayKey();AC();soloGo(3+k%8,(k*7919)%2147483646+1,k)}
-function soloGo(st,seed,dy){daily=dy||0;if(st)setStage(st);$('endp').classList.add('hide');AC();online=false;isHost=false;myPid=0;roster=[0];others={};start(seed||(1+Math.random()*1e9|0))}
+function soloGo(st,seed,dy){gmode=gmNext||'race';gmNext=0;facT=0;daily=dy||0;if(st)setStage(st);$('endp').classList.add('hide');AC();online=false;isHost=false;myPid=0;roster=[0];others={};start(seed||(1+Math.random()*1e9|0))}
 function pauseGame(){
   if(!running||paused&&!online)return;
   if(!online)paused=true;for(const k in keys)keys[k]=0;engineSet(0,false,false);
@@ -1579,6 +1627,7 @@ function start(seed){
 let lastRank=0,lastN=1;
 const BN=['Rafi','Tania','Sumon','Nila','Joy','Mitu','Arif'];
 function makeBots(){
+  if(!online&&gmode!=='race'){lastN=1;return}
   const nb=online?(stage<8?1:2):(stage<3?1:stage<8?2:3),sl=[.05,.45,.8,-.9],used=[];lastN=nb+1;
   for(let i=0;i<nb;i++){let nm;do{nm=BN[Math.random()*BN.length|0]}while(used.includes(nm));used.push(nm);
     others[100+i]={pid:100+i,bot:1,name:nm,skin:(Math.random()*SKINS.length)|0,u0:sl[i],u:sl[i],ux:sl[i],d:0,dd:0,v:0,lives:3,hits:0,out:false,time:null,tt:4+Math.random()*4,st:0,bt:0,ph:Math.random()*6,skill:(.8+.012*Math.min(stage,28)+i*.025+Math.random()*.03)*(easy&&!online?.8:1)+(daily?.08:0)}}
@@ -1597,11 +1646,11 @@ function stepBots(dt){
     if(b.d>=FZ){b.time=+t.toFixed(1)}}
 }
 function myRank(){let r=1;for(const k in others){const b=others[k];if(b.time!=null||b.d>me.pos)r++}return r}
-function useNitro(){if(!running||paused||!me||me.out||me.done||me.nch<=0||me.nitro>0||count>0)return;me.nch--;me.nitro=4.5+Math.min(2.5,Math.floor(pts/4000)*.5);whoosh();flashT=1.2;boom(carXY()[0],carXY()[1]-20,26,['#ff9100','#ffe082','#fff'])}
+function useNitro(){if(!running||paused||!me||me.out||me.done||me.nch<=0||me.nitro>0||count>0)return;me.nch--;me.nu=(me.nu||0)+1;me.nitro=4.5+Math.min(2.5,Math.floor(pts/4000)*.5);whoosh();flashT=1.2;boom(carXY()[0],carXY()[1]-20,26,['#ff9100','#ffe082','#fff'])}
 function policeHorn(){tone(600,.25,'square',.09);setTimeout(()=>tone(600,.25,'square',.09),300)}
 function polReset(){pol={ph:0,cool:15,hT:0,t:0,n:0,car:null,hold:false,si:0,sirT:0}}
 function polStep(dt,pz,lock){
-  const P=pol;if(!mapMode||(easy&&!online)||me.out||me.done)return;
+  const P=pol;if(!mapMode||gmode==='explore'||(easy&&!online)||me.out||me.done)return;
   const kmh=me.v*VN*.036;
   if(P.ph===0){P.cool-=dt;P.hT=kmh>120?P.hT+dt:Math.max(0,P.hT-dt);
     if(P.hT>3.5&&P.cool<=0&&P.n<3&&!lock&&count<=0){P.ph=1;P.t=0;P.n++;P.ok=0;P.car={z:pz-3200,u:clamp(me.x+(me.x>0?-.5:.5),-.9,.9),sp:me.v*1.25,ty:'police',c:'#f5f5f5',w:330,l:700,chase:1,sw:1,tu:0};traffic.push(P.car);showBanner(tr('polT'));policeHorn()}
@@ -1612,7 +1661,7 @@ function polStep(dt,pz,lock){
     else if(P.t>6){P.ph=2;P.t=0;P.hold=false;showBanner(tr('polStop'))}}
   else if(P.ph===2){const ah=c.z-pz;c.u+=clamp(me.x-c.u,-.9*dt,.9*dt);
     if(!P.hold&&ah<1100)c.sp=me.v*1.5+2500;else{P.hold=true;c.z=pz+1100;c.sp=me.v}
-    if(P.hold&&me.v<250){P.ph=3;P.t=0;const fine=Math.min(coins,20+stage*3);coins-=fine;ls('rdcoin',String(coins));updCoins();showBanner(tr('polFine',fine))}}
+    if(P.hold&&me.v<250){P.ph=3;P.t=0;P.stopped=1;const fine=Math.min(coins,20+stage*3);coins-=fine;ls('rdcoin',String(coins));updCoins();showBanner(tr('polFine',fine))}}
   else if(P.ph===3){c.z=pz+1100;c.sp=0;if(P.t>3){P.ph=4;P.t=0;P.hold=false;showBanner(tr('polGo'))}}
   else if(P.ph===4){c.sp=me.v+4500;c.u+=clamp(0,-.5*dt,.5*dt);P.hold=false;
     if(c.z-pz>26000||P.t>10){const i=traffic.indexOf(c);if(i>=0)traffic.splice(i,1);P.ph=0;P.car=null;P.cool=28;P.hT=0}}
@@ -1636,7 +1685,7 @@ function update(dt){
   const ps=segs[Math.min(segs.length-1,((me.pos+PLZ)/SEG)|0)],dxs=dt*2*Math.max(sp,.18);
   me.slip+=(st-me.slip)*Math.min(1,dt*(rain?2.2+.3*UP[2]:99));const ss=rain?me.slip:st;me.x=clamp(me.x+ss*dxs*(1.05+.07*UP[2])-dxs*sp*ps.curve*(rain?.42:.3),-1.35,1.35);
   me.tilt+=(st-me.tilt)*Math.min(1,dt*8);
-  if(!lock)me.fuel=Math.max(0,me.fuel-(.5+me.v*.00018)*(nit?.4:1)*(1-.07*UP[1])*(mapMode?.75:1)*dt);
+  if(!lock&&gmode!=='explore')me.fuel=Math.max(0,me.fuel-(.5+me.v*.00018)*(nit?.4:1)*(1-.07*UP[1])*(mapMode?.75:1)*dt);
   if(dry&&!lock)me.dry+=dt;
   if(keys.H&&!lock)horn();
   const pz=me.pos+PLZ;
@@ -1644,14 +1693,14 @@ function update(dt){
   recT+=dt;if(!lock&&recT>=.25){recT-=.25;rec.push([me.pos/10|0,Math.round(me.x*100)])}if(ghost)stepGhost();
   if(!lock&&me.lives===2&&Math.random()<dt*3)parts.push({x:carXY()[0]-6+Math.random()*12,y:carXY()[1]-36,vx:(Math.random()-.5)*20,vy:-40-Math.random()*20,life:.9,c:'#bdbdbd',s:4});
   if(!lock&&me.lives<=1&&Math.random()<dt*14)parts.push({x:carXY()[0]-10+Math.random()*20,y:carXY()[1]-35,vx:(Math.random()-.5)*30,vy:-60-Math.random()*40,life:1,c:'#9e9e9e',s:6});
-  polStep(dt,pz,lock);
+  polStep(dt,pz,lock);if(typeof factStep==='function')factStep(dt);me.mx=Math.max(me.mx||0,mapMode?me.v*VN*.036:0);
   for(const c of traffic){
     c.z+=c.sp*VN*dt;
     if(c.wander)c.u=clamp(c.u0+c.A*Math.sin(t*.9+c.ph),-.95,.95);
     else if(c.ty==='police'&&!c.chase){const d=c.z-pz;if(!c.sw&&d<9000&&d>3000)c.sw=1;if(c.sw)c.u+=clamp(c.tu-c.u,-1.1*dt,1.1*dt)}
     else if(c.boss){const d=c.z-pz;if(d>3500&&d<14000)c.u+=clamp(me.x-c.u,-1.05*dt,1.05*dt);if(!c.warn&&d<24000&&d>0){c.warn=1;showBanner(tr('bossT'));horn()}}
     const dz=c.z-pz;
-    if(!lock&&!c.chase&&dz>-1000&&dz<1000&&Math.abs(dz)<(c.l+700)/2-100&&Math.abs(c.u-me.x)*HW<((c.cw||c.w)+330)/2*.85){
+    if(!lock&&gmode!=='explore'&&!c.chase&&dz>-1000&&dz<1000&&Math.abs(dz)<(c.l+700)/2-100&&Math.abs(c.u-me.x)*HW<((c.cw||c.w)+330)/2*.85){
       const sd=me.x>=c.u?1:-1,half=(c.l+700)/2-100,rear=dz>0&&Math.abs(c.u-me.x)*HW<((c.cw||c.w)+330)/2*.6;
       if(rear){me.pos-=(half-dz)+70;me.v=Math.min(me.v,Math.max(0,c.sp*.2))}else{me.x=clamp(me.x+sd*.14,-1.35,1.35);me.v*=.85}
       if(me.safe<=0){
@@ -1665,7 +1714,7 @@ function update(dt){
     p.got=true;
     if(p.k==='life'){me.lives=Math.min(easy&&!online?7:5,me.lives+1);chime();showBanner(tr('lifeT'));boom(carXY()[0],carXY()[1]-20,22,['#ff8a80','#ffcdd2','#fff'])}
     else if(p.k==='nitro'){me.nitro=4.5;whoosh();flashT=1.2;boom(carXY()[0],carXY()[1]-20,26,['#40c4ff','#e1f5fe','#fff'])}
-    else{me.fuel=Math.min(100,me.fuel+30);chime();boom(carXY()[0],carXY()[1]-20,22,['#69f0ae','#b9f6ca','#fff'])}
+    else{me.fc=(me.fc||0)+1;me.fuel=Math.min(100,me.fuel+30);chime();boom(carXY()[0],carXY()[1]-20,22,['#69f0ae','#b9f6ca','#fff'])}
   }
   engineSet(me.v*(nit?.8:.9),true,kS&&me.v>2500);
   if(kS&&me.v>3000&&!lock){sqT-=dt;if(sqT<=0){sqT=.14;noise(.12,2600,.04,'bandpass')}}
