@@ -53,7 +53,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:var(
 #tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(92vw,380px)}#tgrid button{width:auto}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="ctl" class="hide"><div id="lr"><button id="L">◀</button><button id="R">▶</button></div><div><button id="S" data-t="brake"></button><button id="B" data-t="gas"></button></div><button id="H">📢</button></div>
+<div id="ctl" class="hide"><div id="lr"><button id="L">◀</button><button id="R">▶</button></div><div><button id="S" data-t="brake"></button><button id="B" data-t="gas"></button></div><button id="H">📢</button><button id="N">🔥</button></div>
 <div id="emo" class="hide"><button>👍</button><button>😂</button><button>😡</button><button>🔥</button><button>😎</button></div>
 <div id="shop" class="hide"></div>
 <button id="pausb" class="hide">❚❚</button>
@@ -70,6 +70,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:var(
 <h2 style="margin:0">Street Runner 2D 🏁</h2>
 <b id="stg"></b>
 <div id="opts"><div id="quick"><button id="carb"></button><button id="shopb" data-t="shopb"></button><button id="stgb" data-t="stgPick"></button></div></div>
+<div id="lg" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="lgH"></h2><p data-t="lgNote" style="max-width:320px;font-size:13px"></p><input id="lgn" maxlength="20" autocomplete="off" style="font-size:16px;padding:10px;border-radius:10px;border:0;width:200px"><input id="lgp" type="password" inputmode="numeric" maxlength="12" autocomplete="off" style="font-size:16px;padding:10px;border-radius:10px;border:0;width:200px"><div id="lgm" style="font-weight:800;min-height:22px"></div><button id="lgin" data-t="lgIn"></button><button id="lgsv" data-t="lgSave"></button><button id="lgout" data-t="lgOut"></button><button id="lgx" data-t="closeT"></button></div>
 <div id="prof" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="profH"></h2><p data-t="profNote"></p><textarea id="pcode" rows="6" style="width:min(88vw,340px);font-size:12px;border-radius:10px;border:0;padding:8px"></textarea><div id="pmsg" style="font-weight:800;min-height:22px"></div><button id="pcopy" data-t="profCopy"></button><button id="pload" data-t="profLoad"></button><button id="px" data-t="closeT"></button></div>
 <div id="diag" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="diagT"></h2><div id="dlines" style="text-align:left;font-size:16px;line-height:1.7;white-space:pre-line"></div><button id="dx" data-t="closeT"></button></div>
 <div id="stgpick" class="ov hide" style="background:var(--pan,#0b0b1f)"><h2 data-t="pickH"></h2><div id="ptsl" style="font-size:20px;font-weight:800;color:#ffd54f"></div><div id="pgrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:56vh;overflow:auto;width:min(92vw,360px);padding:4px"></div><button id="pkx" data-t="closeT"></button></div>
@@ -90,7 +91,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:var(
 <button id="dl" data-t="dl"></button>
 <div id="pwah" class="hide" data-t="pwaHint"></div>
 </div>
-<div id="setp" class="ov hide" style="background:var(--pan,#0b0b1f);justify-content:flex-start;overflow:auto;padding-top:18px"><h2 data-t="setH"></h2><div class="gh" data-t="kbT"></div><div id="kbg" class="kbg"></div><div class="gh" data-t="gCtl"></div><div class="gb"><button id="ctrlb"></button><button id="ctsb"></button><button id="ctlb"></button></div><div class="gh" data-t="gDisp"></div><div class="gb"><button id="gfxb"></button><button id="zib"></button><button id="zob"></button></div><div class="gh" data-t="gSnd"></div><div class="gb"><button id="sndb"></button><button id="musb"></button></div><div class="gh" data-t="gMap"></div><div class="gb"><button id="mapb"></button><button id="realb"></button></div><div class="gh" data-t="gGame"></div><div class="gb"><button id="easyb"></button></div><div class="gh" data-t="gOth"></div><div class="gb"><button id="profb" data-t="profB"></button><button id="diagb" data-t="diagB"></button></div><button id="setx" data-t="closeT" style="margin-top:14px"></button></div>
+<div id="setp" class="ov hide" style="background:var(--pan,#0b0b1f);justify-content:flex-start;overflow:auto;padding-top:18px"><h2 data-t="setH"></h2><div class="gh" data-t="kbT"></div><div id="kbg" class="kbg"></div><div class="gh" data-t="gCtl"></div><div class="gb"><button id="ctrlb"></button><button id="ctsb"></button><button id="ctlb"></button></div><div class="gh" data-t="gDisp"></div><div class="gb"><button id="gfxb"></button><button id="zib"></button><button id="zob"></button></div><div class="gh" data-t="gSnd"></div><div class="gb"><button id="sndb"></button><button id="musb"></button></div><div class="gh" data-t="gMap"></div><div class="gb"><button id="mapb"></button><button id="realb"></button></div><div class="gh" data-t="gGame"></div><div class="gb"><button id="easyb"></button></div><div class="gh" data-t="gOth"></div><div class="gb"><button id="lgb" data-t="lgB"></button><button id="profb" data-t="profB"></button><button id="diagb" data-t="diagB"></button></div><button id="setx" data-t="closeT" style="margin-top:14px"></button></div>
 <div id="themep" class="ov hide" style="background:var(--pan,#0b0b1f);justify-content:flex-start;overflow:auto;padding-top:18px"><h2 data-t="thH"></h2><div id="tgrid"></div><div class="gh" data-t="wxH"></div><div id="wxchips" style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;width:min(92vw,380px)"></div><div style="display:none"><button id="wxb"></button></div><button id="thx" data-t="closeT" style="margin-top:14px"></button></div>
 <div id="credit"></div>
 <script>function ld(u,n){var s=document.createElement('script');s.src=u;s.onerror=function(){if(n.length)ld(n[0],n.slice(1))};document.head.appendChild(s)}ld('https://unpkg.com/mqtt/dist/mqtt.min.js',['https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js'])</script>
@@ -196,7 +197,7 @@ bn:{sub:'৪০টা স্টেজ, ৩টা জীবন আর একট�
  over:m=>'গেম শেষ 💥 তুমি গেছো '+num(m)+' মিটার।',dry:m=>'তেল শেষ ⛽ তুমি গেছো '+num(m)+' মিটার।',done:s=>'শেষ! সময় '+num(s)+' সেকেন্ড 🏆',
  rayan:"রায়ান রেস্টুরেন্ট",rgym:"রায়ান জিম",rgarage:"রায়ান গ্যারেজ",rcafe:"রায়ান ক্যাফে",rbarber:"রায়ান সেলুন",rmarket:"রায়ান মার্কেট",rpizza:"রায়ান পিজ্জেরিয়া",rcorp:"রায়ান কর্পোরেশন",rintl:"রায়ান ইন্টারন্যাশনাল",rair:"রায়ান এয়ারপোর্ট",rbank:"রায়ান ব্যাংক",rhotel:"রায়ান হোটেল",rschool:"রায়ান স্কুল",rpharm:"রায়ান ফার্মেসি",rbakery:"রায়ান বেকারি",rmobile:"রায়ান মোবাইল শপ",rcinema:"রায়ান সিনেমা",rhosp:"রায়ান হাসপাতাল",tea:'চা',finish:'ফিনিশ',
  pauseT:'⏸ বিরতি',pnote:'অনলাইনে খেলা থামে না!',resume:'▶ চালিয়ে যাও',restart:'🔁 আবার শুরু',leave:'🏠 বের হও (মেনু)',stageDone:n=>'🏆 লেভেল '+num(n)+' শেষ!',allDone:'🎉 সব ৪০ লেভেল শেষ! তুমি চ্যাম্পিয়ন!',nextLv:n=>'▶ পরের লেভেল ('+num(n)+')',replay:'🔁 এই লেভেল আবার',retry:'🔁 আবার চেষ্টা',startOver:'▶ আবার প্রথম থেকে',toMenu:'🏠 মেনু',overT:'💥 গেম শেষ',dryT:'⛽ তেল শেষ',rtaxi:'রায়ানের ট্যাক্সি',rhome:'রায়ানের বাড়ি',villa:'রায়ানের ভিলা',mapOn:'🗺️ ম্যাপ মোড: চালু (কম গতি)',realOn:'🏙️ রোমের আসল রাস্তা: চালু',realOff:'🏙️ রোমের আসল রাস্তা: বন্ধ',realL:'⏳ ম্যাপ নামছে...',realF:'⚠️ ম্যাপ পাইনি (আবার চাপো)',realT:m=>'🏙️ রোমের আসল রাস্তা '+num((m/1000).toFixed(1))+' কিমি',mapOff:'🗺️ ম্যাপ মোড: বন্ধ',leftT:'বাকি',mapT:m=>'🗺️ ম্যাপ রুট '+num((m/1000).toFixed(1))+' কিমি',ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস + ⌨️ কিবোর্ড',dedic:'',dl:'⬇️ গেমটা ডাউনলোড করো',dldone:'ডাউনলোড শুরু হয়েছে ✅ ফোনে "Files/ডাউনলোড"-এ পাবে',ctrl3:'📱 ফোন কাত করে',share:'📲 বন্ধুকে লিংক পাঠাও',shareTxt:'আমার সাথে Street Runner রেস খেলো! 🏁',copied:'লিংক কপি হয়েছে ✅ বন্ধুকে পাঠাও',shopb:'🛒 দোকান',shopH:'🛒 গাড়ির দোকান',up0:'🔧 ইঞ্জিন (বেশি গতি)',up1:'⛽ বড় ট্যাঙ্ক (কম তেল খরচ)',up2:'🛞 ভালো টায়ার (সহজে ঘোরে)',up3:'🛡️ শক্ত বডি (বেশি সুরক্ষা)',maxL:'সর্বোচ্চ',closeB:'বন্ধ করো',gotC:c=>'+'+num(c)+' 🪙 কয়েন পেলে',lbT:'🏆 এই স্টেজের সেরা সময়',slipT:'🌧️ রাস্তা পিচ্ছিল!',bossT:'👹 বস আসছে!',bridgeT:'🌉 ব্রিজ!',pwaHint:'📲 অ্যাপ হিসেবে রাখতে: Safari-র শেয়ার বোতাম → "Add to Home Screen"',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
- skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ','বেবি ট্যাক্সি (সিএনজি)','পুলিশ কার','রায়ানের ট্যাক্সি','বাস','ট্রাক','রায়ান গোল্ড','রায়ান জিটি'][i],wxL:'🌦️ আবহাওয়া: ',wxN:i=>['অটো','রোদ','সূর্যাস্ত','রাত','বৃষ্টি','ঝড়','কুয়াশা','তুষার','দিন-রাত চক্র'][i],musOn:'🎵 মিউজিক: চালু',musOff:'🎵 মিউজিক: বন্ধ',easyOn:'🧒 সহজ মোড: চালু',easyOff:'🧒 সহজ মোড: বন্ধ',dayB:'📅 আজকের চ্যালেঞ্জ',dayDone:'📅 আজকের চ্যালেঞ্জ ✅',dayBonus:'📅 চ্যালেঞ্জ জিতেছ! +২০০ 🪙 +৩০০ ⭐',diagB:'🔧 সব ঠিক আছে কি?',diagT:'🔧 পরীক্ষা',colT:'🎨 রঙ',plateT:'নাম্বার প্লেট',needS:n=>'🔒 '+num(n)+' ⭐ লাগবে',finT:'ধন্যবাদ রায়ান ❤️',setH:'⚙️ সেটিংস',thH:'🎨 থিম বাছো',wxH:'🌦️ গেমের আবহাওয়া ও সময়',gCtl:'🎮 কন্ট্রোল',gDisp:'🖥️ স্ক্রিন',gSnd:'🔊 শব্দ',gMap:'🗺️ ম্যাপ',gGame:'🎯 গেম',gOth:'💾 অন্যান্য',kbT:'⌨️ কিবোর্ড ও মাউস গাইড',thN:i=>['🌃 রাতের শহর','🌅 সূর্যাস্ত','🌊 সমুদ্র','🌿 বন','🍬 ক্যান্ডি','⚫ অন্ধকার'][i],ctsL:i=>'🔲 বোতামের সাইজ: '+['ছোট','মাঝারি','বড়'][i],ctlL:v=>v?'↕️ সাজানো: লম্বালম্বি':'↔️ সাজানো: আড়াআড়ি',kg1:'ঘোরাও',kg2:'গ্যাস / বুস্ট',kg3:'ব্রেক',kg4:'হর্ন',kg5:'ইমোজি',kg6:'বিরতি',kg7:'জুম',kg8:'মাউস: নাড়ালে ঘোরে · বাম ক্লিক গ্যাস · ডান ক্লিক ব্রেক',profB:'💾 প্রোফাইল সেভ / লোড',profH:'💾 তোমার প্রোফাইল কোড',profNote:'এই কোডটা কপি করে রাখো। নতুন ফোনে বা কম্পিউটারে এখানে পেস্ট করে লোড চাপলে সব ফিরে আসবে (পয়েন্ট, কয়েন, গাড়ি, রেকর্ড)।',profCopy:'📋 কপি করো',profLoad:'📥 এই কোড লোড করো',profOk:'✅ লোড হয়েছে!',profBad:'❌ কোডটা ঠিক নেই',zIn:'🔍 জুম ইন',zOut:'🔎 জুম আউট',mapOpenB:'🗺️ ম্যাপ খুলে রুট বাছো',mapPick:'✔ এই রুট নাও',mapPlay:'▶ এখনই খেলো',mapKm:n=>num(n.toFixed(1))+' কিমি',mapTip:'আঙুল দিয়ে ঘোরাও, দুই আঙুলে জুম করো, নম্বরে চাপ দিয়ে স্টেজ বাছো',stgPick:'📍 স্টেজ বেছে নাও',pickH:'📍 স্টেজ বেছে নাও',ptsT:n=>'⭐ পয়েন্ট: '+num(n),need:n=>'🔒 দরকার '+num(n)+' পয়েন্ট',closeT:'✖ বন্ধ',rankLine:(r,n)=>'🏁 তুমি '+num(r)+' নম্বর ('+num(n)+' জনের মধ্যে)',lifeT:'❤️ +১ লাইফ!',gT:'🚗 তোমার গাড়ি বেছে নাও',gOk:'✔ এই গাড়ি নিয়ে খেলব',gHint:'আঙুল দিয়ে ঘুরাও ↔',startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
+ skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ','বেবি ট্যাক্সি (সিএনজি)','পুলিশ কার','রায়ানের ট্যাক্সি','বাস','ট্রাক','রায়ান গোল্ড','রায়ান জিটি'][i],wxL:'🌦️ আবহাওয়া: ',wxN:i=>['অটো','রোদ','সূর্যাস্ত','রাত','বৃষ্টি','ঝড়','কুয়াশা','তুষার','দিন-রাত চক্র'][i],musOn:'🎵 মিউজিক: চালু',musOff:'🎵 মিউজিক: বন্ধ',easyOn:'🧒 সহজ মোড: চালু',easyOff:'🧒 সহজ মোড: বন্ধ',dayB:'📅 আজকের চ্যালেঞ্জ',dayDone:'📅 আজকের চ্যালেঞ্জ ✅',dayBonus:'📅 চ্যালেঞ্জ জিতেছ! +২০০ 🪙 +৩০০ ⭐',diagB:'🔧 সব ঠিক আছে কি?',diagT:'🔧 পরীক্ষা',colT:'🎨 রঙ',plateT:'নাম্বার প্লেট',needS:n=>'🔒 '+num(n)+' ⭐ লাগবে',finT:'ধন্যবাদ রায়ান ❤️',lgH:'🔐 লগ ইন (ক্লাউড সেভ)',lgNote:'নাম আর ৪+ সংখ্যার পিন দাও। প্রোফাইল এনক্রিপ্ট হয়ে অনলাইনে সেভ হবে। পিন ভুলে গেলে ফেরত পাওয়া যাবে না।',lgName:'নাম',lgPin:'পিন',lgIn:'লগ ইন / লোড',lgSave:'এখন সেভ',lgOut:'লগ আউট',lgOk:'✅ লগ ইন হয়েছে',lgNew:'✅ নতুন প্রোফাইল, সেভ হয়েছে',lgSv:'☁️ সেভ হয়েছে',lgErr:'❌ নেট সমস্যা বা ভুল পিন',lgBad:'নাম ও ৪+ সংখ্যার পিন দাও',lgB:'🔐 লগ ইন',setH:'⚙️ সেটিংস',thH:'🎨 থিম বাছো',wxH:'🌦️ গেমের আবহাওয়া ও সময়',gCtl:'🎮 কন্ট্রোল',gDisp:'🖥️ স্ক্রিন',gSnd:'🔊 শব্দ',gMap:'🗺️ ম্যাপ',gGame:'🎯 গেম',gOth:'💾 অন্যান্য',kbT:'⌨️ কিবোর্ড ও মাউস গাইড',thN:i=>['🌃 রাতের শহর','🌅 সূর্যাস্ত','🌊 সমুদ্র','🌿 বন','🍬 ক্যান্ডি','⚫ অন্ধকার'][i],ctsL:i=>'🔲 বোতামের সাইজ: '+['ছোট','মাঝারি','বড়'][i],ctlL:v=>v?'↕️ সাজানো: লম্বালম্বি':'↔️ সাজানো: আড়াআড়ি',kg1:'ঘোরাও',kg2:'গ্যাস / বুস্ট',kg3:'ব্রেক',kg4:'হর্ন',kg5:'ইমোজি',kg6:'বিরতি',kg7:'জুম',kg8:'মাউস: নাড়ালে ঘোরে · বাম ক্লিক গ্যাস · ডান ক্লিক ব্রেক',profB:'💾 প্রোফাইল সেভ / লোড',profH:'💾 তোমার প্রোফাইল কোড',profNote:'এই কোডটা কপি করে রাখো। নতুন ফোনে বা কম্পিউটারে এখানে পেস্ট করে লোড চাপলে সব ফিরে আসবে (পয়েন্ট, কয়েন, গাড়ি, রেকর্ড)।',profCopy:'📋 কপি করো',profLoad:'📥 এই কোড লোড করো',profOk:'✅ লোড হয়েছে!',profBad:'❌ কোডটা ঠিক নেই',zIn:'🔍 জুম ইন',zOut:'🔎 জুম আউট',mapOpenB:'🗺️ ম্যাপ খুলে রুট বাছো',mapPick:'✔ এই রুট নাও',mapPlay:'▶ এখনই খেলো',mapKm:n=>num(n.toFixed(1))+' কিমি',mapTip:'আঙুল দিয়ে ঘোরাও, দুই আঙুলে জুম করো, নম্বরে চাপ দিয়ে স্টেজ বাছো',nitroL:'নাইট্রো',wreckT:'💥 গাড়ি ভেঙে গেছে! নতুন গাড়ি পেলে (৩টা লাইফ, −১৫ ফুয়েল)',polT:'🚔 পুলিশ! গতি কমাও!',polStop:'🚔 গাড়ি থামাও!',polOk:'👍 ঠিক আছে, সাবধানে চালাও',polFine:n=>'📝 জরিমানা −'+num(n)+' 🪙',polGo:'🚔 যেতে পারো, গতিসীমা ১২০!',stgPick:'📍 স্টেজ বেছে নাও',pickH:'📍 স্টেজ বেছে নাও',ptsT:n=>'⭐ পয়েন্ট: '+num(n),need:n=>'🔒 দরকার '+num(n)+' পয়েন্ট',closeT:'✖ বন্ধ',rankLine:(r,n)=>'🏁 তুমি '+num(r)+' নম্বর ('+num(n)+' জনের মধ্যে)',lifeT:'❤️ +১ লাইফ!',gT:'🚗 তোমার গাড়ি বেছে নাও',gOk:'✔ এই গাড়ি নিয়ে খেলব',gHint:'আঙুল দিয়ে ঘুরাও ↔',startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
  bestLine:s=>'এই স্টেজের সেরা: '+s+' সেকেন্ড',resTitle:n=>'রেস '+num(n)+' / ৫',finT:s=>'ফিনিশ '+s+' সে',distM:m=>num(m)+' মি',outT:m=>'বাদ, '+num(m)+' মি',hitsN:h=>'ধাক্কা '+h,
  newBest:'🎉 নতুন সেরা সময়!',series:'সিরিজ',champ:n=>n+' সিরিজ জিতেছে!',draw:'সিরিজ ড্র!',winner:n=>'জিতেছে: '+n+' 🏆',doneBest:s=>'শেষ! সময় '+s+' সেকেন্ড 🏆 নতুন সেরা!',
  outMsg:'তুমি বাদ পড়েছো। বাকিদের খেলা দেখো...',nitroT:'নাইট্রো!',
@@ -211,7 +212,7 @@ en:{sub:'40 stages, 3 lives and a fuel tank. Reach the finish before your friend
  over:m=>'Game over 💥 You drove '+m+' m.',dry:m=>'Out of fuel ⛽ You drove '+m+' m.',done:s=>'Finished! Time '+s+' s 🏆',
  rayan:"RAYAN RESTAURANT",rgym:"RAYAN GYM",rgarage:"RAYAN GARAGE",rcafe:"RAYAN CAFE",rbarber:"RAYAN BARBER",rmarket:"RAYAN MARKET",rpizza:"RAYAN PIZZERIA",rcorp:"RAYAN CORPORATION",rintl:"RAYAN INTERNATIONAL",rair:"RAYAN AIRPORT",rbank:"RAYAN BANK",rhotel:"RAYAN HOTEL",rschool:"RAYAN SCHOOL",rpharm:"RAYAN PHARMACY",rbakery:"RAYAN BAKERY",rmobile:"RAYAN MOBILE SHOP",rcinema:"RAYAN CINEMA",rhosp:"RAYAN HOSPITAL",tea:'TEA',finish:'FINISH',
  pauseT:'⏸ Paused',pnote:'Online races do not stop!',resume:'▶ Resume',restart:'🔁 Restart',leave:'🏠 Exit to menu',stageDone:n=>'🏆 Stage '+n+' complete!',allDone:'🎉 All 40 stages done! You are the champion!',nextLv:n=>'▶ Next level ('+n+')',replay:'🔁 Play this stage again',retry:'🔁 Try again',startOver:'▶ Start over',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Out of fuel',rtaxi:"RAYAN'S TAXI",rhome:"RAYAN'S HOME",villa:"RAYAN'S VILLA",mapOn:'🗺️ Map mode: ON (slow, short)',realOn:'🏙️ Real Rome streets: ON',realOff:'🏙️ Real Rome streets: OFF',realL:'⏳ Loading map...',realF:'⚠️ Map not loaded (tap again)',realT:m=>'🏙️ Real Rome streets '+(m/1000).toFixed(1)+' km',mapOff:'🗺️ Map mode: OFF',leftT:'left',mapT:m=>'🗺️ Route '+(m/1000).toFixed(1)+' km',ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse + ⌨️ Keyboard',dedic:'',dl:'⬇️ Download the game',dldone:'Download started ✅ find it in Files / Downloads',ctrl3:'📱 Tilt phone',share:'📲 Send link to friend',shareTxt:'Race me in Street Runner! 🏁',copied:'Link copied ✅ send it to your friend',shopb:'🛒 Shop',shopH:'🛒 Car shop',up0:'🔧 Engine (more speed)',up1:'⛽ Big tank (less fuel use)',up2:'🛞 Good tires (easier steering)',up3:'🛡️ Strong body (longer safety)',maxL:'MAX',closeB:'Close',gotC:c=>'+'+c+' 🪙 coins earned',lbT:'🏆 Best times on this stage',slipT:'🌧️ Slippery road!',bossT:'👹 Boss ahead!',bridgeT:'🌉 Bridge!',pwaHint:'📲 To keep as an app: Safari share button → "Add to Home Screen"',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
- skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup','Baby Taxi (CNG)','Police Car',"Rayan's Taxi",'Bus','Truck','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Weather: ',wxN:i=>['Auto','Sunny','Sunset','Night','Rain','Storm','Fog','Snow','Day-night cycle'][i],musOn:'🎵 Music: ON',musOff:'🎵 Music: OFF',easyOn:'🧒 Easy mode: ON',easyOff:'🧒 Easy mode: OFF',dayB:'📅 Daily challenge',dayDone:'📅 Daily challenge ✅',dayBonus:'📅 Challenge won! +200 🪙 +300 ⭐',diagB:'🔧 Is everything OK?',diagT:'🔧 Check',colT:'🎨 Color',plateT:'Number plate',needS:n=>'🔒 Needs '+n+' ⭐',finT:'Thank you Rayan ❤️',setH:'⚙️ Settings',thH:'🎨 Pick a theme',wxH:'🌦️ Game weather & time',gCtl:'🎮 Controls',gDisp:'🖥️ Screen',gSnd:'🔊 Sound',gMap:'🗺️ Map',gGame:'🎯 Game',gOth:'💾 Other',kbT:'⌨️ Keyboard & mouse guide',thN:i=>['🌃 Night City','🌅 Sunset','🌊 Ocean','🌿 Forest','🍬 Candy','⚫ Midnight'][i],ctsL:i=>'🔲 Button size: '+['Small','Medium','Large'][i],ctlL:v=>v?'↕️ Layout: vertical':'↔️ Layout: horizontal',kg1:'Steer',kg2:'Gas / boost',kg3:'Brake',kg4:'Horn',kg5:'Emoji',kg6:'Pause',kg7:'Zoom',kg8:'Mouse: move to steer · left click gas · right click brake',profB:'💾 Save / load profile',profH:'💾 Your profile code',profNote:'Copy this code and keep it. On a new phone or computer, paste it here and tap Load to get everything back (points, coins, cars, records).',profCopy:'📋 Copy',profLoad:'📥 Load this code',profOk:'✅ Loaded!',profBad:'❌ Code is not valid',zIn:'🔍 Zoom in',zOut:'🔎 Zoom out',mapOpenB:'🗺️ Open map & pick route',mapPick:'✔ Take this route',mapPlay:'▶ Play now',mapKm:n=>n.toFixed(1)+' km',mapTip:'Drag to move, pinch to zoom, tap a number to pick a stage',stgPick:'📍 Pick stage',pickH:'📍 Pick a stage',ptsT:n=>'⭐ Points: '+n,need:n=>'🔒 Needs '+n+' points',closeT:'✖ Close',rankLine:(r,n)=>'🏁 You finished '+r+' of '+n,lifeT:'❤️ +1 life!',gT:'🚗 Choose your vehicle',gOk:'✔ Race with this one',gHint:'Drag to spin ↔',startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
+ skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup','Baby Taxi (CNG)','Police Car',"Rayan's Taxi",'Bus','Truck','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Weather: ',wxN:i=>['Auto','Sunny','Sunset','Night','Rain','Storm','Fog','Snow','Day-night cycle'][i],musOn:'🎵 Music: ON',musOff:'🎵 Music: OFF',easyOn:'🧒 Easy mode: ON',easyOff:'🧒 Easy mode: OFF',dayB:'📅 Daily challenge',dayDone:'📅 Daily challenge ✅',dayBonus:'📅 Challenge won! +200 🪙 +300 ⭐',diagB:'🔧 Is everything OK?',diagT:'🔧 Check',colT:'🎨 Color',plateT:'Number plate',needS:n=>'🔒 Needs '+n+' ⭐',finT:'Thank you Rayan ❤️',lgH:'🔐 Login (cloud save)',lgNote:'Enter a name and a 4+ digit PIN. Your profile is encrypted and saved online. A forgotten PIN cannot be recovered.',lgName:'Name',lgPin:'PIN',lgIn:'Login / load',lgSave:'Save now',lgOut:'Logout',lgOk:'✅ Logged in',lgNew:'✅ New profile saved',lgSv:'☁️ Saved',lgErr:'❌ Network problem or wrong PIN',lgBad:'Enter a name and a 4+ digit PIN',lgB:'🔐 Login',setH:'⚙️ Settings',thH:'🎨 Pick a theme',wxH:'🌦️ Game weather & time',gCtl:'🎮 Controls',gDisp:'🖥️ Screen',gSnd:'🔊 Sound',gMap:'🗺️ Map',gGame:'🎯 Game',gOth:'💾 Other',kbT:'⌨️ Keyboard & mouse guide',thN:i=>['🌃 Night City','🌅 Sunset','🌊 Ocean','🌿 Forest','🍬 Candy','⚫ Midnight'][i],ctsL:i=>'🔲 Button size: '+['Small','Medium','Large'][i],ctlL:v=>v?'↕️ Layout: vertical':'↔️ Layout: horizontal',kg1:'Steer',kg2:'Gas / boost',kg3:'Brake',kg4:'Horn',kg5:'Emoji',kg6:'Pause',kg7:'Zoom',kg8:'Mouse: move to steer · left click gas · right click brake',profB:'💾 Save / load profile',profH:'💾 Your profile code',profNote:'Copy this code and keep it. On a new phone or computer, paste it here and tap Load to get everything back (points, coins, cars, records).',profCopy:'📋 Copy',profLoad:'📥 Load this code',profOk:'✅ Loaded!',profBad:'❌ Code is not valid',zIn:'🔍 Zoom in',zOut:'🔎 Zoom out',mapOpenB:'🗺️ Open map & pick route',mapPick:'✔ Take this route',mapPlay:'▶ Play now',mapKm:n=>n.toFixed(1)+' km',mapTip:'Drag to move, pinch to zoom, tap a number to pick a stage',nitroL:'Nitro',wreckT:'💥 Car wrecked! New car (3 lives, −15 fuel)',polT:'🚔 Police! Slow down!',polStop:'🚔 Pull over!',polOk:'👍 OK, drive safe',polFine:n=>'📝 Fine −'+n+' 🪙',polGo:'🚔 You may go, speed limit is 120!',stgPick:'📍 Pick stage',pickH:'📍 Pick a stage',ptsT:n=>'⭐ Points: '+n,need:n=>'🔒 Needs '+n+' points',closeT:'✖ Close',rankLine:(r,n)=>'🏁 You finished '+r+' of '+n,lifeT:'❤️ +1 life!',gT:'🚗 Choose your vehicle',gOk:'✔ Race with this one',gHint:'Drag to spin ↔',startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
  bestLine:s=>'Best on this stage: '+s+' s',resTitle:n=>'Race '+n+' / 5',finT:s=>'finished '+s+' s',distM:m=>m+' m',outT:m=>'out, '+m+' m',hitsN:h=>h+' crashes',
  newBest:'🎉 New best time!',series:'Series',champ:n=>n+' wins the series!',draw:'Series draw!',winner:n=>'Winner: '+n+' 🏆',doneBest:s=>'Finished! Time '+s+' s 🏆 New best!',
  outMsg:"You're out. Watch the others...",nitroT:'NITRO!',
@@ -226,7 +227,7 @@ it:{sub:'40 livelli, 3 vite e un serbatoio. Arriva al traguardo prima del tuo am
  over:m=>'Game over 💥 Hai percorso '+m+' m.',dry:m=>'Carburante finito ⛽ Hai percorso '+m+' m.',done:s=>'Traguardo! Tempo: '+s+' s 🏆',
  rayan:"RAYAN RISTORANTE",rgym:"RAYAN PALESTRA",rgarage:"RAYAN OFFICINA",rcafe:"RAYAN CAFFÈ",rbarber:"RAYAN BARBIERE",rmarket:"RAYAN MERCATO",rpizza:"RAYAN PIZZERIA",rcorp:"RAYAN CORPORATION",rintl:"RAYAN INTERNATIONAL",rair:"RAYAN AEROPORTO",rbank:"RAYAN BANCA",rhotel:"RAYAN HOTEL",rschool:"RAYAN SCUOLA",rpharm:"RAYAN FARMACIA",rbakery:"RAYAN PANETTERIA",rmobile:"RAYAN NEGOZIO MOBILE",rcinema:"RAYAN CINEMA",rhosp:"RAYAN OSPEDALE",tea:'TÈ',finish:'ARRIVO',
  pauseT:'⏸ Pausa',pnote:'Le gare online non si fermano!',resume:'▶ Riprendi',restart:'🔁 Ricomincia',leave:'🏠 Esci al menu',stageDone:n=>'🏆 Livello '+n+' completato!',allDone:'🎉 Tutti i 40 livelli completati! Sei il campione!',nextLv:n=>'▶ Livello successivo ('+n+')',replay:'🔁 Rigioca questo livello',retry:'🔁 Riprova',startOver:'▶ Ricomincia da capo',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Carburante finito',rtaxi:'TAXI DI RAYAN',rhome:'CASA DI RAYAN',villa:'VILLA DI RAYAN',mapOn:'🗺️ Modalità mappa: ON (lenta, breve)',realOn:'🏙️ Strade vere di Roma: ON',realOff:'🏙️ Strade vere di Roma: OFF',realL:'⏳ Carico la mappa...',realF:'⚠️ Mappa non caricata (riprova)',realT:m=>'🏙️ Strade vere di Roma '+(m/1000).toFixed(1).replace('.',',')+' km',mapOff:'🗺️ Modalità mappa: OFF',leftT:'restano',mapT:m=>'🗺️ Percorso '+(m/1000).toFixed(1).replace('.',',')+' km',ctrl0:'🎮 Comandi: pulsanti',ctrl1:'👆 Comandi: trascina',ctrl2:'🖱️ Mouse + ⌨️ Tastiera',ctrl3:'📱 Inclina il telefono',dedic:'',dl:'⬇️ Scarica il gioco',dldone:'Download avviato ✅ lo trovi in File / Download',share:'📲 Invia il link a un amico',shareTxt:'Sfidami a Street Runner! 🏁',copied:'Link copiato ✅ mandalo al tuo amico',shopb:'🛒 Negozio',shopH:'🛒 Negozio auto',up0:'🔧 Motore (più velocità)',up1:'⛽ Serbatoio grande (consuma meno)',up2:'🛞 Pneumatici migliori (sterzo più facile)',up3:'🛡️ Carrozzeria rinforzata (protezione più lunga)',maxL:'MAX',closeB:'Chiudi',gotC:c=>'+'+c+' 🪙 monete guadagnate',lbT:'🏆 Migliori tempi di questo livello',slipT:'🌧️ Strada scivolosa!',bossT:'👹 Arriva il boss!',bridgeT:'🌉 Ponte!',pwaHint:'📲 Per tenerlo come app: pulsante Condividi di Safari → "Aggiungi alla schermata Home"',kbhint:'💻 Computer: tastiera ← → per sterzare, ↑ o Spazio per accelerare, ↓ freno, H clacson · Mouse: muovilo per sterzare, clic sinistro acceleratore, clic destro freno, clic centrale clacson',gfx1:'✨ Grafica: alta',gfx0:'⚡ Grafica: bassa',snd1:'🔊 Audio',snd0:'🔇 Audio disattivato',pname:'Il tuo nome',
- skin:i=>['Racer blu','Racer rosso','Taxi di Dacca','Pick-up verde','Baby taxi (CNG)','Auto della polizia','Taxi di Rayan','Autobus','Camion','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Meteo: ',wxN:i=>['Auto','Sole','Tramonto','Notte','Pioggia','Temporale','Nebbia','Neve','Ciclo giorno-notte'][i],musOn:'🎵 Musica: ON',musOff:'🎵 Musica: OFF',easyOn:'🧒 Modalità facile: ON',easyOff:'🧒 Modalità facile: OFF',dayB:'📅 Sfida del giorno',dayDone:'📅 Sfida del giorno ✅',dayBonus:'📅 Sfida vinta! +200 🪙 +300 ⭐',diagB:'🔧 Tutto a posto?',diagT:'🔧 Controllo',colT:'🎨 Colore',plateT:'Targa',needS:n=>'🔒 Servono '+n+' ⭐',finT:'Grazie Rayan ❤️',setH:'⚙️ Impostazioni',thH:'🎨 Scegli un tema',wxH:'🌦️ Meteo e ora del gioco',gCtl:'🎮 Comandi',gDisp:'🖥️ Schermo',gSnd:'🔊 Audio',gMap:'🗺️ Mappa',gGame:'🎯 Gioco',gOth:'💾 Altro',kbT:'⌨️ Guida tastiera e mouse',thN:i=>['🌃 Città di notte','🌅 Tramonto','🌊 Oceano','🌿 Foresta','🍬 Caramella','⚫ Mezzanotte'][i],ctsL:i=>'🔲 Dimensione tasti: '+['Piccola','Media','Grande'][i],ctlL:v=>v?'↕️ Disposizione: verticale':'↔️ Disposizione: orizzontale',kg1:'Sterza',kg2:'Gas / turbo',kg3:'Freno',kg4:'Clacson',kg5:'Emoji',kg6:'Pausa',kg7:'Zoom',kg8:'Mouse: muovi per sterzare · clic sinistro gas · clic destro freno',profB:'💾 Salva / carica profilo',profH:'💾 Il tuo codice profilo',profNote:'Copia questo codice e conservalo. Su un nuovo telefono o computer incollalo qui e tocca Carica per riavere tutto (punti, monete, auto, record).',profCopy:'📋 Copia',profLoad:'📥 Carica questo codice',profOk:'✅ Caricato!',profBad:'❌ Codice non valido',zIn:'🔍 Zoom +',zOut:'🔎 Zoom −',mapOpenB:'🗺️ Apri mappa e scegli il percorso',mapPick:'✔ Prendi questo percorso',mapPlay:'▶ Gioca ora',mapKm:n=>n.toFixed(1).replace('.',',')+' km',mapTip:'Trascina per spostare, pizzica per zoom, tocca un numero per scegliere il livello',stgPick:'📍 Scegli livello',pickH:'📍 Scegli un livello',ptsT:n=>'⭐ Punti: '+n,need:n=>'🔒 Servono '+n+' punti',closeT:'✖ Chiudi',rankLine:(r,n)=>'🏁 Sei arrivato '+r+'° su '+n,lifeT:'❤️ +1 vita!',gT:'🚗 Scegli il tuo veicolo',gOk:'✔ Corro con questo',gHint:'Trascina per ruotare ↔',startRace:'Via ▶',lobbyH:n=>n+(n===1?' giocatore':' giocatori')+' nella stanza. Si parte!',lobbyG:"Sei dentro! L'host avvierà la gara...",
+ skin:i=>['Racer blu','Racer rosso','Taxi di Dacca','Pick-up verde','Baby taxi (CNG)','Auto della polizia','Taxi di Rayan','Autobus','Camion','Rayan Gold','Rayan GT'][i],wxL:'🌦️ Meteo: ',wxN:i=>['Auto','Sole','Tramonto','Notte','Pioggia','Temporale','Nebbia','Neve','Ciclo giorno-notte'][i],musOn:'🎵 Musica: ON',musOff:'🎵 Musica: OFF',easyOn:'🧒 Modalità facile: ON',easyOff:'🧒 Modalità facile: OFF',dayB:'📅 Sfida del giorno',dayDone:'📅 Sfida del giorno ✅',dayBonus:'📅 Sfida vinta! +200 🪙 +300 ⭐',diagB:'🔧 Tutto a posto?',diagT:'🔧 Controllo',colT:'🎨 Colore',plateT:'Targa',needS:n=>'🔒 Servono '+n+' ⭐',finT:'Grazie Rayan ❤️',lgH:'🔐 Accedi (salvataggio cloud)',lgNote:'Inserisci nome e PIN di 4+ cifre. Il profilo viene cifrato e salvato online. Il PIN dimenticato non si recupera.',lgName:'Nome',lgPin:'PIN',lgIn:'Accedi / carica',lgSave:'Salva ora',lgOut:'Esci',lgOk:'✅ Accesso eseguito',lgNew:'✅ Nuovo profilo salvato',lgSv:'☁️ Salvato',lgErr:'❌ Problema di rete o PIN errato',lgBad:'Inserisci nome e PIN di 4+ cifre',lgB:'🔐 Accedi',setH:'⚙️ Impostazioni',thH:'🎨 Scegli un tema',wxH:'🌦️ Meteo e ora del gioco',gCtl:'🎮 Comandi',gDisp:'🖥️ Schermo',gSnd:'🔊 Audio',gMap:'🗺️ Mappa',gGame:'🎯 Gioco',gOth:'💾 Altro',kbT:'⌨️ Guida tastiera e mouse',thN:i=>['🌃 Città di notte','🌅 Tramonto','🌊 Oceano','🌿 Foresta','🍬 Caramella','⚫ Mezzanotte'][i],ctsL:i=>'🔲 Dimensione tasti: '+['Piccola','Media','Grande'][i],ctlL:v=>v?'↕️ Disposizione: verticale':'↔️ Disposizione: orizzontale',kg1:'Sterza',kg2:'Gas / turbo',kg3:'Freno',kg4:'Clacson',kg5:'Emoji',kg6:'Pausa',kg7:'Zoom',kg8:'Mouse: muovi per sterzare · clic sinistro gas · clic destro freno',profB:'💾 Salva / carica profilo',profH:'💾 Il tuo codice profilo',profNote:'Copia questo codice e conservalo. Su un nuovo telefono o computer incollalo qui e tocca Carica per riavere tutto (punti, monete, auto, record).',profCopy:'📋 Copia',profLoad:'📥 Carica questo codice',profOk:'✅ Caricato!',profBad:'❌ Codice non valido',zIn:'🔍 Zoom +',zOut:'🔎 Zoom −',mapOpenB:'🗺️ Apri mappa e scegli il percorso',mapPick:'✔ Prendi questo percorso',mapPlay:'▶ Gioca ora',mapKm:n=>n.toFixed(1).replace('.',',')+' km',mapTip:'Trascina per spostare, pizzica per zoom, tocca un numero per scegliere il livello',nitroL:'Nitro',wreckT:'💥 Auto distrutta! Auto nuova (3 vite, −15 carburante)',polT:'🚔 Polizia! Rallenta!',polStop:'🚔 Fermati!',polOk:'👍 Ok, guida piano',polFine:n=>'📝 Multa −'+n+' 🪙',polGo:'🚔 Puoi andare, limite 120!',stgPick:'📍 Scegli livello',pickH:'📍 Scegli un livello',ptsT:n=>'⭐ Punti: '+n,need:n=>'🔒 Servono '+n+' punti',closeT:'✖ Chiudi',rankLine:(r,n)=>'🏁 Sei arrivato '+r+'° su '+n,lifeT:'❤️ +1 vita!',gT:'🚗 Scegli il tuo veicolo',gOk:'✔ Corro con questo',gHint:'Trascina per ruotare ↔',startRace:'Via ▶',lobbyH:n=>n+(n===1?' giocatore':' giocatori')+' nella stanza. Si parte!',lobbyG:"Sei dentro! L'host avvierà la gara...",
  bestLine:s=>'Record di questo livello: '+s+' s',resTitle:n=>'Gara '+n+' / 5',finT:s=>'arrivo '+s+' s',distM:m=>m+' m',outT:m=>'fuori, '+m+' m',hitsN:h=>h+(h===1?' urto':' urti'),
  newBest:'🎉 Nuovo record!',series:'Serie',champ:n=>n+' vince la serie!',draw:'Serie in parità!',winner:n=>'Vincitore: '+n+' 🏆',doneBest:s=>'Traguardo! Tempo: '+s+' s 🏆 Nuovo record!',
  outMsg:'Sei fuori. Guarda gli altri...',nitroT:'NITRO!',
@@ -301,6 +302,27 @@ $('profb').onclick=()=>{$('pcode').value=profExport();$('pmsg').textContent='';$
 $('px').onclick=()=>$('prof').classList.add('hide');
 $('pcopy').onclick=async()=>{const t=$('pcode');t.select();try{await navigator.clipboard.writeText(t.value);$('pmsg').textContent='✅'}catch(e){try{document.execCommand('copy');$('pmsg').textContent='✅'}catch(e2){}}};
 $('pload').onclick=()=>{if(profImport($('pcode').value)){$('pmsg').textContent=tr('profOk');setTimeout(()=>location.reload(),700)}else $('pmsg').textContent=tr('profBad')};
+const CL={k:null,id:null,name:ls('rdlogin')||'',pin:null,t:0};
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function clKeys(n,p){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('sr1:'+n.toLowerCase().trim()),iterations:150000},km,512));
+  CL.id=[...bits.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join('');CL.k=await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['encrypt','decrypt'])}
+async function clEnc(txt){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},CL.k,new TextEncoder().encode(txt));const o=new Uint8Array(12+ct.byteLength);o.set(iv);o.set(new Uint8Array(ct),12);return b64(o)}
+async function clDec(s){const o=ub64(s);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.slice(0,12)},CL.k,o.slice(12)))}
+const clTopic=()=>'srprof/v1/'+CL.id;
+function clFetch(url){return new Promise(res=>{let done=false,m;const fin=v=>{if(done)return;done=true;try{m.end(true)}catch(e){}res(v)};try{m=mqtt.connect(url,{clientId:'srp'+Math.random().toString(36).slice(2,9),clean:true,connectTimeout:5000,reconnectPeriod:0});m.on('connect',()=>m.subscribe(clTopic(),{qos:1}));m.on('message',(t,p)=>{try{fin(JSON.parse(p.toString()))}catch(e){fin(null)}});m.on('error',()=>fin(undefined));setTimeout(()=>fin(null),3500)}catch(e){fin(undefined)}})}
+function clPut(url,payload){return new Promise(res=>{let done=false,m;const fin=v=>{if(done)return;done=true;setTimeout(()=>{try{m.end(true)}catch(e){}},300);res(v)};try{m=mqtt.connect(url,{clientId:'srp'+Math.random().toString(36).slice(2,9),clean:true,connectTimeout:5000,reconnectPeriod:0});m.on('connect',()=>m.publish(clTopic(),payload,{qos:1,retain:true},()=>fin(true)));m.on('error',()=>fin(false));setTimeout(()=>fin(false),5000)}catch(e){fin(false)}})}
+async function clSave(){if(!CL.k)return false;const body=JSON.stringify({ts:Date.now(),d:await clEnc(profExport())});const r=await Promise.all(BROKERS.map(u=>clPut(u,body)));return r.some(x=>x)}
+let clTm=0;function clAuto(){if(!CL.k)return;clearTimeout(clTm);clTm=setTimeout(()=>{clSave()},2500)}
+async function clLogin(n,p){await clKeys(n,p);const rs=await Promise.all(BROKERS.map(clFetch));if(rs.every(x=>x===undefined))return 'err';let best=null;for(const x of rs)if(x&&x.d&&(!best||x.ts>best.ts))best=x;
+  if(!best){await clSave();return 'new'}
+  let txt;try{txt=await clDec(best.d)}catch(e){return 'bad'}
+  profImport(txt);return 'ok'}
+function lgShow(){$('lgn').value=CL.name;$('lgn').placeholder=tr('lgName');$('lgp').placeholder=tr('lgPin');$('lgp').value='';$('lgm').textContent=CL.k?'✅ '+CL.name:'';$('lg').classList.remove('hide')}
+$('lgb').onclick=lgShow;$('lgx').onclick=()=>$('lg').classList.add('hide');
+$('lgin').onclick=async()=>{const n=$('lgn').value.trim(),p=$('lgp').value.trim();if(!n||p.length<4||!window.crypto||!crypto.subtle){$('lgm').textContent=tr('lgBad');return}$('lgm').textContent='⏳';
+  try{const r=await clLogin(n,p);if(r==='err'||r==='bad'){CL.k=null;$('lgm').textContent=tr('lgErr');return}ls('rdlogin',n);CL.name=n;$('lgm').textContent=r==='new'?tr('lgNew'):tr('lgOk');if(r==='ok')setTimeout(()=>location.reload(),800)}catch(e){$('lgm').textContent=tr('lgErr')}};
+$('lgsv').onclick=async()=>{if(!CL.k){$('lgm').textContent=tr('lgBad');return}$('lgm').textContent='⏳';$('lgm').textContent=(await clSave())?tr('lgSv'):tr('lgErr')};
+$('lgout').onclick=()=>{CL.k=null;CL.id=null;$('lgm').textContent='';$('lg').classList.add('hide')};
 const UITH=[{id:'night',mbg:'radial-gradient(#0008,#000d)',acc:'#ffb300',acct:'#111',pan:'#0b0b1f',pv:'linear-gradient(135deg,#0b0b1f,#283593)'},
 {id:'sunset',mbg:'linear-gradient(160deg,#3b1055ee,#ff6a2acc)',acc:'#ffd54f',acct:'#2a0f3d',pan:'#2a0f3d',pv:'linear-gradient(135deg,#3b1055,#ff6a2a)'},
 {id:'ocean',mbg:'linear-gradient(160deg,#032b4bee,#00b4d8bb)',acc:'#00e5ff',acct:'#00263a',pan:'#03253f',pv:'linear-gradient(135deg,#032b4b,#00b4d8)'},
@@ -436,7 +458,7 @@ function renderRes(){
   if(R.res.length>1){mk('div',tr('series')+': '+R.res.map(r=>r.name+' '+num(R.wins[r.pid]||0)).join(' · '),'font-size:14px;margin-top:6px;opacity:.9');
     if(R.champ)mk('div','🏆 '+(R.champ.length>1?tr('draw'):tr('champ',names[R.champ[0]]||'?')),'font-weight:800;color:#ffd54f;margin-top:4px')}
 }
-function endSolo(k,a,win){
+function endSolo(k,a,win){try{setTimeout(()=>{if(typeof clAuto==='function')clAuto()},1500)}catch(e){}
   if(!running)return;running=false;engineSet(0,false,false);camD=0;
   const prev=stage;let nb=false;const dbo=daily&&win&&ls('rdday')!==String(daily);if(dbo)ls('rdday',String(daily));addCoins(earnFor(me.pos,win,false)+(dbo?200:0));const pg=ptsFor(me.pos,win,lastRank,lastN)+(dbo?300:0);addPts(pg);if(win){nb=recordBest(+a);nextStage()}
   build(1+Math.random()*1e9|0);
@@ -471,6 +493,7 @@ function leaveToMenu(){
   online=false;isHost=false;conns=[];conn=null;peer=null;others={};roster=[0];myPid=0;camD=0;raceNo=1;wins={};lastRes=null;
   build(1+Math.random()*1e9|0);showMenu('main');say('sub');dbg('');
 }
+$('N').addEventListener('pointerdown',e=>{e.preventDefault();useNitro()});
 $('pausb').onclick=()=>pauseGame();$('presume').onclick=resumeGame;$('pleave').onclick=leaveToMenu;$('leave').onclick=leaveToMenu;
 $('prestart').onclick=()=>{$('pause').classList.add('hide');paused=false;running=false;soloGo()};
 addEventListener('popstate',()=>{if(running){pauseGame();try{history.pushState({g:1},'')}catch(e){}}});
@@ -567,6 +590,7 @@ const kn=e=>kmap[e.key]||kmap[(e.key||'').toLowerCase()];
 onkeydown=e=>{if(e.key==='Escape'||e.key==='p'||e.key==='P'){if(running){paused||!$('pause').classList.contains('hide')?resumeGame():pauseGame()}else if(!$('endp').classList.contains('hide'))leaveToMenu();return}
   if((e.key==='Enter'||e.key==='n'||e.key==='N')&&!running&&!$('endp').classList.contains('hide')&&endPrimary){endPrimary.click();return}
   if(paused)return;
+  if(running&&(e.key==='n'||e.key==='N')){useNitro();return}
   if(e.key>='1'&&e.key<='5')sendEmo(EMO[+e.key-1]);const k=kn(e);if(k){keys[k]=1;if(running&&e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()}};onkeyup=e=>{const k=kn(e);if(k)keys[k]=0};
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;mB=0});
 let mX=null,mB=0;
@@ -604,7 +628,7 @@ const RWof=s=>1300-(Math.min(s,13)-1)*45,HWof=s=>RWof(s)/2,lanesOf=s=>RWof(s)>=1
 const VT={car:{w:330,l:800},riks:{w:230,l:600},auto:{w:290,l:650},bus:{w:380,l:1500},truck:{w:370,l:1300},police:{w:330,l:800},rtaxi:{w:330,l:800},cow:{w:450,l:600,cw:400},goat:{w:260,l:350,cw:220},person:{w:300,l:250,cw:130}};
 const CC=['#d81b8c','#43a047','#fb8c00','#8e24aa','#00acc1','#fdd835','#e0e0e0','#ef5350','#3949ab'];
 let mapMode=false;try{mapMode=localStorage.getItem('rdmap')!=='0'}catch(e){}
-let mapPts=[],VN=1,zm=Math.min(1.4,Math.max(.7,+ls('rdzm')||1));
+let SPD={c:6500,b:11000,n:14500},pol={ph:0,cool:15,hT:0,t:0,n:0,car:null,hold:false},mapPts=[],VN=1,zm=Math.min(1.4,Math.max(.7,+ls('rdzm')||1));
 function setZoom(v){zm=Math.min(1.4,Math.max(.7,Math.round(v*100)/100));ls('rdzm',String(zm));applyOpts()}
 let wx=ls('rdwx')||'auto',wxk='',dayT0=0,easy=ls('rdeasy')==='1',daily=0,musicOn=ls('rdmus')!=='0',musT=null,musI=0,sqT=0,botT=0,myColor=ls('rdcol')||'',myPlate=ls('rdplate')||'RAYAN';
 const WXL=['auto','sun','sunset','night','rain','storm','fog','snow','cycle'];
@@ -636,7 +660,7 @@ function theme(){
 }
 function build(seed){
   theme();
-  const ez=easy&&!online,r=rng(seed),n=lanesOf(stage);segs=[];FINSEG=mapMode?700+stage*25:1200+Math.min(stage,16)*150;VN=mapMode?.21:1;
+  const ez=easy&&!online,r=rng(seed),n=lanesOf(stage);segs=[];FINSEG=mapMode?900+stage*30:1200+Math.min(stage,16)*150;VN=mapMode?.427:1;SPD=mapMode?{c:6500,b:8460,n:10410}:{c:6500,b:11000,n:14500};
   const lastY=()=>segs.length?segs[segs.length-1].y2:0;
   const add=(c,y)=>{segs.push({i:segs.length,y1:lastY(),y2:y,curve:c,k:(segs.length/3|0)&1,p1:{},p2:{}})};
   const road=(en,ho,le,c,hill)=>{const sy=lastY(),ey=sy+hill*SEG,tot=en+ho+le;let q;
@@ -665,7 +689,7 @@ function build(seed){
     const li=r()*n|0;add2(z,li);
     if(n>=3&&stage>=5&&r()<.25)add2(z+r()*600-300,(li+1+(r()*(n-1)|0))%n);
   }
-  for(let z=(3000+r()*1500)*SEG/10;z<FINZ-4000;z+=(420+Math.min(stage,16)*20)*SEG*(mapMode?.4:1)+r()*40*SEG)pick.push({z,u:lane(r()*n|0),got:false,k:'fuel'});
+  for(let z=(3000+r()*1500)*SEG/10;z<FINZ-4000;z+=(420+Math.min(stage,16)*20)*SEG*(mapMode?.9:1)+r()*40*SEG)pick.push({z,u:lane(r()*n|0),got:false,k:'fuel'});
   for(let z=18000+r()*12000;z<FINZ-4000;z+=22000+r()*14000)pick.push({z,u:lane(r()*n|0),got:false,k:'nitro'});
   for(let z=40000+r()*20000;z<FINZ-6000;z+=70000+r()*30000)pick.push({z,u:lane(r()*n|0),got:false,k:'life'});
   if(stage>=3&&!ez)for(let z=PLZ+16000;z<FINZ-6000;z+=Math.max(14000,26000-stage*900)+r()*9000)
@@ -980,7 +1004,7 @@ function draw(){
     if(lit.length){g.globalCompositeOperation='lighter';for(const [x,y,rd,cc] of lit){const q=g.createRadialGradient(x,y,2,x,y,rd);q.addColorStop(0,(cc||'#ffe9a0')+'88');q.addColorStop(1,(cc||'#ffe9a0')+'00');g.fillStyle=q;g.fillRect(x-rd,y-rd,2*rd,2*rd)}g.globalCompositeOperation='source-over'}
     if(pal.night){const q=g.createLinearGradient(0,cxy[1]-20,0,cxy[1]-330);q.addColorStop(0,'#fff8c477');q.addColorStop(1,'#fff8c400');g.fillStyle=q;g.beginPath();g.moveTo(cxy[0]-16,cxy[1]-30);g.lineTo(cxy[0]-80,cxy[1]-330);g.lineTo(cxy[0]+80,cxy[1]-330);g.lineTo(cxy[0]+16,cxy[1]-30);g.fill()}
     if(gfx&&me.v>8500){g.fillStyle='#ffffff30';const cx0=cxy[0];for(let i=0;i<12;i++)g.fillRect(cx0-130+Math.random()*260,Math.random()*640,2,50+Math.random()*40)}}
-  if(VIEW2D&&running)wxFX();
+  if(VIEW2D&&running){wxFX();gfxFX()}
   g.restore();
   if(running){
     if(pal.night&&!VIEW2D){const q=g.createLinearGradient(0,590,0,Y0+30);q.addColorStop(0,'#fff8c470');q.addColorStop(1,'#fff8c400');g.fillStyle=q;g.beginPath();g.moveTo(170,590);g.lineTo(60,Y0+30);g.lineTo(340,Y0+30);g.lineTo(230,590);g.fill()}
@@ -1018,13 +1042,14 @@ function drawMini(){
 function hud(){
   if(mapMode)drawMini();
   const km=mapMode?Math.round(me.v*VN*.036):Math.round(me.v/45),ol=Object.values(others).filter(o=>!o.bot);
-  rr(118,6,178,96+22*ol.length,12,'#000a');g.textAlign='left';g.fillStyle='#fff';g.font='bold 15px system-ui';
+  rr(118,6,178,120+22*ol.length,12,'#000a');g.textAlign='left';g.fillStyle='#fff';g.font='bold 15px system-ui';
   g.fillText(me.name+' · '+num(me.pos/100|0)+' '+tr('m'),126,28,164);g.font='14px system-ui';g.fillText('❤️'.repeat(Math.max(0,me.lives)),126,50);
   let y=62;g.font='bold 13px system-ui';
   for(const o of ol){g.fillStyle=o.out?'#ff8a80':'#fff';g.fillText((o.name||'P')+': '+num((o.d||0)/100|0)+' '+tr('m')+'  '+(o.out?'💥':'❤️'.repeat(Math.max(0,o.lives||0))),126,y+10,164);y+=22}
   const low=me.fuel<25&&(t*4|0)%2;
   g.font='bold 12px system-ui';g.fillStyle=low?'#ff5252':'#fff';g.fillText('⛽ '+tr('fuel'),126,y+11);
   rr(180,y,108,14,7,'#fff3');rr(180,y,Math.max(0,1.08*me.fuel),14,7,me.fuel<25?'#ff5252':me.fuel<50?'#ffb300':'#69f0ae');
+  g.fillStyle=me.nch>0?'#ffab40':'#fff7';g.font='bold 12px system-ui';g.fillText('🔥 '+tr('nitroL')+' ×'+me.nch+'  (N)',126,y+38);
   rr(300,6,94,56,14,'#000b');g.textAlign='center';g.fillStyle=km>200?'#ff5252':'#69f0ae';g.font='bold 28px system-ui';g.fillText(num(km),347,37);
   g.fillStyle='#fff';g.font='11px system-ui';g.fillText('km/h',347,53);
   {const nn=Object.keys(others).length+1;if(nn>1){const rk=myRank();rr(300,92,94,26,13,'#000b');g.fillStyle=rk===1?'#ffd54f':'#fff';g.font='bold 15px system-ui';g.fillText((rk===1?'🥇':'🏁')+' '+rk+' / '+nn,347,110)}}
@@ -1064,7 +1089,7 @@ const angAt=zr=>Math.atan((xAt(zr+SEG*.5)-xAt(zr-SEG*.5))*KX*CKC/(SEG*SC));
 const VTD={car:{w:44,l:84},riks:{w:34,l:72},auto:{w:42,l:70},bus:{w:56,l:150},truck:{w:54,l:130},pick:{w:44,l:84}};
 function drawVehTD(ty,col,x,y,ang,alpha,o,wW,lW){
   let t2=ty,o2=o||{};if(ty==='police'){t2='car';o2=Object.assign({police:1},o2)}else if(ty==='rtaxi'){t2='car';o2=Object.assign({taxi:1},o2)}
-  const d=VTD[t2]||VTD.car;g.save();g.translate(x,y);g.rotate(ang);g.globalAlpha=alpha;g.scale(wW*KX/d.w,lW*SC/d.l);vehicle(t2,col,o2);
+  const d=VTD[t2]||VTD.car;g.save();g.translate(x,y);g.rotate(ang);g.globalAlpha=alpha;g.scale(wW*KX/d.w,lW*SC/d.l);g.globalAlpha=alpha*.3;rr(-d.w/2+3,-d.l/2+6,d.w,d.l,9,'#000');g.globalAlpha=alpha;vehicle(t2,col,o2);
   if(o2.plate){rr(-12,d.l/2-12,24,9,2,'#fafafa');g.fillStyle='#111';g.font='bold 6.5px system-ui';g.textAlign='center';g.fillText(String(o2.plate).slice(0,8),0,d.l/2-5.2)}
   g.restore();
 }
@@ -1148,7 +1173,7 @@ function render2(P,px){
       drawVehTD(c.ty,c.c,x,y,angAt(zr),1,{},c.w,c.l);
       if(dark)lit.push([x,y-c.l*SC/2-10,50]);
       if(c.boss||c.label){const lbT=c.boss?'👹 BOSS':tr('rtaxi');g.save();g.font='bold 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#000b';g.strokeText(lbT,x,y-c.l*SC/2-8);g.fillStyle=c.boss?'#ff5252':'#ffd54f';g.fillText(lbT,x,y-c.l*SC/2-8);g.restore()}
-      if(c.ty==='police'&&zr<4200&&zr>-800){const bl=(performance.now()/180|0)%2;lit.push([x+(bl?-14:14),y-10,64,bl?'#ff2d2d':'#2d6bff'])}}
+      if(c.ty==='police'&&(zr<4200&&zr>-800||c.chase&&zr>-5000&&zr<6000)){const bl=(performance.now()/180|0)%2;lit.push([x+(bl?-14:14),y-10,64,bl?'#ff2d2d':'#2d6bff'])}}
     const rv=Object.values(others);if(ghost&&count<=0&&gh.dd<FINSEG*SEG+1500)rv.push(gh);
     for(const o of rv){if(o.dd===undefined)continue;const zr=o.dd+PLZ-pz,y=PYS-zr*SC;if(y<-120-ZE||y>860)continue;const x=xcAt(zr)+o.ux*HWp;
       skinTD(o.skin|0,x,y,angAt(zr),o.ghost?.5:.9,{plate:o.pl},o.col);
@@ -1167,7 +1192,8 @@ function player2(){
   if((keys.B||nit)&&!keys.S&&count<=0&&me.fuel>0&&!me.out&&!me.done)for(const dx of[-11,11]){
     g.fillStyle=nit?'#40c4ff':'#ff9100';g.beginPath();g.moveTo(x+dx-6,y+40);g.lineTo(x+dx,y+60+Math.random()*(nit?34:18));g.lineTo(x+dx+6,y+40);g.fill();
     g.fillStyle=nit?'#e1f5fe':'#ffee58';g.beginPath();g.moveTo(x+dx-3,y+40);g.lineTo(x+dx,y+50+Math.random()*10);g.lineTo(x+dx+3,y+40);g.fill()}
-  skinTD(me.skin,x,y,ang,me.safe>0&&(me.safe*10|0)%2?.35:1,{brake:keys.S&&!me.out,plate:myPlate},myColor);
+  skinTD(me.skin,x,y,ang,1,{brake:keys.S&&!me.out,plate:myPlate},myColor);
+  if(me.safe>0&&!me.out){g.save();g.globalAlpha=Math.min(.6,me.safe*.5);g.strokeStyle='#7fe9ff';g.lineWidth=3;g.beginPath();g.ellipse(x,y,36,58,ang,0,7);g.stroke();g.restore()}
   if(me.lives<3&&!me.out){g.save();g.translate(x,y);g.rotate(ang);g.globalAlpha=.55;g.strokeStyle='#111';g.lineWidth=1.6;
     g.beginPath();g.moveTo(-14,-30);g.lineTo(-6,-22);g.moveTo(10,-14);g.lineTo(17,-6);g.moveTo(-16,14);g.lineTo(-8,20);g.stroke();
     if(me.lives<2){g.fillStyle='#000';g.globalAlpha=.3;g.beginPath();g.ellipse(-8,-8,10,16,.3,0,7);g.fill();g.beginPath();g.ellipse(12,18,8,10,0,0,7);g.fill();g.globalAlpha=.85;g.strokeStyle='#ffee58';g.lineWidth=1.5;if(Math.random()<.5){g.beginPath();g.moveTo(-4,30);g.lineTo(-10+Math.random()*12,38);g.stroke()}}
@@ -1185,6 +1211,18 @@ function wxFX(){
   if(k==='fog'){const [cx,cy]=carXY();const q=g.createRadialGradient(cx,cy-60,70,cx,cy-60,420);q.addColorStop(0,'rgba(225,232,238,0)');q.addColorStop(.5,'rgba(225,232,238,.55)');q.addColorStop(1,'rgba(225,232,238,.93)');g.fillStyle=q;g.fillRect(0,0,CW,CH)}
   if(k==='snow'){g.fillStyle='#fff';for(let i=0;i<130;i++){const x=((i*71.3+Math.sin(now*.8+i)*22)%420+420)%420,y=(i*37.9+now*(55+(i%4)*22))%760;g.globalAlpha=.55+(i%3)*.15;g.beginPath();g.arc(x,y,1.3+(i%3)*.8,0,7);g.fill()}g.globalAlpha=1;g.fillStyle='rgba(235,245,255,.10)';g.fillRect(0,0,CW,CH)}
   if(k==='cycle'){const ph=(dayT0+t/140)%1;let c=null;if(ph>.35&&ph<.5)c='rgba(255,110,0,'+((ph-.35)/.15*.26)+')';else if(ph>=.85)c='rgba(255,120,170,'+((1-ph)/.15*.2)+')';if(c){g.fillStyle=c;g.fillRect(0,0,CW,CH)}}
+}
+
+let gNoise=null,gVig=null;
+function gfxFX(){
+  if(!gfx)return;
+  const night=pal.night,k=wxk;
+  if(!gNoise){gNoise=document.createElement('canvas');gNoise.width=gNoise.height=128;const x=gNoise.getContext('2d'),im=x.createImageData(128,128);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=26}x.putImageData(im,0,0)}
+  const pat=g.createPattern(gNoise,'repeat');if(pat){g.save();g.translate(0,(me.pos*SC)%128);g.fillStyle=pat;g.globalAlpha=.55;g.fillRect(0,-128,CW,CH+256);g.restore()}
+  if(!night&&k!=='rain'&&k!=='storm'&&k!=='fog'){const now=performance.now()/1000;g.save();g.fillStyle='rgba(20,30,10,.07)';for(let i=0;i<3;i++){const cx=((i*173+now*14+me.pos*.004)%620)-110,cy=((i*251-now*9+me.pos*.01)%900+900)%900-80;g.beginPath();g.ellipse(cx,cy,120+i*30,70+i*16,.4,0,7);g.fill()}g.restore();
+    const q=g.createLinearGradient(0,0,CW,CH*.6);q.addColorStop(0,'rgba(255,244,200,.14)');q.addColorStop(1,'rgba(255,244,200,0)');g.fillStyle=q;g.fillRect(0,0,CW,CH)}
+  if(!gVig){const x=document.createElement('canvas');x.width=CW;x.height=CH;const c=x.getContext('2d'),q=c.createRadialGradient(CW/2,CH*.55,CH*.28,CW/2,CH*.55,CH*.75);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,10,.5)');c.fillStyle=q;c.fillRect(0,0,CW,CH);gVig=x}
+  const sv=Math.min(1,Math.max(0,(me.v*VN*.036-90)/90));g.globalAlpha=.7+.3*sv;g.drawImage(gVig,0,0);g.globalAlpha=1;
 }
 
 function sceneOld(o,y,xc,ww){
@@ -1431,7 +1469,22 @@ const MAPDEFS=[
   ar:[['Jaflong',900,-1100],['Tea Garden',-900,-400],['Mist Ridge',200,900],['Lalakhal',1200,700],['Pine Valley',-1100,1100]]},
  {id:'rm',bn:'রোম সেন্ত্রো (বানানো)',en:'Roma Centro (artificial)',it:'Roma Centro (inventata)',seed:67,sp:130,jit:.35,cv:28,hole:.1,diag:2,pre:['Via','Viale','Corso'],
   nm:['Roma','Verdi','Dante','Mazzini','Garibaldi','Appia','Aurelia','Portuense','Trastevere','Monteverde','Colosseo','Fontana','Giardino','Stazione','Mercato','Rinascimento','Liberta','Pace','Sole','Luna'],
-  ar:[['Trastevere',-300,-900],['Monteverde',-1200,300],['Portuense',-900,1200],['San Paolo',700,1300],['Centro',400,-300]]}];
+  ar:[['Trastevere',-300,-900],['Monteverde',-1200,300],['Portuense',-900,1200],['San Paolo',700,1300],['Centro',400,-300]]},
+ {id:'sa',bn:'সাহারা হাইওয়ে',en:'Sahara Highway',it:'Autostrada del Sahara',seed:73,sp:210,jit:0.2,cv:60,hole:0.04,diag:1,suf:['Highway', 'Road', 'Track', 'Route'],
+  nm:['Dune', 'Oasis', 'Camel', 'Nomad', 'Sirocco', 'Atlas', 'Tuareg', 'Mirage', 'Caravan', 'Sand', 'Palm', 'Dust', 'Sun', 'Erg', 'Hoggar', 'Tibesti', 'Siwa', 'Ghat', 'Agadez', 'Kufra'],
+  ar:[['Siwa Oasis', -1200, -1000], ['Agadez', 1300, -700], ['Kufra', -300, 1300], ['Dune Sea', 1000, 1100], ['Hoggar', 0, -100]]},
+ {id:'hm',bn:'হিমালয় পাস',en:'Himalaya Pass',it:'Passo dell Himalaya',seed:79,sp:140,jit:0.5,cv:50,hole:0.12,diag:3,suf:['Pass', 'Road', 'Trail', 'Ridge'],
+  nm:['Everest', 'Lhotse', 'Annapurna', 'Makalu', 'Manaslu', 'Dhaulagiri', 'Namche', 'Lukla', 'Gokyo', 'Tengboche', 'Pokhara', 'Thimphu', 'Paro', 'Sherpa', 'Yak', 'Prayer', 'Snow', 'Summit', 'Nanda', 'Kailash'],
+  ar:[['Namche', -900, -1100], ['Lukla', 1100, -400], ['Paro', -1000, 900], ['Summit Camp', 800, 1200], ['Pokhara', 0, 200]]},
+ {id:'am',bn:'আমাজন রোড',en:'Amazon Road',it:'Strada dell Amazzonia',seed:83,sp:155,jit:0.45,cv:44,hole:0.1,diag:2,suf:['Road', 'Trail', 'Way', 'Route'],
+  nm:['Manaus', 'Belem', 'Iquitos', 'Rio Negro', 'Tapajos', 'Jaguar', 'Toucan', 'Anaconda', 'Orchid', 'Canopy', 'Liana', 'Macaw', 'Piranha', 'Ceiba', 'Xingu', 'Madeira', 'Purus', 'Napo', 'Jurua', 'Tucuma'],
+  ar:[['Manaus', -1100, -800], ['Iquitos', 1200, -300], ['Rio Negro', 0, 1200], ['Canopy', -900, 900], ['Belem', 1000, 1000]]},
+ {id:'nl',bn:'নীল উপত্যকা',en:'Nile Valley',it:'Valle del Nilo',seed:89,sp:145,jit:0.3,cv:30,hole:0.08,diag:1,suf:['Road', 'Corniche', 'Street', 'Way'],
+  nm:['Cairo', 'Giza', 'Luxor', 'Aswan', 'Karnak', 'Memphis', 'Thebes', 'Edfu', 'Abydos', 'Dendera', 'Pharaoh', 'Papyrus', 'Sphinx', 'Pyramid', 'Delta', 'Felucca', 'Lotus', 'Ankh', 'Osiris', 'Horus'],
+  ar:[['Giza', -1100, -700], ['Luxor', 1100, -900], ['Aswan', -300, 1300], ['Karnak', 1200, 800], ['Cairo Centre', 0, 0]]},
+ {id:'fj',bn:'নরওয়ে ফিয়র্ড',en:'Norway Fjords',it:'Fiordi norvegesi',seed:97,sp:165,jit:0.4,cv:42,hole:0.09,diag:2,suf:['vegen', 'gata', 'Road', 'Way'],
+  nm:['Geiranger', 'Flam', 'Bergen', 'Tromso', 'Lofoten', 'Alesund', 'Stavanger', 'Nordkapp', 'Troll', 'Viking', 'Aurora', 'Glacier', 'Fjord', 'Midnight', 'Reindeer', 'Pine', 'Frost', 'Odin', 'Thor', 'Hamar'],
+  ar:[['Geiranger', -1000, -1000], ['Flam', 1200, -600], ['Bergen', -1200, 900], ['Lofoten', 900, 1200], ['Tromso', 100, -100]]}];
 const mapDef=id=>MAPDEFS.find(d=>d.id===id);
 const mapName=id=>{if(id==='rome')return({bn:'রোম (আসল, ইন্টারনেট)',en:'Rome (real, internet)',it:'Roma (vera, internet)'})[lang];const d=mapDef(id)||MAPDEFS[0];return d[lang]||d.en};
 const mapNameNow=()=>mapName(curMapId);
@@ -1462,10 +1515,10 @@ function start(seed){
   build(seed);parts=[];shake=0;t=0;count=3;sendT=0;running=true;flashT=0;
   for(const k in keys)keys[k]=0;steerV=0;
   const XS=[-.5,.5,0];
-  me={x:online?XS[myPid%3]:-.4,pos:0,v:0,lives:easy&&!online?5:3,safe:0,fuel:100,dry:0,tilt:0,hits:0,out:false,done:false,nitro:0,time:null,skin,name:myName(),slip:0,br:false};
+  me={x:online?XS[myPid%3]:-.4,pos:0,v:0,lives:easy&&!online?5:3,safe:0,fuel:100,dry:0,tilt:0,hits:0,out:false,done:false,nitro:0,nch:Math.min(5,Math.floor(pts/2500)),time:null,skin,name:myName(),slip:0,br:false};
   others={};if(online)for(const pid of roster)if(pid!==myPid)others[pid]={pid,u:XS[pid%3],ux:XS[pid%3],d:0,dd:0,lives:3,hits:0,out:false,skin:0,name:'P'+(pid+1)};
   if(!online||isHost)makeBots();lastRank=0;
-  dayT0=Math.random();camD=0;skyOff=0;engineOn();
+  polReset();dayT0=Math.random();camD=0;skyOff=0;engineOn();
   rec=[[0,Math.round(me.x*100)]];recT=0;ghost=loadGhost(stage);gh.skin=me.skin;gh.dd=0;gh.ux=me.x;myEmo=null;banner.t=0;$('earn').textContent='';
   if(mapMode)showBanner(RR?'🗺️ '+mapNameNow()+' · '+tr('mapKm',FINSEG*2/1000):tr('mapT',FINSEG*2));else if(rain)showBanner(tr('slipT'));
   $('menu').classList.add('hide');$('ctl').classList.remove('hide');$('emo').classList.toggle('hide',!online);$('pausb').classList.remove('hide');$('endp').classList.add('hide');$('pause').classList.add('hide');paused=false;
@@ -1486,11 +1539,32 @@ function stepBots(dt){
     b.st=Math.max(0,b.st-dt);b.bt=Math.max(0,b.bt-dt);
     let tu=clamp(b.u0+.25*Math.sin(t*.7+b.ph),-.9,.9),slow=1;const bz=b.d+PLZ;
     for(const c of traffic){const dz=c.z-bz;if(dz>0&&dz<2800&&Math.abs(c.u-tu)<.4){tu=clamp(c.u+(tu>=c.u?.5:-.5),-.9,.9);if(dz<1200)slow=.8}}
+    {const dzp=b.d-me.pos;if(Math.abs(dzp)<1000&&Math.abs(b.u-me.x)<.3){const sg=b.u>=me.x?1:-1;tu=clamp(b.u+sg*.5,-.9,.9);me.x=clamp(me.x-sg*.012,-1.35,1.35);if(dzp>0){me.v*=.997}else slow=.9}}
     b.u+=clamp(tu-b.u,-1.2*dt,1.2*dt);
     const tgt=6500*b.skill*slow*(b.st>0?.35:1)*(b.bt>0?1.45:1);b.v+=clamp(tgt-b.v,-5000*dt,4000*dt);b.d+=b.v*VN*dt;
     if(b.d>=FZ){b.time=+t.toFixed(1)}}
 }
 function myRank(){let r=1;for(const k in others){const b=others[k];if(b.time!=null||b.d>me.pos)r++}return r}
+function useNitro(){if(!running||paused||!me||me.out||me.done||me.nch<=0||me.nitro>0||count>0)return;me.nch--;me.nitro=4.5+Math.min(2.5,Math.floor(pts/4000)*.5);whoosh();flashT=1.2;boom(carXY()[0],carXY()[1]-20,26,['#ff9100','#ffe082','#fff'])}
+function policeHorn(){tone(600,.25,'square',.09);setTimeout(()=>tone(600,.25,'square',.09),300)}
+function polReset(){pol={ph:0,cool:15,hT:0,t:0,n:0,car:null,hold:false,si:0,sirT:0}}
+function polStep(dt,pz,lock){
+  const P=pol;if(!mapMode||(easy&&!online)||me.out||me.done)return;
+  const kmh=me.v*VN*.036;
+  if(P.ph===0){P.cool-=dt;P.hT=kmh>120?P.hT+dt:Math.max(0,P.hT-dt);
+    if(P.hT>3.5&&P.cool<=0&&P.n<3&&!lock&&count<=0){P.ph=1;P.t=0;P.n++;P.ok=0;P.car={z:pz-3200,u:clamp(me.x+(me.x>0?-.5:.5),-.9,.9),sp:me.v*1.25,ty:'police',c:'#f5f5f5',w:330,l:700,chase:1,sw:1,tu:0};traffic.push(P.car);showBanner(tr('polT'));policeHorn()}
+    return}
+  const c=P.car;P.t+=dt;P.sirT-=dt;if(P.sirT<=0){P.sirT=.45;P.si=!P.si;tone(P.si?900:700,.4,'sine',.04)}
+  if(P.ph===1){const gap=pz-c.z;c.sp=me.v*(gap>1600?1.35:gap<1000?.9:1.05);c.u+=clamp(clamp(me.x+(me.x>0?-.45:.45),-.9,.9)-c.u,-.6*dt,.6*dt);
+    if(kmh<100&&P.t>1.2){P.ph=4;P.t=0;showBanner(tr('polOk'))}
+    else if(P.t>6){P.ph=2;P.t=0;P.hold=false;showBanner(tr('polStop'))}}
+  else if(P.ph===2){const ah=c.z-pz;c.u+=clamp(me.x-c.u,-.9*dt,.9*dt);
+    if(!P.hold&&ah<1100)c.sp=me.v*1.5+2500;else{P.hold=true;c.z=pz+1100;c.sp=me.v}
+    if(P.hold&&me.v<250){P.ph=3;P.t=0;const fine=Math.min(coins,20+stage*3);coins-=fine;ls('rdcoin',String(coins));updCoins();showBanner(tr('polFine',fine))}}
+  else if(P.ph===3){c.z=pz+1100;c.sp=0;if(P.t>3){P.ph=4;P.t=0;P.hold=false;showBanner(tr('polGo'))}}
+  else if(P.ph===4){c.sp=me.v+4500;c.u+=clamp(0,-.5*dt,.5*dt);P.hold=false;
+    if(c.z-pz>26000||P.t>10){const i=traffic.indexOf(c);if(i>=0)traffic.splice(i,1);P.ph=0;P.car=null;P.cool=28;P.hT=0}}
+}
 function sendState(){sendAll({type:'state',pid:myPid,x:me.x,d:me.pos,lives:me.lives,hits:me.hits,out:me.out,skin:me.skin,name:me.name,col:myColor,pl:myPlate})}
 function update(dt){
   gdt=dt;
@@ -1504,13 +1578,13 @@ function update(dt){
   if(VIEW2D&&ctrlMode==='mouse'&&mcx!=null)steerV=clamp((mcx-(200+me.x*HWof(stage)*KX*zm))/38,-1,1);
   const HW=HWof(stage),lock=me.out||me.done,kB=lock?0:keys.B,kS=lock?0:keys.S,st=lock?0:clamp(keys.R-keys.L+steerV,-1,1);
   const dry=me.fuel<=0,sp=me.v/12000,off=Math.abs(me.x)>1,nit=me.nitro>0;
-  const tgt=Math.min(lock||dry?0:kS?1800:nit?14500*(1+.045*UP[0]):kB?11000*(1+.045*UP[0]):6500*(1+.02*UP[0]),off?3800:1e9);
-  const rate=kS?(rain?5600:9000):(lock||dry)?2500:me.v<tgt?(nit?9000:4500):3500;
+  const tgt=Math.min(lock||dry||pol.hold?0:kS?1800:nit?SPD.n*(1+.03*UP[0]):kB?SPD.b*(1+.03*UP[0]):SPD.c*(1+.015*UP[0]),off?3800:1e9);
+  const rate=kS?(rain?5600:9000):(lock||dry||pol.hold)?2500:me.v<tgt?(nit?9000:4500):3500;
   me.v+=clamp(tgt-me.v,-rate*dt,rate*dt);me.pos+=me.v*VN*dt;
   const ps=segs[Math.min(segs.length-1,((me.pos+PLZ)/SEG)|0)],dxs=dt*2*Math.max(sp,.18);
   me.slip+=(st-me.slip)*Math.min(1,dt*(rain?2.2+.3*UP[2]:99));const ss=rain?me.slip:st;me.x=clamp(me.x+ss*dxs*(1.05+.07*UP[2])-dxs*sp*ps.curve*(rain?.42:.3),-1.35,1.35);
   me.tilt+=(st-me.tilt)*Math.min(1,dt*8);
-  if(!lock)me.fuel=Math.max(0,me.fuel-(.5+me.v*.00018)*(nit?.4:1)*(1-.07*UP[1])*(mapMode?.5:1)*dt);
+  if(!lock)me.fuel=Math.max(0,me.fuel-(.5+me.v*.00018)*(nit?.4:1)*(1-.07*UP[1])*(mapMode?.75:1)*dt);
   if(dry&&!lock)me.dry+=dt;
   if(keys.H&&!lock)horn();
   const pz=me.pos+PLZ;
@@ -1518,15 +1592,21 @@ function update(dt){
   recT+=dt;if(!lock&&recT>=.25){recT-=.25;rec.push([me.pos/10|0,Math.round(me.x*100)])}if(ghost)stepGhost();
   if(!lock&&me.lives===2&&Math.random()<dt*3)parts.push({x:carXY()[0]-6+Math.random()*12,y:carXY()[1]-36,vx:(Math.random()-.5)*20,vy:-40-Math.random()*20,life:.9,c:'#bdbdbd',s:4});
   if(!lock&&me.lives<=1&&Math.random()<dt*14)parts.push({x:carXY()[0]-10+Math.random()*20,y:carXY()[1]-35,vx:(Math.random()-.5)*30,vy:-60-Math.random()*40,life:1,c:'#9e9e9e',s:6});
+  polStep(dt,pz,lock);
   for(const c of traffic){
     c.z+=c.sp*VN*dt;
     if(c.wander)c.u=clamp(c.u0+c.A*Math.sin(t*.9+c.ph),-.95,.95);
-    else if(c.ty==='police'){const d=c.z-pz;if(!c.sw&&d<9000&&d>3000)c.sw=1;if(c.sw)c.u+=clamp(c.tu-c.u,-1.1*dt,1.1*dt)}
+    else if(c.ty==='police'&&!c.chase){const d=c.z-pz;if(!c.sw&&d<9000&&d>3000)c.sw=1;if(c.sw)c.u+=clamp(c.tu-c.u,-1.1*dt,1.1*dt)}
     else if(c.boss){const d=c.z-pz;if(d>3500&&d<14000)c.u+=clamp(me.x-c.u,-1.05*dt,1.05*dt);if(!c.warn&&d<24000&&d>0){c.warn=1;showBanner(tr('bossT'));horn()}}
     const dz=c.z-pz;
-    if(!lock&&dz>-900&&dz<900&&me.safe<=0&&Math.abs(dz)<(c.l+700)/2-120&&Math.abs(c.u-me.x)*HW<((c.cw||c.w)+330)/2*.8){
-      me.lives--;me.hits++;me.safe=2+.35*UP[3];me.v=Math.min(me.v,2200);shake=.4;crash();boom(carXY()[0],carXY()[1],35,['#ffeb3b','#ff9100','#ff1744']);for(let q=0;q<14;q++)parts.push({x:carXY()[0]-10+Math.random()*20,y:carXY()[1]-20,vx:(Math.random()-.5)*90,vy:-40-Math.random()*90,life:1.1+Math.random()*.6,c:'#8a8a8a',s:8+Math.random()*6});
-      if(navigator.vibrate)navigator.vibrate(150);
+    if(!lock&&!c.chase&&dz>-1000&&dz<1000&&Math.abs(dz)<(c.l+700)/2-100&&Math.abs(c.u-me.x)*HW<((c.cw||c.w)+330)/2*.85){
+      const sd=me.x>=c.u?1:-1,half=(c.l+700)/2-100,rear=dz>0&&Math.abs(c.u-me.x)*HW<((c.cw||c.w)+330)/2*.6;
+      if(rear){me.pos-=(half-dz)+70;me.v=Math.min(me.v,Math.max(0,c.sp*.2))}else{me.x=clamp(me.x+sd*.14,-1.35,1.35);me.v*=.85}
+      if(me.safe<=0){
+        me.lives--;me.hits++;me.safe=1.4+.25*UP[3];shake=.45;crash();boom(carXY()[0],carXY()[1],35,['#ffeb3b','#ff9100','#ff1744']);for(let q=0;q<14;q++)parts.push({x:carXY()[0]-10+Math.random()*20,y:carXY()[1]-10,vx:(Math.random()-.5)*90,vy:-40-Math.random()*90,life:1.1+Math.random()*.6,c:'#8a8a8a',s:8+Math.random()*6});
+        if(navigator.vibrate)navigator.vibrate(150);
+        if(me.lives<=0){me.lives=3;me.fuel=Math.max(5,me.fuel-15);me.v=0;me.safe=2.5;me.wrecks=(me.wrecks||0)+1;showBanner(tr('wreckT'))}
+      }
     }
   }
   if(!lock)for(const p of pick)if(!p.got&&Math.abs(p.z-pz)<500&&Math.abs(p.u-me.x)*HW<300){
@@ -1540,9 +1620,9 @@ function update(dt){
   sendT-=dt;if(online&&sendT<=0){sendState();sendT=.06}
   if(!me.out&&!me.done){
     const m=me.pos/100|0;
-    if(me.lives<=0||me.dry>1.6){
+    if(me.dry>1.6){
       if(online){me.out=true;sendState();if(isHost)hostCheck()}
-      else{lastRank=lastN;endSolo(me.lives<=0?'over':'dry',m)}
+      else{lastRank=lastN;endSolo('dry',m)}
     }else if(pz>=FINSEG*SEG){
       me.done=true;me.time=+t.toFixed(1);rec.push([me.pos/10|0,Math.round(me.x*100)]);fanfare();boom(200,300,120,['#ffd54f','#ff4081','#40c4ff','#69f0ae']);
       if(online){if(isHost)hostEnd({pid:0,time:me.time});else sendAll({type:'finish',pid:myPid,time:me.time})}
