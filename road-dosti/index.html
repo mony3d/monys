@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Road Dosti 2D</title>
-<meta name="theme-color" content="#111"><link rel="apple-touch-icon" href="3d/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Road Dosti"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Street Runner 2D</title>
+<meta name="theme-color" content="#111"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Street Runner"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#0b0b0d;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:none}
@@ -51,13 +51,14 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <button id="pausb" class="hide">❚❚</button>
 <div id="pause" class="ov hide"><h2 data-t="pauseT"></h2><p id="pnote" data-t="pnote"></p><button id="presume" data-t="resume"></button><button id="prestart" data-t="restart"></button><button id="pleave" data-t="leave"></button></div>
 <div id="endp" class="ov hide"></div>
-<div id="splash"><div><img id="spImg" src="rayan.jpg" alt="" onerror="this.remove()"><div style="font-size:44px">🏎️❤️</div><h1>Road Dosti</h1>
-<div id="spD">রায়ানের জন্য বাবা মনির উপহার<br>Made by Moni, Rayan's dad, for Rayan<br>Un regalo di Moni, il papà, per Rayan</div>
+<div id="splash"><div><div style="font-size:44px">🏎️❤️</div><h1>Street Runner</h1>
+<div id="spD">✨ Made by Moni ✨</div>
 <div class="sp-b"><button id="spbn">বাংলা</button><button id="spen">English</button><button id="spit">Italiano</button></div></div></div>
+<div id="garage" class="ov hide"><h2 data-t="gT"></h2><canvas id="gc" width="320" height="300" style="position:relative;inset:auto;margin:0;width:min(86vw,320px);touch-action:none;border-radius:22px;background:radial-gradient(circle at 50% 45%,#35508f,#0c1230 75%);box-shadow:0 0 30px #0008"></canvas><div id="gname" style="font-size:22px;font-weight:800"></div><div style="display:flex;gap:10px;width:min(86vw,300px)"><button id="gprev" style="width:auto;flex:1">◀</button><button id="gnext" style="width:auto;flex:1">▶</button></div><p data-t="gHint" style="font-size:13px;opacity:.7"></p><button id="gok" data-t="gOk"></button></div>
 <div id="menu">
-<div id="lang"><button id="lbn">বাংলা</button><button id="len">English</button><button id="lit">Italiano</button><button id="modeb" onclick="location.href='3d/'">3D 🚀</button></div>
+<div id="lang"><button id="lbn">বাংলা</button><button id="len">English</button><button id="lit">Italiano</button></div>
 <h1 class="name" id="nm"></h1><div id="ded" data-t="dedic" style="font-size:14px;color:#ffd54f;font-weight:700;margin-bottom:4px"></div>
-<h2 style="margin:0">Road Dosti 2D 🏁</h2>
+<h2 style="margin:0">Street Runner 2D 🏁</h2>
 <b id="stg"></b>
 <div id="best"></div><div id="lb"></div><div id="earn"></div>
 <div id="msg"></div>
@@ -66,7 +67,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <button id="next" class="hide" data-t="next"></button>
 <button id="leave" class="hide" data-t="leave"></button>
 <input id="pname" maxlength="10">
-<div id="kbh" data-t="kbhint" style="font-size:11px;opacity:.75;margin:6px 10px;line-height:1.35"></div><div id="opts"><button id="ctrlb"></button><button id="gfxb"></button><button id="sndb"></button><button id="carb"></button><button id="shopb" data-t="shopb"></button><button id="mapb"></button></div>
+<div id="kbh" data-t="kbhint" style="font-size:11px;opacity:.75;margin:6px 10px;line-height:1.35"></div><div id="opts"><button id="ctrlb"></button><button id="gfxb"></button><button id="sndb"></button><button id="carb"></button><button id="shopb" data-t="shopb"></button><button id="mapb"></button><button id="realb"></button></div>
 <button id="moni" data-t="moni"></button>
 <button id="host" data-t="host"></button>
 <input id="code" inputmode="numeric" maxlength="4">
@@ -81,7 +82,7 @@ input{text-align:center;-webkit-user-select:text;user-select:text}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>window.VIEW2D=1</script>
 <script>
-const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
+const $=id=>document.getElementById(id),cv=$('c');let g=cv.getContext('2d');
 const PREFIX='road-dosti3d-',TOTAL=12;
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},
  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
@@ -163,6 +164,8 @@ class MqttPeer extends Ev{
   destroy(){this.dead=true;clearInterval(this.hbT);clearInterval(this.ct);clearTimeout(this.at);if(this.gc){clearInterval(this.gc.pi);clearInterval(this.gc.wi)}try{this.m&&this.m.end(true)}catch(e){}}
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const RK=['rayan', 'rgym', 'rgarage', 'rcafe', 'rbarber', 'rmarket', 'rpizza', 'rcorp', 'rintl', 'rair', 'rbank', 'rhotel', 'rschool', 'rpharm', 'rbakery', 'rmobile', 'rcinema', 'rhosp'];
+const rlab=k=>tr(RK[Math.min(RK.length-1,(k*RK.length)|0)]);
 function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 
 /* ---------- language ---------- */
@@ -176,9 +179,9 @@ bn:{sub:'১২টা স্টেজ, ৩টা জীবন আর একট�
  connfail:e=>'সংযোগ হয়নি ('+e+')। আবার চেষ্টা করো।',noload:'অনলাইন অংশ লোড হয়নি। ইন্টারনেট দেখে রিফ্রেশ করো।',
  lost:'বন্ধুর সংযোগ কেটে গেছে। পেজ রিফ্রেশ করো।',fwin:'বন্ধু আগে পৌঁছে গেছে 😅',win:'তুমি জিতেছো! 🏆',fout:'তুমি জিতেছো! 🎉 বন্ধু শেষ।',
  over:m=>'গেম শেষ 💥 তুমি গেছো '+num(m)+' মিটার।',dry:m=>'তেল শেষ ⛽ তুমি গেছো '+num(m)+' মিটার।',done:s=>'শেষ! সময় '+num(s)+' সেকেন্ড 🏆',
- rayan:"রায়ানস রেস্টুরেন্ট",tea:'চা',finish:'ফিনিশ',
- pauseT:'⏸ বিরতি',pnote:'অনলাইনে খেলা থামে না!',resume:'▶ চালিয়ে যাও',restart:'🔁 আবার শুরু',leave:'🏠 বের হও (মেনু)',stageDone:n=>'🏆 লেভেল '+num(n)+' শেষ!',allDone:'🎉 সব ১২ লেভেল শেষ! তুমি চ্যাম্পিয়ন!',nextLv:n=>'▶ পরের লেভেল ('+num(n)+')',replay:'🔁 এই লেভেল আবার',retry:'🔁 আবার চেষ্টা',startOver:'▶ আবার প্রথম থেকে',toMenu:'🏠 মেনু',overT:'💥 গেম শেষ',dryT:'⛽ তেল শেষ',rtaxi:'রায়ানের ট্যাক্সি',rhome:'রায়ানের বাড়ি',villa:'রায়ানের ভিলা',mapOn:'🗺️ ম্যাপ মোড: চালু (কম গতি)',mapOff:'🗺️ ম্যাপ মোড: বন্ধ',leftT:'বাকি',mapT:m=>'🗺️ ম্যাপ রুট '+num((m/1000).toFixed(1))+' কিমি',ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস/কিবোর্ড',dedic:'❤️ রায়ানের জন্য বাবা মনির উপহার ❤️',dl:'⬇️ গেমটা ডাউনলোড করো',dldone:'ডাউনলোড শুরু হয়েছে ✅ ফোনে "Files/ডাউনলোড"-এ পাবে',ctrl3:'📱 ফোন কাত করে',share:'📲 বন্ধুকে লিংক পাঠাও',shareTxt:'আমার সাথে Road Dosti রেস খেলো! 🏁',copied:'লিংক কপি হয়েছে ✅ বন্ধুকে পাঠাও',shopb:'🛒 দোকান',shopH:'🛒 গাড়ির দোকান',up0:'🔧 ইঞ্জিন (বেশি গতি)',up1:'⛽ বড় ট্যাঙ্ক (কম তেল খরচ)',up2:'🛞 ভালো টায়ার (সহজে ঘোরে)',up3:'🛡️ শক্ত বডি (বেশি সুরক্ষা)',maxL:'সর্বোচ্চ',closeB:'বন্ধ করো',gotC:c=>'+'+num(c)+' 🪙 কয়েন পেলে',lbT:'🏆 এই স্টেজের সেরা সময়',slipT:'🌧️ রাস্তা পিচ্ছিল!',bossT:'👹 বস আসছে!',bridgeT:'🌉 ব্রিজ!',pwaHint:'📲 অ্যাপ হিসেবে রাখতে: Safari-র শেয়ার বোতাম → "Add to Home Screen"',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
- skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ'][i],startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
+ rayan:"রায়ান রেস্টুরেন্ট",rgym:"রায়ান জিম",rgarage:"রায়ান গ্যারেজ",rcafe:"রায়ান ক্যাফে",rbarber:"রায়ান সেলুন",rmarket:"রায়ান মার্কেট",rpizza:"রায়ান পিজ্জেরিয়া",rcorp:"রায়ান কর্পোরেশন",rintl:"রায়ান ইন্টারন্যাশনাল",rair:"রায়ান এয়ারপোর্ট",rbank:"রায়ান ব্যাংক",rhotel:"রায়ান হোটেল",rschool:"রায়ান স্কুল",rpharm:"রায়ান ফার্মেসি",rbakery:"রায়ান বেকারি",rmobile:"রায়ান মোবাইল শপ",rcinema:"রায়ান সিনেমা",rhosp:"রায়ান হাসপাতাল",tea:'চা',finish:'ফিনিশ',
+ pauseT:'⏸ বিরতি',pnote:'অনলাইনে খেলা থামে না!',resume:'▶ চালিয়ে যাও',restart:'🔁 আবার শুরু',leave:'🏠 বের হও (মেনু)',stageDone:n=>'🏆 লেভেল '+num(n)+' শেষ!',allDone:'🎉 সব ১২ লেভেল শেষ! তুমি চ্যাম্পিয়ন!',nextLv:n=>'▶ পরের লেভেল ('+num(n)+')',replay:'🔁 এই লেভেল আবার',retry:'🔁 আবার চেষ্টা',startOver:'▶ আবার প্রথম থেকে',toMenu:'🏠 মেনু',overT:'💥 গেম শেষ',dryT:'⛽ তেল শেষ',rtaxi:'রায়ানের ট্যাক্সি',rhome:'রায়ানের বাড়ি',villa:'রায়ানের ভিলা',mapOn:'🗺️ ম্যাপ মোড: চালু (কম গতি)',realOn:'🏙️ রোমের আসল রাস্তা: চালু',realOff:'🏙️ রোমের আসল রাস্তা: বন্ধ',realL:'⏳ ম্যাপ নামছে...',realF:'⚠️ ম্যাপ পাইনি (আবার চাপো)',realT:m=>'🏙️ রোমের আসল রাস্তা '+num((m/1000).toFixed(1))+' কিমি',mapOff:'🗺️ ম্যাপ মোড: বন্ধ',leftT:'বাকি',mapT:m=>'🗺️ ম্যাপ রুট '+num((m/1000).toFixed(1))+' কিমি',ctrl0:'🎮 কন্ট্রোল: বোতাম',ctrl2:'🖱️ মাউস/কিবোর্ড',dedic:'',dl:'⬇️ গেমটা ডাউনলোড করো',dldone:'ডাউনলোড শুরু হয়েছে ✅ ফোনে "Files/ডাউনলোড"-এ পাবে',ctrl3:'📱 ফোন কাত করে',share:'📲 বন্ধুকে লিংক পাঠাও',shareTxt:'আমার সাথে Street Runner রেস খেলো! 🏁',copied:'লিংক কপি হয়েছে ✅ বন্ধুকে পাঠাও',shopb:'🛒 দোকান',shopH:'🛒 গাড়ির দোকান',up0:'🔧 ইঞ্জিন (বেশি গতি)',up1:'⛽ বড় ট্যাঙ্ক (কম তেল খরচ)',up2:'🛞 ভালো টায়ার (সহজে ঘোরে)',up3:'🛡️ শক্ত বডি (বেশি সুরক্ষা)',maxL:'সর্বোচ্চ',closeB:'বন্ধ করো',gotC:c=>'+'+num(c)+' 🪙 কয়েন পেলে',lbT:'🏆 এই স্টেজের সেরা সময়',slipT:'🌧️ রাস্তা পিচ্ছিল!',bossT:'👹 বস আসছে!',bridgeT:'🌉 ব্রিজ!',pwaHint:'📲 অ্যাপ হিসেবে রাখতে: Safari-র শেয়ার বোতাম → "Add to Home Screen"',kbhint:'💻 কম্পিউটার: কিবোর্ড ← → ঘোরাও, ↑ বা Space গ্যাস, ↓ ব্রেক, H হর্ন · মাউস: নাড়ালে ঘোরে, বাম ক্লিক গ্যাস, ডান ক্লিক ব্রেক, মাঝের বোতাম হর্ন',ctrl1:'👆 কন্ট্রোল: টানো',gfx1:'✨ গ্রাফিক্স: ভালো',gfx0:'⚡ গ্রাফিক্স: কম',snd1:'🔊 আওয়াজ',snd0:'🔇 আওয়াজ বন্ধ',pname:'তোমার নাম',
+ skin:i=>['নীল রেসার','লাল রেসার','ঢাকার ট্যাক্সি','সবুজ পিকআপ','বেবি ট্যাক্সি (সিএনজি)','পুলিশ কার','রায়ানের ট্যাক্সি','বাস','ট্রাক'][i],gT:'🚗 তোমার গাড়ি বেছে নাও',gOk:'✔ এই গাড়ি নিয়ে খেলব',gHint:'আঙুল দিয়ে ঘুরাও ↔',startRace:'শুরু করো ▶',lobbyH:n=>'ঘরে '+num(n)+' জন আছে। শুরু করো!',lobbyG:'ঢোকা হয়েছে! হোস্ট রেস শুরু করবে...',
  bestLine:s=>'এই স্টেজের সেরা: '+s+' সেকেন্ড',resTitle:n=>'রেস '+num(n)+' / ৫',finT:s=>'ফিনিশ '+s+' সে',distM:m=>num(m)+' মি',outT:m=>'বাদ, '+num(m)+' মি',hitsN:h=>'ধাক্কা '+h,
  newBest:'🎉 নতুন সেরা সময়!',series:'সিরিজ',champ:n=>n+' সিরিজ জিতেছে!',draw:'সিরিজ ড্র!',winner:n=>'জিতেছে: '+n+' 🏆',doneBest:s=>'শেষ! সময় '+s+' সেকেন্ড 🏆 নতুন সেরা!',
  outMsg:'তুমি বাদ পড়েছো। বাকিদের খেলা দেখো...',nitroT:'নাইট্রো!',
@@ -191,9 +194,9 @@ en:{sub:'12 stages, 3 lives and a fuel tank. Reach the finish before your friend
  connfail:e=>'Could not connect ('+e+'). Try again.',noload:'Online part failed to load. Check internet and refresh.',
  lost:'Friend disconnected. Refresh the page.',fwin:'Your friend got there first 😅',win:'You won! 🏆',fout:'You won! 🎉 Friend is out.',
  over:m=>'Game over 💥 You drove '+m+' m.',dry:m=>'Out of fuel ⛽ You drove '+m+' m.',done:s=>'Finished! Time '+s+' s 🏆',
- rayan:"RAYAN'S RESTAURANT",tea:'TEA',finish:'FINISH',
- pauseT:'⏸ Paused',pnote:'Online races do not stop!',resume:'▶ Resume',restart:'🔁 Restart',leave:'🏠 Exit to menu',stageDone:n=>'🏆 Stage '+n+' complete!',allDone:'🎉 All 12 stages done! You are the champion!',nextLv:n=>'▶ Next level ('+n+')',replay:'🔁 Play this stage again',retry:'🔁 Try again',startOver:'▶ Start over',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Out of fuel',rtaxi:"RAYAN'S TAXI",rhome:"RAYAN'S HOME",villa:"RAYAN'S VILLA",mapOn:'🗺️ Map mode: ON (slow, short)',mapOff:'🗺️ Map mode: OFF',leftT:'left',mapT:m=>'🗺️ Route '+(m/1000).toFixed(1)+' km',ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse / Keyboard',dedic:"❤️ Made by Moni, Rayan's dad, for Rayan ❤️",dl:'⬇️ Download the game',dldone:'Download started ✅ find it in Files / Downloads',ctrl3:'📱 Tilt phone',share:'📲 Send link to friend',shareTxt:'Race me in Road Dosti! 🏁',copied:'Link copied ✅ send it to your friend',shopb:'🛒 Shop',shopH:'🛒 Car shop',up0:'🔧 Engine (more speed)',up1:'⛽ Big tank (less fuel use)',up2:'🛞 Good tires (easier steering)',up3:'🛡️ Strong body (longer safety)',maxL:'MAX',closeB:'Close',gotC:c=>'+'+c+' 🪙 coins earned',lbT:'🏆 Best times on this stage',slipT:'🌧️ Slippery road!',bossT:'👹 Boss ahead!',bridgeT:'🌉 Bridge!',pwaHint:'📲 To keep as an app: Safari share button → "Add to Home Screen"',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
- skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup'][i],startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
+ rayan:"RAYAN RESTAURANT",rgym:"RAYAN GYM",rgarage:"RAYAN GARAGE",rcafe:"RAYAN CAFE",rbarber:"RAYAN BARBER",rmarket:"RAYAN MARKET",rpizza:"RAYAN PIZZERIA",rcorp:"RAYAN CORPORATION",rintl:"RAYAN INTERNATIONAL",rair:"RAYAN AIRPORT",rbank:"RAYAN BANK",rhotel:"RAYAN HOTEL",rschool:"RAYAN SCHOOL",rpharm:"RAYAN PHARMACY",rbakery:"RAYAN BAKERY",rmobile:"RAYAN MOBILE SHOP",rcinema:"RAYAN CINEMA",rhosp:"RAYAN HOSPITAL",tea:'TEA',finish:'FINISH',
+ pauseT:'⏸ Paused',pnote:'Online races do not stop!',resume:'▶ Resume',restart:'🔁 Restart',leave:'🏠 Exit to menu',stageDone:n=>'🏆 Stage '+n+' complete!',allDone:'🎉 All 12 stages done! You are the champion!',nextLv:n=>'▶ Next level ('+n+')',replay:'🔁 Play this stage again',retry:'🔁 Try again',startOver:'▶ Start over',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Out of fuel',rtaxi:"RAYAN'S TAXI",rhome:"RAYAN'S HOME",villa:"RAYAN'S VILLA",mapOn:'🗺️ Map mode: ON (slow, short)',realOn:'🏙️ Real Rome streets: ON',realOff:'🏙️ Real Rome streets: OFF',realL:'⏳ Loading map...',realF:'⚠️ Map not loaded (tap again)',realT:m=>'🏙️ Real Rome streets '+(m/1000).toFixed(1)+' km',mapOff:'🗺️ Map mode: OFF',leftT:'left',mapT:m=>'🗺️ Route '+(m/1000).toFixed(1)+' km',ctrl0:'🎮 Controls: Buttons',ctrl2:'🖱️ Mouse / Keyboard',dedic:'',dl:'⬇️ Download the game',dldone:'Download started ✅ find it in Files / Downloads',ctrl3:'📱 Tilt phone',share:'📲 Send link to friend',shareTxt:'Race me in Street Runner! 🏁',copied:'Link copied ✅ send it to your friend',shopb:'🛒 Shop',shopH:'🛒 Car shop',up0:'🔧 Engine (more speed)',up1:'⛽ Big tank (less fuel use)',up2:'🛞 Good tires (easier steering)',up3:'🛡️ Strong body (longer safety)',maxL:'MAX',closeB:'Close',gotC:c=>'+'+c+' 🪙 coins earned',lbT:'🏆 Best times on this stage',slipT:'🌧️ Slippery road!',bossT:'👹 Boss ahead!',bridgeT:'🌉 Bridge!',pwaHint:'📲 To keep as an app: Safari share button → "Add to Home Screen"',kbhint:'💻 Computer: Keyboard ← → steer, ↑ or Space gas, ↓ brake, H horn · Mouse: move to steer, left click gas, right click brake, middle click horn',ctrl1:'👆 Controls: Drag',gfx1:'✨ Graphics: High',gfx0:'⚡ Graphics: Low',snd1:'🔊 Sound',snd0:'🔇 Sound off',pname:'Your name',
+ skin:i=>['Blue Racer','Red Racer','Dhaka Taxi','Green Pickup','Baby Taxi (CNG)','Police Car',"Rayan's Taxi",'Bus','Truck'][i],gT:'🚗 Choose your vehicle',gOk:'✔ Race with this one',gHint:'Drag to spin ↔',startRace:'Start ▶',lobbyH:n=>n+' in the room. Start!',lobbyG:"You're in! The host will start the race...",
  bestLine:s=>'Best on this stage: '+s+' s',resTitle:n=>'Race '+n+' / 5',finT:s=>'finished '+s+' s',distM:m=>m+' m',outT:m=>'out, '+m+' m',hitsN:h=>h+' crashes',
  newBest:'🎉 New best time!',series:'Series',champ:n=>n+' wins the series!',draw:'Series draw!',winner:n=>'Winner: '+n+' 🏆',doneBest:s=>'Finished! Time '+s+' s 🏆 New best!',
  outMsg:"You're out. Watch the others...",nitroT:'NITRO!',
@@ -206,9 +209,9 @@ it:{sub:'12 livelli, 3 vite e un serbatoio. Arriva al traguardo prima del tuo am
  connfail:e=>'Connessione non riuscita ('+e+'). Riprova.',noload:'La parte online non si è caricata. Controlla internet e aggiorna la pagina.',
  lost:"L'amico si è disconnesso. Aggiorna la pagina.",fwin:'Il tuo amico è arrivato prima 😅',win:'Hai vinto! 🏆',fout:"Hai vinto! 🎉 L'amico è fuori.",
  over:m=>'Game over 💥 Hai percorso '+m+' m.',dry:m=>'Carburante finito ⛽ Hai percorso '+m+' m.',done:s=>'Traguardo! Tempo: '+s+' s 🏆',
- rayan:"RAYAN'S RESTAURANT",tea:'TÈ',finish:'ARRIVO',
- pauseT:'⏸ Pausa',pnote:'Le gare online non si fermano!',resume:'▶ Riprendi',restart:'🔁 Ricomincia',leave:'🏠 Esci al menu',stageDone:n=>'🏆 Livello '+n+' completato!',allDone:'🎉 Tutti i 12 livelli completati! Sei il campione!',nextLv:n=>'▶ Livello successivo ('+n+')',replay:'🔁 Rigioca questo livello',retry:'🔁 Riprova',startOver:'▶ Ricomincia da capo',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Carburante finito',rtaxi:'TAXI DI RAYAN',rhome:'CASA DI RAYAN',villa:'VILLA DI RAYAN',mapOn:'🗺️ Modalità mappa: ON (lenta, breve)',mapOff:'🗺️ Modalità mappa: OFF',leftT:'restano',mapT:m=>'🗺️ Percorso '+(m/1000).toFixed(1).replace('.',',')+' km',ctrl0:'🎮 Comandi: pulsanti',ctrl1:'👆 Comandi: trascina',ctrl2:'🖱️ Mouse / tastiera',ctrl3:'📱 Inclina il telefono',dedic:'❤️ Un regalo di Moni, il papà, per Rayan ❤️',dl:'⬇️ Scarica il gioco',dldone:'Download avviato ✅ lo trovi in File / Download',share:'📲 Invia il link a un amico',shareTxt:'Sfidami a Road Dosti! 🏁',copied:'Link copiato ✅ mandalo al tuo amico',shopb:'🛒 Negozio',shopH:'🛒 Negozio auto',up0:'🔧 Motore (più velocità)',up1:'⛽ Serbatoio grande (consuma meno)',up2:'🛞 Pneumatici migliori (sterzo più facile)',up3:'🛡️ Carrozzeria rinforzata (protezione più lunga)',maxL:'MAX',closeB:'Chiudi',gotC:c=>'+'+c+' 🪙 monete guadagnate',lbT:'🏆 Migliori tempi di questo livello',slipT:'🌧️ Strada scivolosa!',bossT:'👹 Arriva il boss!',bridgeT:'🌉 Ponte!',pwaHint:'📲 Per tenerlo come app: pulsante Condividi di Safari → "Aggiungi alla schermata Home"',kbhint:'💻 Computer: tastiera ← → per sterzare, ↑ o Spazio per accelerare, ↓ freno, H clacson · Mouse: muovilo per sterzare, clic sinistro acceleratore, clic destro freno, clic centrale clacson',gfx1:'✨ Grafica: alta',gfx0:'⚡ Grafica: bassa',snd1:'🔊 Audio',snd0:'🔇 Audio disattivato',pname:'Il tuo nome',
- skin:i=>['Racer blu','Racer rosso','Taxi di Dacca','Pick-up verde'][i],startRace:'Via ▶',lobbyH:n=>n+(n===1?' giocatore':' giocatori')+' nella stanza. Si parte!',lobbyG:"Sei dentro! L'host avvierà la gara...",
+ rayan:"RAYAN RISTORANTE",rgym:"RAYAN PALESTRA",rgarage:"RAYAN OFFICINA",rcafe:"RAYAN CAFFÈ",rbarber:"RAYAN BARBIERE",rmarket:"RAYAN MERCATO",rpizza:"RAYAN PIZZERIA",rcorp:"RAYAN CORPORATION",rintl:"RAYAN INTERNATIONAL",rair:"RAYAN AEROPORTO",rbank:"RAYAN BANCA",rhotel:"RAYAN HOTEL",rschool:"RAYAN SCUOLA",rpharm:"RAYAN FARMACIA",rbakery:"RAYAN PANETTERIA",rmobile:"RAYAN NEGOZIO MOBILE",rcinema:"RAYAN CINEMA",rhosp:"RAYAN OSPEDALE",tea:'TÈ',finish:'ARRIVO',
+ pauseT:'⏸ Pausa',pnote:'Le gare online non si fermano!',resume:'▶ Riprendi',restart:'🔁 Ricomincia',leave:'🏠 Esci al menu',stageDone:n=>'🏆 Livello '+n+' completato!',allDone:'🎉 Tutti i 12 livelli completati! Sei il campione!',nextLv:n=>'▶ Livello successivo ('+n+')',replay:'🔁 Rigioca questo livello',retry:'🔁 Riprova',startOver:'▶ Ricomincia da capo',toMenu:'🏠 Menu',overT:'💥 Game over',dryT:'⛽ Carburante finito',rtaxi:'TAXI DI RAYAN',rhome:'CASA DI RAYAN',villa:'VILLA DI RAYAN',mapOn:'🗺️ Modalità mappa: ON (lenta, breve)',realOn:'🏙️ Strade vere di Roma: ON',realOff:'🏙️ Strade vere di Roma: OFF',realL:'⏳ Carico la mappa...',realF:'⚠️ Mappa non caricata (riprova)',realT:m=>'🏙️ Strade vere di Roma '+(m/1000).toFixed(1).replace('.',',')+' km',mapOff:'🗺️ Modalità mappa: OFF',leftT:'restano',mapT:m=>'🗺️ Percorso '+(m/1000).toFixed(1).replace('.',',')+' km',ctrl0:'🎮 Comandi: pulsanti',ctrl1:'👆 Comandi: trascina',ctrl2:'🖱️ Mouse / tastiera',ctrl3:'📱 Inclina il telefono',dedic:'',dl:'⬇️ Scarica il gioco',dldone:'Download avviato ✅ lo trovi in File / Download',share:'📲 Invia il link a un amico',shareTxt:'Sfidami a Street Runner! 🏁',copied:'Link copiato ✅ mandalo al tuo amico',shopb:'🛒 Negozio',shopH:'🛒 Negozio auto',up0:'🔧 Motore (più velocità)',up1:'⛽ Serbatoio grande (consuma meno)',up2:'🛞 Pneumatici migliori (sterzo più facile)',up3:'🛡️ Carrozzeria rinforzata (protezione più lunga)',maxL:'MAX',closeB:'Chiudi',gotC:c=>'+'+c+' 🪙 monete guadagnate',lbT:'🏆 Migliori tempi di questo livello',slipT:'🌧️ Strada scivolosa!',bossT:'👹 Arriva il boss!',bridgeT:'🌉 Ponte!',pwaHint:'📲 Per tenerlo come app: pulsante Condividi di Safari → "Aggiungi alla schermata Home"',kbhint:'💻 Computer: tastiera ← → per sterzare, ↑ o Spazio per accelerare, ↓ freno, H clacson · Mouse: muovilo per sterzare, clic sinistro acceleratore, clic destro freno, clic centrale clacson',gfx1:'✨ Grafica: alta',gfx0:'⚡ Grafica: bassa',snd1:'🔊 Audio',snd0:'🔇 Audio disattivato',pname:'Il tuo nome',
+ skin:i=>['Racer blu','Racer rosso','Taxi di Dacca','Pick-up verde','Baby taxi (CNG)','Auto della polizia','Taxi di Rayan','Autobus','Camion'][i],gT:'🚗 Scegli il tuo veicolo',gOk:'✔ Corro con questo',gHint:'Trascina per ruotare ↔',startRace:'Via ▶',lobbyH:n=>n+(n===1?' giocatore':' giocatori')+' nella stanza. Si parte!',lobbyG:"Sei dentro! L'host avvierà la gara...",
  bestLine:s=>'Record di questo livello: '+s+' s',resTitle:n=>'Gara '+n+' / 5',finT:s=>'arrivo '+s+' s',distM:m=>m+' m',outT:m=>'fuori, '+m+' m',hitsN:h=>h+(h===1?' urto':' urti'),
  newBest:'🎉 Nuovo record!',series:'Serie',champ:n=>n+' vince la serie!',draw:'Serie in parità!',winner:n=>'Vincitore: '+n+' 🏆',doneBest:s=>'Traguardo! Tempo: '+s+' s 🏆 Nuovo record!',
  outMsg:'Sei fuori. Guarda gli altri...',nitroT:'NITRO!',
@@ -231,13 +234,13 @@ $('lit').onclick=()=>{lang='it';try{localStorage.setItem('rdl',lang)}catch(e){}a
 
 /* ---------- settings ---------- */
 let myPid=0,others={},conns=[],roster=[0],raceNo=1,wins={},lastRes=null,skin=0,ctrlMode='btn',gfx=1,steerV=0,muted=false,nbuf=null,hornT=0,flashT=0;
-const SKINS=[{ty:'car',c:'#1e6fe0',o:{stripe:1,spoiler:1}},{ty:'car',c:'#e53935',o:{stripe:1,spoiler:1}},{ty:'car',c:'#fdd835',o:{taxi:1}},{ty:'pick',c:'#43a047',o:{}}];
+const SKINS=[{ty:'car',c:'#1e6fe0',o:{stripe:1,spoiler:1}},{ty:'car',c:'#e53935',o:{stripe:1,spoiler:1}},{ty:'car',c:'#fdd835',o:{taxi:1}},{ty:'pick',c:'#43a047',o:{}},{ty:'auto',c:'#2e7d32',o:{}},{ty:'police',c:'#f5f5f5',o:{}},{ty:'car',c:'#ffc400',o:{taxi:1}},{ty:'bus',c:'#e65100',o:{}},{ty:'truck',c:'#6d4c41',o:{}}];
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 skin=(+ls('rdskin')||0)%SKINS.length;ctrlMode=['drag','mouse'].includes(ls('rdctl'))?ls('rdctl'):(ls('rdctl')==='btn'||('ontouchstart' in window)||navigator.maxTouchPoints>0?'btn':'mouse');gfx=ls('rdgfx')==='0'?0:1;muted=ls('rdm')==='1';
 $('pname').value=ls('rdname')||'';
 const myName=()=>($('pname').value.trim()||tr('you')).slice(0,10);
 const fmtT=s=>num((+s).toFixed(1));
-const sk=s=>s+(mapMode?'m':'');
+const sk=s=>s+(mapMode?(real&&OSM?'r':'m'):'');
 const bestOf=s=>{const v=ls('rdb'+sk(s));return v?+v:null};
 function lbList(s){try{const o=JSON.parse(ls('rdlb')||'{}');s=sk(s);return Object.keys(o).filter(k=>k.startsWith(s+'|')).map(k=>[k.slice(k.indexOf('|')+1),o[k]]).sort((a,b)=>a[1]-b[1]).slice(0,5)}catch(e){return[]}}
 function lbSave(s,n,tm){try{const o=JSON.parse(ls('rdlb')||'{}'),k=sk(s)+'|'+n;if(!(k in o)||tm<o[k]){o[k]=tm;ls('rdlb',JSON.stringify(o))}}catch(e){}}
@@ -257,7 +260,7 @@ function showBest(){const b=bestOf(stage);$('best').textContent=b?tr('bestLine',
   const L=lbList(stage),md=['🥇','🥈','🥉','4.','5.'];$('lb').textContent=L.length?tr('lbT')+'\n'+L.map((q,i)=>md[i]+' '+q[0]+' — '+fmtT(q[1])+'s').join('\n'):''}
 function applyOpts(){
   $('ctrlb').textContent=tr(ctrlMode==='drag'?'ctrl1':ctrlMode==='mouse'?'ctrl2':ctrlMode==='tilt'?'ctrl3':'ctrl0');$('gfxb').textContent=tr(gfx?'gfx1':'gfx0');
-  $('sndb').textContent=tr(muted?'snd0':'snd1');$('mapb').textContent=tr(mapMode?'mapOn':'mapOff');updCoins();$('carb').textContent='🚗 '+tr('skin',skin);
+  $('sndb').textContent=tr(muted?'snd0':'snd1');$('mapb').textContent=tr(mapMode?'mapOn':'mapOff');$('realb').textContent=tr(real?(osmState==='loading'?'realL':osmState==='fail'?'realF':'realOn'):'realOff');updCoins();$('carb').textContent='🚗 '+tr('skin',skin);
   $('lr').classList.toggle('hide',ctrlMode!=='btn');$('pname').placeholder=tr('pname');showBest();
 }
 $('ctrlb').onclick=async()=>{ctrlMode=ctrlMode==='btn'?'drag':ctrlMode==='drag'?'mouse':ctrlMode==='mouse'?'tilt':'btn';ls('rdctl',ctrlMode==='tilt'?'btn':ctrlMode);
@@ -266,9 +269,10 @@ $('ctrlb').onclick=async()=>{ctrlMode=ctrlMode==='btn'?'drag':ctrlMode==='drag'?
   applyOpts()};
 let tiltOn=false;
 $('mapb').onclick=()=>{mapMode=!mapMode;ls('rdmap',mapMode?'1':'0');build(1+Math.random()*1e9|0);showBest();applyOpts()};
+$('realb').onclick=()=>{real=!real;try{localStorage.setItem('rdreal',real?'1':'0')}catch(e){}if(real){mapMode=true;ls('rdmap','1');osmLoad()}build(1+Math.random()*1e9|0);showBest();applyOpts()};
 $('gfxb').onclick=()=>{gfx=gfx?0:1;ls('rdgfx',String(gfx));DRAW=gfx?120:60;fit();applyOpts()};
 $('sndb').onclick=()=>{muted=!muted;ls('rdm',muted?'1':'0');applyOpts();if(!muted)beep(600,.1)};
-$('carb').onclick=()=>{skin=(skin+1)%SKINS.length;ls('rdskin',String(skin));applyOpts()};
+$('carb').onclick=()=>openGarage();
 $('pname').oninput=()=>ls('rdname',$('pname').value.trim());
 
 /* ---------- audio ---------- */
@@ -317,7 +321,7 @@ function nextStage(){setStage(stage%TOTAL+1)}
 function newRace(){
   if(!isHost)return;const seed=1+Math.random()*1e9|0;
   roster=[0].concat(conns.filter(c=>c.open).map(c=>c.pid));
-  sendAll({type:'start',seed,stage,roster,map:mapMode?1:0});start(seed);
+  if(mapMode&&real&&OSM)RRin=pickRoute(seed);sendAll({type:'start',seed,stage,roster,map:mapMode?1:0,rt:RRin});start(seed);
 }
 function upd(m){
   const o=others[m.pid]||(others[m.pid]={pid:m.pid,dd:m.d,ux:m.x});
@@ -370,7 +374,6 @@ function endSolo(k,a,win){
   const box=$('endp');box.textContent='';box.classList.remove('hide');
   const mk=(tag,txt,fn,st)=>{const e=document.createElement(tag);e.textContent=txt;if(st)e.style.cssText=st;if(fn)e.onclick=fn;box.appendChild(e);return e};
   const all=win&&prev===TOTAL;
-  if(all){const im=new Image();im.src='rayan-dad.jpg';im.onerror=()=>im.remove();im.style.cssText='width:min(80vw,300px);border-radius:16px;border:3px solid #ffd54f';box.appendChild(im)}
   mk('h2',win?(all?tr('allDone'):tr('stageDone',prev)):tr(k==='dry'?'dryT':'overT'));
   mk('p',win?tr(nb?'doneBest':'done',a):tr(k,a));
   const ec=$('earn').textContent;if(ec)mk('p',ec,null,'color:#ffd54f;font-weight:700');
@@ -418,7 +421,7 @@ function wireGuest(c){
   c.on('open',()=>{dbg('connected');online=true});
   c.on('data',m=>{
     if(m.type==='hello'){myPid=m.pid;online=true;if(!running){showMenu('lobby');say('lobbyG')}}
-    else if(m.type==='start'){online=true;roster=m.roster;mapMode=!!m.map;applyOpts();setStage(m.stage);start(m.seed)}
+    else if(m.type==='start'){online=true;roster=m.roster;mapMode=!!m.map;RRin=m.rt||null;applyOpts();setStage(m.stage);start(m.seed)}
     else if(m.type==='state')upd(m);
     else if(m.type==='emo')emoGot(m);
     else if(m.type==='end')onEnd(m);
@@ -466,14 +469,13 @@ $('next').onclick=()=>{beep(500,.05);if(isHost)newRace();else{sendAll({type:'aga
 $('dl').onclick=async()=>{
   let html='';
   try{const rs=await fetch(location.href.split('#')[0].split('?')[0]);if(!rs.ok)throw 0;html=await rs.text()}catch(e){html='<!DOCTYPE html>\n'+document.documentElement.outerHTML}
-  for(const nm of['rayan.jpg','rayan-dad.jpg']){try{const rs=await fetch(nm);if(!rs.ok)throw 0;const bl=await rs.blob(),du=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});html=html.split(nm).join(du)}catch(e){}}
   const u=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');
-  a.href=u;a.download=(window.VIEW2D?'Road-Dosti-2D':'Road-Dosti-3D')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say('dldone');
+  a.href=u;a.download='Street-Runner'+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say('dldone');
 };
 /* ---------- share / link ---------- */
 $('share').onclick=async()=>{
   const url=location.origin+location.pathname+(shareRoom?'?room='+shareRoom:''),text=tr('shareTxt');
-  try{if(navigator.share){await navigator.share({title:'Road Dosti 3D',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({title:'Street Runner 3D',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+url);say('copied');return}catch(e){}
   location.href='https://wa.me/?text='+encodeURIComponent(text+' '+url);
 };
@@ -559,6 +561,7 @@ function build(seed){
     road((15+r()*20)|0,(20+r()*50)|0,(15+r()*20)|0,c,h);
   }
   road(40,120,40,0,-lastY()/SEG);
+  const rt=RRin||(mapMode&&real&&OSM?pickRoute(seed):null);RRin=null;RR=rt;if(rt)applyRR(rt);
   /* traffic */
   traffic=[];pick=[];const FINZ=FINSEG*SEG,last=Array(n).fill(-1e9);
   const lane=i=>-1+2*(i+.5)/n,lv=i=>2400+Math.round(i*2600/(n-1));
@@ -597,7 +600,7 @@ function build(seed){
   }
   if(stage>=7)for(const side of[-1,1])for(let i=5;i<segs.length-100;i+=7){if(near(i)&&!segs[i].bridge)continue;put(i,{ty:'lamp',u:side*1.2,w:300,k:0})}
   /* minimap route */
-  mapPts=[];{let th=-.9,x=0,y=0,mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;const raw=[[0,0]];
+  if(!RR)mapPts=[];if(!RR){let th=-.9,x=0,y=0,mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;const raw=[[0,0]];
     for(let i=0;i<FINSEG;i+=6){let c=0;for(let j=0;j<6;j++)c+=segs[Math.min(i+j,segs.length-1)].curve;th+=c*.012;x+=Math.cos(th)*6;y+=Math.sin(th)*6;raw.push([x,y])}
     for(const p of raw){mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1])}
     const sc=1/Math.max(mxx-mnx,mxy-mny,1),ox=(1-(mxx-mnx)*sc)/2,oy=(1-(mxy-mny)*sc)/2;
@@ -772,7 +775,7 @@ function Sprop(ty,k,sd){
     for(let i=0;i<10;i++)rr(-50+i*10,-102,10,22,0,i%2?'#fff':'#e53935');
     for(const x of[-40,-18,10,32]){rr(x,-140,16,20,2,win())}
     rr(-50,-190,100,38,3,'#b71c1c');rr(-47,-187,94,32,2,null);g.strokeStyle='#fff';g.lineWidth=2;g.stroke();
-    g.fillStyle='#fff';g.font='800 12px system-ui';g.textAlign='center';g.fillText(tr('rayan'),0,-166,88);g.font='9px system-ui';g.fillStyle='#ffd54f';g.fillText('★ ★ ★ ★ ★',0,-156);
+    g.fillStyle='#fff';g.font='800 12px system-ui';g.textAlign='center';g.fillText(rlab(k),0,-166,88);g.font='9px system-ui';g.fillStyle='#ffd54f';g.fillText('★ ★ ★ ★ ★',0,-156);
     rr(-14,-72,28,72,2,'#4e342e');rr(-12,-70,24,40,2,win());rr(-42,-76,22,34,2,win());rr(20,-76,22,34,2,win());
     for(const x of[-30,32]){g.fillStyle='#e53935';g.beginPath();g.arc(x,-16,14,Math.PI,0);g.fill();rr(x-1,-16,2,16,0,'#fff')}
   }
@@ -915,7 +918,7 @@ function drawMini(){
   g.fillStyle='#d93025';g.beginPath();g.arc(e0[0],e0[1]-4,6,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(e0[0],e0[1]-4,2.2,0,7);g.fill();
   g.fillStyle='#4285f433';g.beginPath();g.arc(cx0,cy0,10+Math.sin(performance.now()/250)*2,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(cx0,cy0,6,0,7);g.fill();g.fillStyle='#1a73e8';g.beginPath();g.arc(cx0,cy0,4.5,0,7);g.fill();
   g.restore();
-  g.save();g.textAlign='left';g.font='bold 11px system-ui';rr(X,Y+H+3,W,18,9,'#000a');g.fillStyle='#fff';g.fillText('🗺️ '+tr('leftT')+' '+num(Math.max(0,((FINSEG*SEG-me.pos)/100)|0))+' '+tr('m'),X+8,Y+H+16);g.restore();
+  g.save();g.textAlign='left';g.font='bold 11px system-ui';rr(X,Y+H+3,W,18,9,'#000a');if(RR){const nmx=segNames[clamp((me.pos/SEG)|0,0,segNames.length-1)];if(nmx){g.font='bold 10px system-ui';const tw=Math.min(190,g.measureText(nmx).width+16);rr(X,Y+H+24,tw,16,8,'#000a');g.fillStyle='#fff';g.fillText(nmx.slice(0,30),X+8,Y+H+36);g.font='bold 11px system-ui'}}g.fillStyle='#fff';g.fillText('🗺️ '+tr('leftT')+' '+num(Math.max(0,((FINSEG*SEG-me.pos)/100)|0))+' '+tr('m'),X+8,Y+H+16);g.restore();
 }
 function hud(){
   if(mapMode)drawMini();
@@ -1102,7 +1105,7 @@ function sceneOld(o,y,xc,ww){
     rr(x+5,y-h/2+5,w-10,h-10,4,'#b71c1c');
     const ax=sd<0?x+w-11:x;for(let i=0;i<h;i+=12)rr(ax,y-h/2+i,11,12,0,i/12%2?'#fff':'#e53935');
     g.fillStyle='#ffd54f';g.beginPath();g.arc(x+w/2,y-h/2+22,8,0,7);g.fill();
-    g.save();g.translate(x+w/2+(sd<0?-4:4),y+6);g.rotate(sd*Math.PI/2);g.fillStyle='#fff';g.font='800 14px system-ui';g.textAlign='center';g.fillText(tr('rayan'),0,5);g.restore();
+    g.save();g.translate(x+w/2+(sd<0?-4:4),y+6);g.rotate(sd*Math.PI/2);g.fillStyle='#fff';g.font='800 14px system-ui';g.textAlign='center';g.fillText(rlab(o.k),0,5);g.restore();
     for(let i=0;i<4;i++){g.fillStyle='#ffe0b2';g.beginPath();g.arc(x+(sd<0?-12:w+12),y-60+i*40,8,0,7);g.fill()}
   }
   g.restore();
@@ -1185,6 +1188,57 @@ function vehicle(ty,col,o){
   }
 }
 
+/* ---------- Rome real-map (OpenStreetMap, runs on each phone) ---------- */
+let real=false;try{real=localStorage.getItem('rdreal')==='1'}catch(e){}
+let OSM=null,osmState='idle',RR=null,RRin=null,segNames=[];
+const OC=[41.870,12.462],OR=5000,MX=111320*Math.cos(OC[0]*Math.PI/180),MY=110574;
+function osmBuild(ways){const idx=new Map(),nodes=[];
+  const nid=(la,lo)=>{const k=la+','+lo;let i=idx.get(k);if(i===undefined){i=nodes.length;idx.set(k,i);nodes.push({x:(lo/1e5-OC[1])*MX,y:-(la/1e5-OC[0])*MY,a:[]})}return i};
+  for(const w of ways){const nm=w[0],f=w[1];let p=null;for(let i=0;i<f.length;i+=2){const q=nid(f[i],f[i+1]);if(p!==null&&p!==q){const A=nodes[p],B=nodes[q],L=Math.hypot(A.x-B.x,A.y-B.y);A.a.push({t:q,n:nm,l:L});B.a.push({t:p,n:nm,l:L})}p=q}}
+  return{nodes}}
+async function osmLoad(){
+  if(OSM||osmState==='loading')return;osmState='loading';applyOpts();
+  let ways=null;try{const c=localStorage.getItem('rdosm1');if(c)ways=JSON.parse(c)}catch(e){}
+  if(!ways){
+    const q='[out:json][timeout:60];way(around:'+OR+','+OC[0]+','+OC[1]+')["highway"~"^(trunk|primary|secondary|tertiary|unclassified|primary_link|secondary_link|tertiary_link)$"];out tags geom;';
+    for(const u of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter']){
+      try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
+        const rs=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:ac.signal});clearTimeout(to);
+        if(!rs.ok)continue;const j=await rs.json();if(!j.elements||j.elements.length<50)continue;
+        ways=j.elements.filter(e=>e.geometry).map(e=>[(e.tags&&e.tags.name)||'',e.geometry.flatMap(p=>[Math.round(p.lat*1e5),Math.round(p.lon*1e5)])]);break}catch(e){}}
+    if(ways){try{localStorage.setItem('rdosm1',JSON.stringify(ways))}catch(e){}}}
+  if(ways){OSM=osmBuild(ways);osmState='ok'}else osmState='fail';
+  applyOpts();if(!running){build(1+Math.random()*1e9|0);showBest()}}
+function pickRoute(seed){
+  if(!OSM)return null;const r=rng(seed),N=OSM.nodes,L0=1500+r()*500;
+  for(let at=0;at<300;at++){
+    let c=(r()*N.length)|0;if(!N[c].a.length||Math.hypot(N[c].x,N[c].y)>3500)continue;
+    const vis=new Set([c]),P=[[N[c].x,N[c].y]],NM=[N[c].a[0].n];let len=0,hd=null,ok=true;
+    while(len<L0){const cand=[];
+      for(const e of N[c].a){if(vis.has(e.t))continue;const h=Math.atan2(N[e.t].y-N[c].y,N[e.t].x-N[c].x);let d=hd===null?0:Math.abs(Math.atan2(Math.sin(h-hd),Math.cos(h-hd)));if(d>2.4)continue;cand.push([e,h,Math.exp(-d/.7)])}
+      if(!cand.length){ok=false;break}
+      let tw=0;for(const x of cand)tw+=x[2];let z=r()*tw,pick=cand[0];for(const x of cand){z-=x[2];if(z<=0){pick=x;break}}
+      const e=pick[0];c=e.t;vis.add(c);hd=pick[1];len+=e.l;P.push([N[c].x,N[c].y]);NM.push(e.n)}
+    if(!ok)continue;
+    /* resample every 10 m, relative to start */
+    const out=[],nm=[],names=[],o=P[0];let acc=0,nx=0;out.push([0,0]);nm.push(0);names.push(NM[0]||'');
+    for(let i=1;i<P.length;i++){const ax=P[i-1][0]-o[0],ay=P[i-1][1]-o[1],bx=P[i][0]-o[0],by=P[i][1]-o[1],sl=Math.hypot(bx-ax,by-ay);
+      let d=nx;while(d<=sl){const t=d/sl;out.push([+(ax+(bx-ax)*t).toFixed(1),+(ay+(by-ay)*t).toFixed(1)]);let ni=names.indexOf(NM[i]||'');if(ni<0){names.push(NM[i]||'');ni=names.length-1}nm.push(ni);d+=10}
+      nx=d-sl}
+    if(out.length>=100)return{p:out,nm,names}}
+  return null}
+function applyRR(rt){
+  /* dense 2 m samples */
+  const p=rt.p,S=[];for(let i=0;i<p.length-1;i++)for(let k=0;k<5;k++){const t=k/5;S.push([p[i][0]+(p[i+1][0]-p[i][0])*t,p[i][1]+(p[i+1][1]-p[i][1])*t,rt.nm[i]])}
+  const n=S.length;FINSEG=Math.max(300,n);
+  const hdg=[];let prev=0;for(let i=0;i<n;i++){const a=S[i],b=S[Math.min(n-1,i+4)],c=S[Math.max(0,i-4)];const x=b[0]-c[0],y=b[1]-c[1];let h=(x||y)?Math.atan2(y,x):prev;while(h-prev>Math.PI)h-=2*Math.PI;while(h-prev<-Math.PI)h+=2*Math.PI;hdg.push(h);prev=h}
+  const dth=hdg.map((h,i)=>i?h-hdg[i-1]:0),W=40,cv=[];let sum=0;
+  for(let i=0;i<segs.length;i++){const lo=i-W>>1,hi=i+(W>>1);let s2=0;for(let j=Math.max(1,lo);j<=Math.min(n-1,hi);j++)s2+=dth[j];cv.push(i<n?clamp(s2/W/.012,-3.6,3.6):0)}
+  for(let i=0;i<segs.length;i++){segs[i].curve=cv[i];segs[i].y1=0;segs[i].y2=0}
+  segNames=S.map(s=>rt.names[s[2]]||'');
+  let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;for(const q of p){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1])}
+  const sc=1/Math.max(mxx-mnx,mxy-mny,1),ox=(1-(mxx-mnx)*sc)/2,oy=(1-(mxy-mny)*sc)/2;mapPts=p.map(q=>[ox+(q[0]-mnx)*sc,oy+(q[1]-mny)*sc])}
+
 /* ---------- game logic ---------- */
 function start(seed){
   build(seed);parts=[];shake=0;t=0;count=3;sendT=0;running=true;flashT=0;
@@ -1194,7 +1248,7 @@ function start(seed){
   others={};if(online)for(const pid of roster)if(pid!==myPid)others[pid]={pid,u:XS[pid%3],ux:XS[pid%3],d:0,dd:0,lives:3,hits:0,out:false,skin:0,name:'P'+(pid+1)};
   camD=0;skyOff=0;engineOn();
   rec=[[0,Math.round(me.x*100)]];recT=0;ghost=loadGhost(stage);gh.skin=me.skin;gh.dd=0;gh.ux=me.x;myEmo=null;banner.t=0;$('earn').textContent='';
-  if(mapMode)showBanner(tr('mapT',FINSEG*2));else if(rain)showBanner(tr('slipT'));
+  if(mapMode)showBanner(RR?tr('realT',FINSEG*2):tr('mapT',FINSEG*2));else if(rain)showBanner(tr('slipT'));
   $('menu').classList.add('hide');$('ctl').classList.remove('hide');$('emo').classList.toggle('hide',!online);$('pausb').classList.remove('hide');$('endp').classList.add('hide');$('pause').classList.add('hide');paused=false;
   if(!histOn){histOn=true;try{history.pushState({g:1},'')}catch(e){}}
 }
@@ -1256,12 +1310,33 @@ function fit(){
   cv.width=Math.round(CW*s*dpr);cv.height=Math.round(CH*s*dpr);
 }
 addEventListener('resize',fit);fit();
-build(777);applyLang();
-if(location.protocol==='file:'){$('modeb').classList.add('hide');$('dl').classList.add('hide');$('share').classList.add('hide')}
-{const sp=$('splash'),pick=l=>{lang=l;try{localStorage.setItem('rdl',l)}catch(e){}applyLang();sp.classList.add('hide');try{beep(600,.06)}catch(e){}};
+
+let gAng=.6,gDrag=null,gOn=false;const goc=document.createElement('canvas'),god=document.createElement('canvas');goc.width=god.width=320;goc.height=god.height=300;
+function gTitle(){$('gname').textContent=tr('skin',skin)}
+function openGarage(){gOn=true;$('garage').classList.remove('hide');gTitle();applyLang();gTitle();requestAnimationFrame(gLoop)}
+function gSet(d){skin=(skin+d+SKINS.length)%SKINS.length;ls('rdskin',String(skin));gTitle();try{beep(520,.04)}catch(e){}}
+function gLoop(){
+  if(!gOn)return;requestAnimationFrame(gLoop);const c=$('gc'),X=c.getContext('2d'),W=320,H=300,main=g;
+  if(!gDrag)gAng+=.014;
+  X.clearRect(0,0,W,H);
+  /* floor ring */
+  X.save();X.translate(W/2,H/2+10);for(let i=0;i<3;i++){X.strokeStyle='rgba(255,213,79,'+(.35-i*.1)+')';X.lineWidth=2;X.beginPath();X.ellipse(0,0,120+i*14,120+i*14,0,0,7);X.stroke()}X.restore();
+  const k=SKINS[skin],C2=goc.getContext('2d');C2.clearRect(0,0,W,H);
+  g=C2;try{drawVehTD(k.ty==='pick'?'pick':k.ty,k.c,W/2,H/2+10,gAng,1,Object.assign({stripe:1},k.o),330*2.3,800*2.3)}finally{g=main}
+  const D=god.getContext('2d');D.globalCompositeOperation='source-over';D.clearRect(0,0,W,H);D.drawImage(goc,0,0);D.globalCompositeOperation='source-atop';D.fillStyle='rgba(0,0,20,.55)';D.fillRect(0,0,W,H);D.globalCompositeOperation='source-over';
+  X.fillStyle='rgba(0,0,0,.35)';X.beginPath();X.ellipse(W/2,H/2+40,90,34,0,0,7);X.fill();
+  for(let L=8;L>=1;L--)X.drawImage(god,0,L*2.2);
+  X.drawImage(goc,0,0);
+}
+$('gprev').onclick=()=>gSet(-1);$('gnext').onclick=()=>gSet(1);$('gok').onclick=()=>{gOn=false;$('garage').classList.add('hide');applyOpts()};
+{const c=$('gc');let sx=0,sa=0;c.addEventListener('pointerdown',e=>{gDrag=1;sx=e.clientX;sa=gAng;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(gDrag)gAng=sa+(e.clientX-sx)*.02});c.addEventListener('pointerup',()=>{gDrag=null});c.addEventListener('pointercancel',()=>{gDrag=null})}
+addEventListener('keydown',e=>{if(!gOn)return;if(e.key==='ArrowLeft')gSet(-1);else if(e.key==='ArrowRight')gSet(1);else if(e.key==='Enter')$('gok').click()});
+build(777);applyLang();if(real)osmLoad();
+if(location.protocol==='file:'){$('dl').classList.add('hide');$('share').classList.add('hide')}
+{const sp=$('splash'),pick=l=>{lang=l;try{localStorage.setItem('rdl',l)}catch(e){}applyLang();sp.classList.add('hide');openGarage();try{beep(600,.06)}catch(e){}};
  $('spbn').onclick=()=>pick('bn');$('spen').onclick=()=>pick('en');$('spit').onclick=()=>pick('it');$({bn:'spbn',en:'spen',it:'spit'}[lang]).classList.add('on')}
-
-
+{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);$('pwah').classList.toggle('hide',!ios||sa)}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
 {const rm=new URLSearchParams(location.search).get('room');if(rm==='moni')whenReady(()=>$('moni').click());else if(/^\d{4}$/.test(rm||'')){$('code').value=rm;whenReady(()=>$('join').click())}}
 let lastT=0;
 (function loop(now){

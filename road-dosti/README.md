@@ -1,12 +1,7 @@
-# Road Dosti
+# Street Runner
 
-Bangladeshi road race for two friends, playable on phones in the browser.
-Both players open the same link: https://mony3d.github.io/monys/road-dosti/ and tap "Moni's room".
+A top-down road race for friends: up to 3 players online (same link, same room), solo mode, 12 stages, choose your vehicle (racer, taxi, baby taxi, police, bus, truck...), mouse/keyboard/touch/tilt controls, ghost runs, coins and shop, rain, bridges, flyovers, map mode with real Rome streets (OpenStreetMap, loaded on each player's device), emoji chat, installable (PWA).
+
+Play: https://mony3d.github.io/monys/road-dosti/
+
 Made by Moni.
-
-
-## 3D version extras
-Mouse/keyboard/tilt controls, share link (?room=moni), emoji chat (keys 1-5), ghost of best run, coins + car shop, slippery rain, boss car (stages 6, 12), bridges, flyovers, street lights, installable app (PWA).
-
-## 2D version
-`index.html` is the same game as `3d/` (same rooms, same features) drawn from above. A 2D player and a 3D player can race in the same room.
